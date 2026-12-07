@@ -64,7 +64,7 @@ h2{font-size:22px;margin:0 0 10px}
     <style>.code{margin:-6px 0 16px;font-size:15px}.code summary{cursor:pointer;font-weight:700;min-height:32px}.code textarea{width:100%;min-height:60px;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid #b9d6d0;padding:8px;margin:6px 0}#startNote{font-weight:700;color:#c0392b}</style>
     <div class="how">
       <div><b>In VR (Meta Quest)</b><ul><li>Left stick: walk. Right stick: turn</li><li>Hold the trigger, swing, let go: throw a Catch Orb</li><li>Grip button: your partner attacks where you point</li><li>X or A: switch partner. Y or B: day or night</li></ul></div>
-      <div><b>On a computer or tablet</b><ul><li>WASD or arrows: walk. Drag the mouse: look</li><li>Click or Space: throw. Right-click or F: attack</li><li>N: day or night. C: your team and Critterdex</li></ul></div>
+      <div><b>On a computer</b><ul><li>WASD or arrows: walk. Drag the mouse: look</li><li>Click or Space: throw. Right-click or F: attack</li><li>N: day or night. C: your team and Critterdex</li></ul><b>On a phone or tablet</b><ul><li>Left stick: walk. Right stick: look around</li><li>Tap the screen or Throw: throw. Attack: your partner attacks</li></ul></div>
     </div>
     <p class="tip">Every battle gives your partner XP. It evolves at <b>level 15</b>, <b>level 30</b> and <b>level 50</b> (its golden Elder form). From 50 up to <b>level 100</b> its attacks keep getting stronger. Battle a critter until it says <b>Tired</b> to catch it easily, then stop attacking: hitting a tired critter too many times gives your partner a <b>time-out</b> for 2 days and nights. Catch every regular critter to unlock the three mythic critters. Catch the mythics to unlock a legendary critter, which only mythic partners can hurt.</p>
   </div>
@@ -95,10 +95,10 @@ h2{font-size:22px;margin:0 0 10px}
 #mapTab canvas{display:block;width:100%;aspect-ratio:1;border-radius:12px;border:1px solid #3df5ff66}
 #mapTab .home{position:absolute;left:50%;bottom:4px;width:18px;height:5px;margin-left:-9px;border-radius:9px;background:#3df5ff;box-shadow:0 0 6px #3df5ff}
 @media(max-width:820px){#hint{display:none}}
-@media(pointer:coarse){#mapTab{bottom:118px;width:140px}}
+@media(pointer:coarse){#mapTab{bottom:186px;width:128px}} @media(pointer:coarse) and (max-height:540px){#mapTab{top:8px;bottom:auto;left:min(296px,calc(50% - 160px));width:96px}}
 #touch{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:space-between;padding:0 16px;pointer-events:none}
 #touch button{pointer-events:auto;width:86px;height:86px;border-radius:50%;border:0;font-weight:800;font-size:17px;background:#ffffffe6;color:var(--ink);box-shadow:0 4px 0 #0003}
-#touch .r{display:flex;gap:12px}
+#touch .r{display:flex;gap:12px} #touch{top:0;padding:0;display:block} .joy{position:absolute;bottom:22px;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,#06101f55,#06101f99);border:3px solid #3df5ffcc;box-shadow:0 0 16px #3df5ff77;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none} #joyL{left:22px} #joyR{right:22px} .joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#ffffffee;box-shadow:0 0 12px #3df5ff,0 3px 0 #0003;pointer-events:none} .joy span{position:absolute;left:0;right:0;top:-24px;text-align:center;font-weight:800;font-size:13px;color:#fff;text-shadow:0 1px 3px #000a;letter-spacing:1px} .tbtns{position:absolute;right:20px;bottom:186px;display:flex;gap:10px;pointer-events:none} #touch .tbtns button{width:70px;height:70px;font-size:15px}
 #touch #tThrow{background:#22c3b6;color:#fff}
 #dex{position:fixed;inset:0;overflow:auto;display:grid;place-items:center;padding:16px;background:#05121ccc}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin:8px 0 18px}
@@ -116,7 +116,7 @@ h2{font-size:22px;margin:0 0 10px}
   <div id="cross"></div>
   <div id="hint">Drag to look · Click or Space: throw · Right-click or F: attack · N: night · M: music · C: team</div>
   <div id="mapTab"><div class="mt"><span>MAP</span><b id="mapArea"></b></div><canvas id="mapCv" width="320" height="320" aria-label="Map of the forest showing where you are"></canvas><i class="home"></i></div>
-  <div id="touch" hidden><button id="tWalk">Walk</button><div class="r"><button id="tAtk">Attack</button><button id="tThrow">Throw</button></div></div>
+  <div id="touch" hidden><div class="joy" id="joyL" aria-label="Walk stick"><i></i><span>WALK</span></div><div class="tbtns"><button id="tAtk">Attack</button><button id="tThrow">Throw</button></div><div class="joy" id="joyR" aria-label="Look stick"><i></i><span>LOOK</span></div></div>
 </div>
 <style>
 .save{background:#eaf6f3;border-radius:18px;padding:12px 14px;margin:0 0 18px}
@@ -1566,11 +1566,18 @@ addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas){yaw-=e
   pitch=Math.max(-1.3,Math.min(1.3,pitch));});
 addEventListener('mouseup',e=>{if(drag&&!drag.moved&&e.button===0){if(!lockTried){lockTried=true;tryLock();}else throwDesktop();}drag=null;});
 let tch=null;
-canvas.addEventListener('touchstart',e=>{if(!playing())return;const t=e.touches[0];tch={x:t.clientX,y:t.clientY,moved:false};},{passive:true});
-canvas.addEventListener('touchmove',e=>{if(!tch)return;const t=e.touches[0],dx=t.clientX-tch.x,dy=t.clientY-tch.y;if(Math.abs(dx)+Math.abs(dy)>6)tch.moved=true;yaw-=dx*.006;pitch=Math.max(-1.3,Math.min(1.3,pitch-dy*.006));tch.x=t.clientX;tch.y=t.clientY;},{passive:true});
-canvas.addEventListener('touchend',()=>{if(tch&&!tch.moved)throwDesktop();tch=null;});
-if(matchMedia('(pointer:coarse)').matches){$('touch').hidden=false;$('hint').hidden=true;}
-$('tWalk').addEventListener('pointerdown',()=>touchWalk=true);addEventListener('pointerup',()=>touchWalk=false);
+canvas.addEventListener('touchstart',e=>{if(!playing()||tch)return;const t=e.changedTouches[0];tch={id:t.identifier,x:t.clientX,y:t.clientY,moved:false};},{passive:true});
+canvas.addEventListener('touchmove',e=>{if(!tch)return;const t=[...e.changedTouches].find(q=>q.identifier===tch.id);if(!t)return;const dx=t.clientX-tch.x,dy=t.clientY-tch.y;if(Math.abs(dx)+Math.abs(dy)>6)tch.moved=true;yaw-=dx*.006;pitch=Math.max(-1.3,Math.min(1.3,pitch-dy*.006));tch.x=t.clientX;tch.y=t.clientY;},{passive:true});
+const tEnd=e=>{if(!tch||![...e.changedTouches].some(q=>q.identifier===tch.id))return;if(e.type==='touchend'&&!tch.moved)throwDesktop();tch=null;};canvas.addEventListener('touchend',tEnd);canvas.addEventListener('touchcancel',tEnd);
+const isTouchDev=matchMedia('(pointer:coarse)').matches&&!/OculusBrowser|Quest|Pico|Wolvic/i.test(navigator.userAgent);if(isTouchDev){$('touch').hidden=false;$('hint').hidden=true;}
+const JOY={L:{x:0,y:0},R:{x:0,y:0}};
+  for(const[k,id]of[['L','joyL'],['R','joyR']]){const el=$(id),knob=el.querySelector('i');let pid=null;
+    const upd=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=r.width/2-14;let dx=e.clientX-cx,dy=e.clientY-cy;const d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d;}
+      JOY[k].x=dx/R;JOY[k].y=dy/R;knob.style.transform=`translate(${dx}px,${dy}px)`;};
+    const end=e=>{if(e.pointerId!==pid)return;pid=null;JOY[k].x=JOY[k].y=0;knob.style.transform='';};
+    el.addEventListener('pointerdown',e=>{if(pid!==null)return;pid=e.pointerId;try{el.setPointerCapture(pid);}catch(_){}upd(e);e.preventDefault();});
+    el.addEventListener('pointermove',e=>{if(e.pointerId===pid)upd(e);});el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('lostpointercapture',end);}
+  window.__JOY=JOY;
 $('tAtk').addEventListener('click',()=>partnerAttack(camera.getWorldPosition(V()),camera.getWorldDirection(V())));
 $('tThrow').addEventListener('click',throwDesktop);
 addEventListener('keydown',e=>{keys[e.code]=true;if(!started)return;
@@ -1606,7 +1613,8 @@ function vrInput(dt){const s=renderer.xr.getSession();if(!s)return;
 function desktopMove(dt){const f=V(-Math.sin(yaw),0,-Math.cos(yaw)),r=V(Math.cos(yaw),0,-Math.sin(yaw));let mf=0,mr=0;
   if(keys.KeyW||keys.ArrowUp||touchWalk)mf++;if(keys.KeyS||keys.ArrowDown)mf--;if(keys.KeyD)mr++;if(keys.KeyA)mr--;
   if(keys.ArrowLeft||keys.KeyQ)yaw+=dt*1.8;if(keys.ArrowRight||keys.KeyE)yaw-=dt*1.8;
-  if(!$('dex').hidden){mf=mr=0;}const sp=keys.ShiftLeft?7:4.5;rig.position.addScaledVector(f,mf*sp*dt).addScaledVector(r,mr*sp*dt);rig.rotation.y=yaw;camera.rotation.x=pitch;}
+  const J=window.__JOY;if(J){const dz=v=>Math.abs(v)<.15?0:(v-Math.sign(v)*.15)/.85;mf-=dz(J.L.y);mr+=dz(J.L.x);yaw-=dz(J.R.x)*dt*2.4;pitch=Math.max(-1.3,Math.min(1.3,pitch-dz(J.R.y)*dt*1.7));}
+  if(!$('dex').hidden){mf=mr=0;}const ml=Math.hypot(mf,mr);if(ml>1){mf/=ml;mr/=ml;}const sp=keys.ShiftLeft?7:4.5;rig.position.addScaledVector(f,mf*sp*dt).addScaledVector(r,mr*sp*dt);rig.rotation.y=yaw;camera.rotation.x=pitch;}
 
 /* ================= per-frame ================= */
 function bob(o,moving,dt){if(o.b.userData.elder)o.b.userData.elder.rotation.y+=dt*.6;o.b.position.y=o.swim?Math.sin(o.t*1.8)*.03:o.fly?Math.sin(o.t*1.6)*.12:o.float?.1+Math.sin(o.t*2.2)*.08:o.hop?(moving?Math.max(0,Math.sin(o.t*5))*.3:0):(moving&&!o.squish?Math.abs(Math.sin(o.t*(o.tired?4:(o.size>1.5?4:9))))*.07:0);
