@@ -1019,12 +1019,16 @@ function rigLegs(b,h,sp){const u=b.userData;if(sp.swim||sp.worm||sp.hang||u.floa
   const feet=b.children.filter(o=>o.isMesh&&(o.geometry===SPH||o.geometry===LOWS)&&o.position.y<h*.16+.02&&Math.abs(o.position.x)>.04&&Math.max(o.scale.x,o.scale.y,o.scale.z)<h*.28&&o.position.y-o.scale.y<h*.06);
   if(feet.length>=2&&feet.length<=6){const zc=feet.reduce((a,f)=>a+f.position.z,0)/feet.length;
     for(const f of feet){f.userData.base=f.position.clone();f.userData.ph=(f.position.x<0?0:Math.PI)+(feet.length>=4&&f.position.z<zc?Math.PI:0);}u.feet=feet;}}
+let HIG=null;
+function hiMap(){return HIG||(HIG=new Map([[SPH,new THREE.SphereGeometry(1,40,28)],[CONE,new THREE.ConeGeometry(1,1,28)],[CYL,new THREE.CylinderGeometry(1,1,1,24)],[TAPER,new THREE.CylinderGeometry(.5,1,1,24)],[DOME,new THREE.SphereGeometry(1,40,20,0,TAU,0,Math.PI/2)],[CAPG,new THREE.SphereGeometry(1,32,14,0,TAU,0,Math.PI/2)],[DISC,new THREE.CylinderGeometry(1,1,1,32)],[TOR,new THREE.TorusGeometry(1,.05,10,48)]]));}
+function detailize(g){const H=hiMap(),det=[];g.traverse(o=>{if(o.isMesh&&H.has(o.geometry))det.push([o,o.geometry,H.get(o.geometry)]);});g.userData.det=det;g.userData.hi=null;setDet(g,true);}
+function setDet(g,hi){const u=g.userData;if(!u.det||u.hi===hi)return;u.hi=hi;for(const[m,lo,h]of u.det)m.geometry=hi?h:lo;}
 function makeCreature(key,stg=1){const stage=Math.min(stg,3);const g=new THREE.Group(),b=new THREE.Group();g.add(b);const h=BUILD[key](b,stage);if(stg>=4)elderAura(b,h,key);
   if(EVO[key]&&!SPECIES[key].forms)for(let s=2;s<=stage;s++)EVO[key][s](b);
   rigLegs(b,h,SPECIES[key]);
   if(CRYSTAL_KEYS.has(key))crystallize(b,h,stage);
   if(SPECIES[key].boss)bossCrystals(b,h);
-  biolum(b,key);
+  biolum(b,key);detailize(b);
   const sp=SPECIES[key],sh=new THREE.Mesh(SHADOW_GEO,SHADOW_MAT);sh.rotation.x=-Math.PI/2;sh.position.y=.02;const flyv=sp.fly||(sp.flyForm&&stage>=sp.flyForm?22:0);sh.visible=!flyv&&!sp.swim&&!sp.stream;g.add(sh);
   return{sh,key,stage:stg,g,b,h:h+(stage===3?.15:0)+(stg>=4?.25:0),size:sp.size||1,fly:flyv,swim:!!sp.swim,amph:!!sp.amph,jumper:!!sp.jump,waddle:!!b.userData.waddle,float:!!b.userData.float,squish:!!b.userData.squish,hop:!!b.userData.hop,t:rnd(0,9),flash:0};}
 function animParts(o,t){const u=o.b.userData;
@@ -1053,9 +1057,12 @@ function animParts(o,t){const u=o.b.userData;
 const center=o=>V(o.g.position.x,o.g.position.y+o.h*.5*o.g.scale.y,o.g.position.z);
 
 /* ================= renderer & sky ================= */
-const renderer=new THREE.WebGLRenderer({antialias:true});
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,stencil:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local-floor');
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.xr.enabled=true;renderer.xr.setReferenceSpaceType('local-floor');renderer.xr.setFramebufferScaleFactor(1.25);
+let FOV=.25,slowT=0,fastT=0,lastFT=0;renderer.xr.addEventListener('sessionstart',()=>{FOV=.25;slowT=fastT=0;renderer.xr.setFoveation(FOV);});
+function xrPerf(){const n=performance.now(),ft=n-lastFT;lastFT=n;if(!renderer.xr.isPresenting||ft>200)return;if(ft>15.5){slowT+=ft;fastT=0;}else{fastT+=ft;slowT=Math.max(0,slowT-ft*.5);}
+  if(slowT>1500&&FOV<1){FOV=Math.min(1,FOV+.25);renderer.xr.setFoveation(FOV);slowT=0;}else if(fastT>20000&&FOV>.25){FOV=Math.max(.25,FOV-.25);renderer.xr.setFoveation(FOV);fastT=0;}}
 document.body.prepend(renderer.domElement);
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xcfeaff,50,170);
 const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.05,600);
@@ -1640,7 +1647,7 @@ function spawnWild(noct,region='main',force){let A,ai=Math.floor(Math.random()*5
   else A=AREAS[region==='volcano'?5:region==='valley'?6:7];
   const pool=force?[force]:noct?A.sp.filter(k=>SPECIES[k].nocturnal):A.sp.filter(k=>night>.5||!SPECIES[k].nocturnal),unc=pool.filter(k=>!dex[k]);
   let key=unc.length&&Math.random()<.5?pick(unc):pick(pool);let tries=0;
-  if(key==='nessling'&&!force&&(wild.some(w=>w.key==='nessling')||Math.random()<.65))key=pick(pool.filter(k=>k!=='nessling'));
+  if(!force&&pool.includes('nessling')){const nOK=!wild.some(w=>w.key==='nessling');key=nOK&&Math.random()<1/20?'nessling':key==='nessling'?pick(pool.filter(k=>k!=='nessling')):key;}
   if(region==='lake'&&!force&&wild.filter(w=>w.key==='dotfin').length<2)key='dotfin';else if(region==='lake'&&!force&&!wild.some(w=>w.key==='lumaray'))key='lumaray';
   if(region==='main'){do{[x,z]=inArea(ai,14,54);tries++;}while(Math.hypot(x-pp.x,z-pp.z)<10&&tries<20);lvl=Math.min(26,2+Math.floor(Math.hypot(x,z)/4.5)+Math.floor(rnd(0,5)));}
   else if(region==='volcano'){const a=rnd(0,TAU),d=force?14:rnd(10,36);x=Math.cos(a)*d;z=VZ+Math.sin(a)*d;home={x:0,z:VZ,r:force?22:36};lvl=26+Math.floor(rnd(0,15));}
@@ -1842,6 +1849,106 @@ $('teamList').addEventListener('click',e=>{const b=e.target.closest('button[data
 const vb=VRButton.createButton(renderer);vb.removeAttribute('style');$('vrSlot').appendChild(vb);
 renderer.xr.addEventListener('sessionstart',()=>{camera.position.set(0,0,0);camera.rotation.set(0,0,0);startGame(!!(saved&&saved.team));$('hud').hidden=true;});
 renderer.xr.addEventListener('sessionend',()=>{camera.position.set(0,1.6,0);pitch=0;if(started)$('hud').hidden=false;});
+/* ================= AR portal intro (Quest): draw a portal in your room, step into the forest ================= */
+const PT={on:false,state:'idle',presses:[],drawing:null,pts:[],g:null,hintT:0,t:0,Y:0,T:null,D:null,ctrlSrc:{}};
+{const a0=Math.atan2(-BZ,-BX),r0=10.5;PT.T=V(BX+Math.cos(a0)*r0,0,BZ+Math.sin(a0)*r0);PT.D=V(BX-PT.T.x,0,BZ-PT.T.z).normalize();}
+const ptRoot=new THREE.Group();rig.add(ptRoot);ptRoot.visible=false;
+const trailMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,fog:false});
+const TRAILN=900,trail=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,6),trailMat,TRAILN);trail.count=0;trail.frustumCulled=false;
+trail.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(TRAILN*3),3);ptRoot.add(trail);
+const hintCv=document.createElement('canvas');hintCv.width=1024;hintCv.height=300;const hintTex=new THREE.CanvasTexture(hintCv);hintTex.colorSpace=THREE.SRGBColorSpace;
+const hint=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.322),new THREE.MeshBasicMaterial({map:hintTex,transparent:true,depthWrite:false,fog:false,toneMapped:false}));hint.renderOrder=50;ptRoot.add(hint);
+function setHint(a,b){const x=hintCv.getContext('2d');x.clearRect(0,0,1024,300);x.fillStyle='rgba(8,14,40,.82)';rr(x,8,8,1008,284,48);x.fill();x.lineWidth=6;x.strokeStyle='#3df5ff';x.stroke();
+  x.textAlign='center';x.fillStyle='#ffe14f';x.font='800 58px "Baloo 2",sans-serif';x.fillText(a,512,102);x.fillStyle='#ffffff';x.font='700 40px "Baloo 2",sans-serif';wrapTxt(x,b,512,170,940,48,3);x.textAlign='left';hintTex.needsUpdate=true;}
+const ptC=new THREE.Color(),ptM4=new THREE.Matrix4();
+/* hide the world everywhere except through the portal hole (stencil) */
+const STEN=new Set();let rigMats=null;
+function stencilWorld(on){if(!on){for(const m of STEN){m.stencilWrite=false;m.stencilFunc=THREE.AlwaysStencilFunc;m.stencilRef=0;}STEN.clear();return;}
+  if(!rigMats){rigMats=new Set();rig.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>rigMats.add(m));});}
+  scene.traverse(o=>{if(!o.material)return;for(let p=o;p;p=p.parent)if(p===rig)return;
+    for(const m of[].concat(o.material)){if(STEN.has(m)||rigMats.has(m))continue;m.stencilWrite=true;m.stencilWriteMask=0;m.stencilRef=1;m.stencilFunc=THREE.EqualStencilFunc;m.stencilFail=m.stencilZFail=m.stencilZPass=THREE.KeepStencilOp;STEN.add(m);}});}
+function headLocal(){return camera.position.clone();}
+function headFwd(){const f=V(0,0,-1).applyQuaternion(camera.quaternion);f.y=0;return f.lengthSq()<1e-4?V(0,0,-1):f.normalize();}
+const angOf=v=>Math.atan2(v.x,v.z);
+function haptic(c,s=.6,ms=60){try{const src=PT.ctrlSrc[c.userData.hand];const h=src&&src.gamepad&&src.gamepad.hapticActuators&&src.gamepad.hapticActuators[0];if(h)h.pulse(s,ms);}catch(e){}}
+function portalBegin(){PT.on=true;PT.state='wait';PT.presses=[];PT.pts=[];trail.count=0;PT.t=0;PT.placed=false;ptRoot.visible=true;hint.visible=true;mapTab3d.visible=false;
+  setHint('Make a magic portal!','Pull the RIGHT trigger 3 times. Hold it on the 3rd and draw a big circle or doorway in the air. (Press A to skip)');
+  rigMats=null;stencilWorld(true);if(partner)partner.g.visible=true;}
+function placeHint(atPos,up=0){const h=headLocal(),f=headFwd();if(atPos){hint.position.copy(atPos).add(V(0,up,0));}else{hint.position.copy(h).addScaledVector(f,1.5);hint.position.y=h.y-.05;}
+  hint.lookAt(rig.localToWorld(h.clone()));}
+function portalPress(c){if(c.userData.hand!=='right')return;const now=performance.now()/1000;
+  if(PT.state==='open'){PT.pull=true;haptic(c,.4,40);return;}
+  if(PT.state!=='wait'&&PT.state!=='fail')return;
+  PT.presses=PT.presses.filter(t=>now-t<1.4);PT.presses.push(now);const n=PT.presses.length;haptic(c,.3+n*.2,50+n*20);
+  if(ac)tone(500+n*220,700+n*260,.12,'triangle');burstAt(c,n);
+  if(n>=3){PT.state='draw';PT.drawing=c;PT.pts=[];trail.count=0;PT.presses=[];setHint('Draw your portal!','Keep holding and draw a big circle or doorway. Let go when you get back to where you started.');if(ac)tone(300,900,.5,'sine');}}
+function tipOf(c){return V(0,0,-.05).applyQuaternion(c.quaternion).add(c.position);}
+function burstAt(c,n){const p=tipOf(c);for(let i=0;i<3+n*2;i++)addTrailPt(p.clone().add(V(rnd(-.03,.03),rnd(-.03,.03),rnd(-.03,.03))),i*20+n*7);}
+function portalRelease(c){if(PT.state!=='draw'||PT.drawing!==c)return;PT.drawing=null;finishDraw();}
+function addTrailPt(p,k){if(trail.count>=TRAILN)return;const i=trail.count++;ptM4.makeScale(.016,.016,.016).setPosition(p);trail.setMatrixAt(i,ptM4);ptC.setHSL((k*.013)%1,1,.62);trail.setColorAt(i,ptC);trail.instanceMatrix.needsUpdate=true;trail.instanceColor.needsUpdate=true;}
+function finishDraw(){const P=PT.pts;if(P.length<12)return portalFail();
+  const c=V();P.forEach(p=>c.add(p));c.divideScalar(P.length);const h=headLocal();let n=V(h.x-c.x,0,h.z-c.z);if(n.lengthSq()<.01)n=headFwd().negate();n.normalize();
+  const rt=V(n.z,0,-n.x);let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9,len=0;P.forEach((p,i)=>{const u=p.clone().sub(c).dot(rt);u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,p.y);v1=Math.max(v1,p.y);if(i)len+=p.distanceTo(P[i-1]);});
+  const w=u1-u0,ht=v1-v0,big=Math.max(w,ht);
+  if(w<.3||ht<.3||P[0].distanceTo(P[P.length-1])>.5*big+.08||len<big*2)return portalFail();
+  const door=ht/w>1.35,uc=(u0+u1)/2,base=c.clone().addScaledVector(rt,uc);let outline=[],W,H;
+  if(door){W=Math.min(1.6,Math.max(.75,w));H=Math.min(2.4,Math.max(1.5,ht));base.y=v0<.7?0:v0;const R=W/2,sh=H-R;
+    for(let i=0;i<=20;i++)outline.push([-R+W*i/20,0]);for(let i=0;i<=16;i++)outline.push([R,sh*i/16]);for(let i=0;i<=40;i++){const a=Math.PI*i/40;outline.push([R*Math.cos(a),sh+R*Math.sin(a)]);}for(let i=0;i<=16;i++)outline.push([-R,sh*(1-i/16)]);}
+  else{const R=Math.min(1.3,Math.max(.45,(w+ht)/4));W=H=2*R;base.y=Math.max(R+.02,(v0+v1)/2);for(let i=0;i<=96;i++){const a=TAU*i/96;outline.push([R*Math.cos(a),R*Math.sin(a)]);}}
+  buildPortal(base,n,door,W,H,outline);}
+function portalFail(){PT.state='fail';PT.failT=1.2;if(ac)tone(400,180,.35,'sawtooth');setHint('Almost!','Draw a BIGGER circle or doorway and finish where you started. Pull the right trigger 3 times to try again.');}
+function buildPortal(base,n,door,W,H,outline){if(PT.g){ptRoot.remove(PT.g);}const g=new THREE.Group();g.position.copy(base);g.rotation.y=angOf(n);ptRoot.add(g);PT.g=g;PT.n=n.clone();PT.W=W;PT.H=H;PT.door=door;
+  let geo;if(door){const R=W/2,sh=H-R,s=new THREE.Shape();s.moveTo(-R,0);s.lineTo(R,0);s.lineTo(R,sh);s.absarc(0,sh,R,0,Math.PI,false);s.lineTo(-R,0);geo=new THREE.ShapeGeometry(s,40);}else geo=new THREE.CircleGeometry(W/2,96);
+  const mask=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:THREE.DoubleSide,stencilWrite:true,stencilRef:1,stencilFunc:THREE.AlwaysStencilFunc,stencilZPass:THREE.ReplaceStencilOp}));mask.renderOrder=-100;g.add(mask);
+  const glowF=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x9d6bff,transparent:true,opacity:.0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false}));glowF.position.z=.002;g.add(glowF);
+  const curve=new THREE.CatmullRomCurve3(outline.map(([x,y])=>V(x,y,0)),!door);
+  const rim=new THREE.Mesh(new THREE.TubeGeometry(curve,220,.03,8,!door),new THREE.MeshBasicMaterial({color:0x7ff3ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false}));
+  const rim2=new THREE.Mesh(new THREE.TubeGeometry(curve,220,.075,8,!door),new THREE.MeshBasicMaterial({color:0xc070ff,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,toneMapped:false}));
+  g.add(rim,rim2);PT.mask=mask;PT.glowF=glowF;PT.rim=rim;PT.rim2=rim2;rim.geometry.setDrawRange(0,0);rim2.geometry.setDrawRange(0,0);mask.scale.setScalar(.001);
+  // sparkles orbiting the rim
+  const SPK=60,spk=new THREE.InstancedMesh(new THREE.SphereGeometry(1,6,4),trailMat.clone(),SPK);spk.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(SPK*3),3);spk.frustumCulled=false;g.add(spk);PT.spk=spk;PT.curve=curve;
+  for(let i=0;i<SPK;i++){ptC.setHSL(i/SPK,1,.7);spk.setColorAt(i,ptC);}
+  // dots fly from the drawing into the portal outline
+  g.updateMatrixWorld(true);PT.morph=[];const inv=new THREE.Matrix4().copy(g.matrix);const N=trail.count;for(let i=0;i<N;i++){trail.getMatrixAt(i,ptM4);const p=V().setFromMatrixPosition(ptM4);const q=curve.getPointAt(i/Math.max(1,N-1)).applyMatrix4(inv);PT.morph.push([p,q]);}
+  PT.state='forming';PT.t=0;PT.pull=false;PT.prevD=null;PT.placed=true;alignWorld();
+  setHint('Your portal is opening!','Look inside, it leads to the Great Banyan tree.');placeHint(base.clone().add(V(0,door?H+.38:H/2+.38,0)),0);hint.position.addScaledVector(PT.n,.05);
+  if(ac){[392,523,659,784,1046].forEach((f,i)=>tone(f,f*1.01,.5,'sine',i*.09));tone(80,600,1.4,'sawtooth');}}
+/* line up the forest so the portal opens onto the spot under the banyan, facing the trunk */
+function alignWorld(){if(!PT.g)return;const f=PT.n.clone().negate(),Y=angOf(PT.D)-angOf(f);PT.Y=Y;rig.rotation.set(0,Y,0);
+  const loc=V(PT.g.position.x,0,PT.g.position.z).applyAxisAngle(V(0,1,0),Y);rig.position.set(PT.T.x-loc.x,heightAt(PT.T.x,PT.T.z),PT.T.z-loc.z);yaw=Y;rig.updateMatrixWorld(true);}
+function portalEnter(){PT.on=false;PT.state='closing';PT.t=0;stencilWorld(false);hint.visible=false;mapTab3d.visible=true;trail.count=0;
+  msg('Welcome to the Great Banyan! Go find some critters!');if(ac){[523,659,784,1046,1318].forEach((f,i)=>tone(f,f,.25,'triangle',i*.08));tone(900,120,.9,'sine',.1);}
+  setTimeout(()=>{if(PT.state==='closing'){ptRoot.visible=false;PT.state='idle';if(PT.g){ptRoot.remove(PT.g);PT.g=null;}}},1600);}
+function portalSkip(){if(!PT.g){const h=headLocal(),Y=angOf(PT.D)-angOf(headFwd());rig.rotation.set(0,Y,0);const loc=V(h.x,0,h.z).applyAxisAngle(V(0,1,0),Y);rig.position.set(PT.T.x-loc.x,heightAt(PT.T.x,PT.T.z),PT.T.z-loc.z);yaw=Y;}portalEnter();}
+function portalTick(dt,t){PT.t+=dt;
+  if(!PT.hintPlaced&&PT.t>.15){PT.hintPlaced=true;placeHint();}
+  if((PT.sT=(PT.sT||0)-dt)<=0){PT.sT=.25;stencilWorld(true);}
+  if(PT.ctrlSrc.right){const gp=PT.ctrlSrc.right.gamepad,a=gp&&gp.buttons[4]&&gp.buttons[4].pressed;if(a&&!PT.aWas){PT.aWas=true;return portalSkip();}PT.aWas=a;}
+  if(PT.state==='fail'&&(PT.failT-=dt)<=0)PT.state='wait';
+  if(PT.state==='fail'||PT.state==='wait'){if(trail.count){trailMat.opacity=Math.max(0,trailMat.opacity-dt*1.2);if(trailMat.opacity<=0){trail.count=0;trailMat.opacity=.95;}}}
+  if(PT.state==='draw'&&PT.drawing){const p=tipOf(PT.drawing),L=PT.pts[PT.pts.length-1];if(!L||L.distanceTo(p)>.012){PT.pts.push(p);addTrailPt(p,PT.pts.length);if(PT.pts.length%6===0){haptic(PT.drawing,.15,15);if(ac)tone(600+Math.min(900,PT.pts.length*2),700+Math.min(900,PT.pts.length*2),.05,'sine');}}}
+  if(PT.g){alignWorld();const g=PT.g,k=PT.state==='forming'?Math.min(1,PT.t/1.4):1;
+    if(PT.state==='forming'){const mk=Math.min(1,PT.t/.6),e=mk*mk*(3-2*mk);PT.morph.forEach(([a,b],i)=>{if(i<TRAILN){ptM4.makeScale(.016,.016,.016).setPosition(a.clone().lerp(b,e));trail.setMatrixAt(i,ptM4);}});trail.instanceMatrix.needsUpdate=true;
+      if(PT.t>.6){const r=Math.min(1,(PT.t-.6)/.5),cnt=PT.rim.geometry.index.count;PT.rim.geometry.setDrawRange(0,Math.floor(cnt*r));PT.rim2.geometry.setDrawRange(0,Math.floor(cnt*r));trailMat.opacity=.95*(1-r);}
+      if(PT.t>1.1){const o=Math.min(1,(PT.t-1.1)/.9),e2=1-Math.pow(1-o,3);PT.mask.scale.setScalar(Math.max(.001,e2));PT.glowF.scale.setScalar(Math.max(.001,e2));PT.glowF.material.opacity=.55*(1-o)+.04;}
+      if(PT.t>2.0){PT.state='open';trail.count=0;trailMat.opacity=.95;setHint('Step through the portal!','Walk into it, or pull the RIGHT trigger to bring the portal to you.');}}
+    const ph=t*.25;for(let i=0;i<PT.spk.count;i++){const p=PT.curve.getPointAt(((i/PT.spk.count)+ph)%1);const s=.012+.01*Math.sin(t*6+i);ptM4.makeScale(s,s,s).setPosition(p.x,p.y,p.z+.02*Math.sin(t*3+i*2));PT.spk.setMatrixAt(i,ptM4);}PT.spk.instanceMatrix.needsUpdate=true;
+    PT.rim.material.color.setHSL((.5+.08*Math.sin(t*2))%1,1,.7);PT.rim2.material.opacity=.25+.15*Math.sin(t*4);
+    if(PT.state==='open'){const h=headLocal();
+      if(PT.pull){const to=V(h.x-g.position.x,0,h.z-g.position.z);const d=to.dot(PT.n);if(d>-.3)g.position.addScaledVector(PT.n,Math.min(d+.4,1.4*dt));}
+      const rel=h.clone().sub(g.position),d=rel.dot(PT.n),lat=Math.abs(rel.dot(V(PT.n.z,0,-PT.n.x)));
+      if(PT.prevD!==null&&PT.prevD>0&&d<=0&&lat<PT.W/2+.45)return portalEnter();PT.prevD=d;}}}
+function portalOff(){if(!PT.on&&PT.state==='idle')return;PT.on=false;PT.state='idle';stencilWorld(false);ptRoot.visible=false;mapTab3d.visible=true;if(PT.g){ptRoot.remove(PT.g);PT.g=null;}}
+/* closing animation after you step through (portal shrinks behind you) */
+function portalClosingTick(dt){if(PT.state!=='closing'||!PT.g)return;PT.t+=dt;const s=Math.max(.001,1-PT.t/1.4);PT.g.scale.setScalar(s);}
+/* Quest: start in passthrough AR so you can draw the portal in your own room */
+let AR_OK=false;if(navigator.xr&&/OculusBrowser|Quest|Pico/i.test(navigator.userAgent))navigator.xr.isSessionSupported('immersive-ar').then(a=>{AR_OK=!!a;}).catch(()=>{});
+let wantPortal=false;
+vb.addEventListener('click',e=>{if(!AR_OK||renderer.xr.isPresenting)return;e.stopImmediatePropagation();e.preventDefault();
+  navigator.xr.requestSession('immersive-ar',{optionalFeatures:['local-floor','bounded-floor','hand-tracking','layers']}).then(s=>{wantPortal=true;renderer.xr.setSession(s);}).catch(()=>{AR_OK=false;vb.click();});},true);
+renderer.xr.addEventListener('sessionstart',()=>{const s=renderer.xr.getSession();s.addEventListener('inputsourceschange',()=>{for(const src of s.inputSources)if(src.handedness)PT.ctrlSrc[src.handedness]=src;});for(const src of s.inputSources)if(src.handedness)PT.ctrlSrc[src.handedness]=src;
+  if(wantPortal){wantPortal=false;PT.hintPlaced=false;portalBegin();}});
+renderer.xr.addEventListener('sessionend',()=>{portalOff();rig.rotation.set(0,yaw,0);});
 const canvas=renderer.domElement,keys={};let drag=null,lockTried=false,touchWalk=false;
 const playing=()=>started&&$('dex').hidden&&!renderer.xr.isPresenting;
 function tryLock(){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
@@ -1882,13 +1989,13 @@ for(let i=0;i<2;i++){const c=renderer.xr.getController(i);rig.add(c);c.userData.
   c.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(),V(0,0,-3)]),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.45})));
   c.addEventListener('connected',e=>{c.userData.hand=e.data.handedness;if(e.data.handedness==='left'){c.add(wrist);c.add(mapTab3d);drawWrist();}});
   c.addEventListener('disconnected',()=>{c.userData.hand=null;if(wrist.parent===c){c.remove(wrist);c.remove(mapTab3d);}});
-  c.addEventListener('selectstart',()=>{if(!started)startGame(!!(saved&&saved.team));else if(c.userData.hand==='left'&&mapTab3d.parent===c){setTabMode(tabMode==='map'?'dex':'map');return;}const o=makeOrb();o.position.set(0,0,-.07);c.add(o);c.userData.held=o;});
-  c.addEventListener('selectend',()=>{const o=c.userData.held;if(!o)return;c.userData.held=null;const wp=o.getWorldPosition(V());c.remove(o);
+  c.addEventListener('selectstart',()=>{if(PT.on){portalPress(c);return;}if(!started)startGame(!!(saved&&saved.team));else if(c.userData.hand==='left'&&mapTab3d.parent===c){setTabMode(tabMode==='map'?'dex':'map');return;}const o=makeOrb();o.position.set(0,0,-.07);c.add(o);c.userData.held=o;});
+  c.addEventListener('selectend',()=>{if(PT.on){portalRelease(c);return;}const o=c.userData.held;if(!o)return;c.userData.held=null;const wp=o.getWorldPosition(V());c.remove(o);
     const h=c.userData.hist,{d}=ctrlRay(c);let vel=V();
     if(h.length>1){const a=h[0],b=h[h.length-1];vel=b.p.clone().sub(a.p).divideScalar(Math.max(.016,b.t-a.t)).multiplyScalar(1.5);}
     if(vel.length()<2.2)vel=d.clone().multiplyScalar(8).add(V(0,2,0));if(vel.length()>20)vel.setLength(20);
     throwOrb(wp,vel,pickTarget(wp,vel.clone().normalize(),28,40)||pickTarget(wp,d,20,40));});
-  c.addEventListener('squeezestart',()=>{const{o,d}=ctrlRay(c);partnerAttack(o,d);});
+  c.addEventListener('squeezestart',()=>{if(PT.on)return;const{o,d}=ctrlRay(c);partnerAttack(o,d);});
   ctrls.push(c);}
 let turnLock=false;const btnWas={};
 function vrInput(dt){const s=renderer.xr.getSession();if(!s)return;
@@ -2294,14 +2401,17 @@ function evoTick(dt){EV.t+=dt;const t=EV.t,TF=EVT.TF,sm=x=>x<=0?0:x>=1?1:x*x*(3-
   else{cineCam.aspect=innerWidth/innerHeight;cineCam.updateProjectionMatrix();}
   if(t>=EVT.END)endEvoScene();}
 const clock=new THREE.Clock();let hudT=0;
-renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+let detT=0;
+renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;xrPerf();
+  if((detT-=dt)<=0){detT=.4;const pp=camera.getWorldPosition(V());for(const w of wild)setDet(w.b,!!w.boss||w.g.position.distanceTo(pp)<30);if(partner)setDet(partner.b,true);}
   const ox=rig.position.x,oz=rig.position.z;
-  if(!started){yaw+=dt*.05;rig.rotation.y=yaw;}else if(EV||CIN){}else if(renderer.xr.isPresenting)vrInput(dt);else desktopMove(dt);
+  if(!started){yaw+=dt*.05;rig.rotation.y=yaw;}else if(EV||CIN||PT.on){}else if(renderer.xr.isPresenting)vrInput(dt);else desktopMove(dt);
   if(!allowed(rig.position.x,rig.position.z)){if(allowed(rig.position.x,oz))rig.position.z=oz;else if(allowed(ox,rig.position.z))rig.position.x=ox;else{rig.position.x=ox;rig.position.z=oz;}}
   {let rx=rig.position.x,rz=rig.position.z;const oy=rig.position.y;if(banBlock(rx,rz,oy)){rig.position.x=rx=ox;rig.position.z=rz=oz;}
     const gY=(x,z)=>standY(x,z)-(onBridge(x,z)?0:streamDip(x,z));let ty=gY(rx,rz);const e=banY(rx,rz,oy);
     if(e!==null&&e>ty-.05)ty=e;else if(oy-ty>1.2){rig.position.x=rx=ox;rig.position.z=rz=oz;const e0=banY(ox,oz,oy);ty=e0!==null?e0:gY(ox,oz);}
     rig.position.y+=(ty-rig.position.y)*Math.min(1,dt*10);if(Math.abs(ty-rig.position.y)>2&&Math.hypot(rx-BX,rz-BZ)>BCR+2)rig.position.y=ty;}
+  if(PT.on)portalTick(dt,t);else portalClosingTick(dt);
   BAN.update(t,dt,rig.position);if(started){updateCaches(dt);tickCrater(dt);if(bossState==='arrived'&&!CIN&&!dex.ivorath&&((tickCrater.k=(tickCrater.k||0)+dt)>6)){tickCrater.k=0;if(!wild.some(w=>w.key==='ivorath'))spawnBoss();}}
   for(let i=0;i<team.length;i++){const m=team[i];if(m.timeout>0){m.timeout-=dt;if(m.timeout<=0){m.timeout=0;msg(cname(m.key,m.stage)+' is back from time-out!');if(!partner)setPartner(i);save();}}}
   if(renderer.xr.isPresenting){const now=performance.now()/1000;for(const c of ctrls){const h=c.userData.hist;h.push({p:c.getWorldPosition(V()),t:now});while(h.length>2&&now-h[0].t>.12)h.shift();}}
