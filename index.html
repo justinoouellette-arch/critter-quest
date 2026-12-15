@@ -2008,26 +2008,41 @@ addEventListener('resize',()=>{cineCam.aspect=innerWidth/innerHeight;cineCam.upd
 if(document.fonts)document.fonts.ready.then(()=>{wild.forEach(drawLabel);drawWrist();});
 
 const ctrls=[],grips=[],qT=new THREE.Quaternion(),handFactory=new XRHandModelFactory();
-/* procedural hand built around the grip 'rod' (WebXR grip space: -Z toward the thumb, back of the right hand faces +X) */
+/* procedural hand built around the grip 'rod' (WebXR grip space: -Z toward the thumb, back of the right hand faces +X, +Y toward the wrist) */
 const SKIN=M(0xf2c9a0,0,{roughness:.75}),SKIN2=M(0xe8b88a,0,{roughness:.8}),CUFF=M(0x22c3b6,0x0a3a36,{roughness:.5}),NAIL=M(0xfbe3d0,0,{roughness:.4});
+const SLEEVE=M(0x7a4fd6,0x1a0d3a,{roughness:.6}),TRIM=M(0x3df5ff,0x1fb8c8,{roughness:.4}),ARM_GEO=new THREE.CylinderGeometry(1,1.22,1,10);
 function makeHand(s){const g=new THREE.Group(),H={g,s,fingers:[],thumb:null,curl:[.55,.6,.6,.6],tc:.4};
   part(g,SPH,SKIN,[s*.036,.034,.004],[.019,.048,.047]);part(g,SPH,SKIN2,[s*.028,.03,.004],[.012,.04,.04]);
   part(g,CYL,CUFF,[s*.032,.088,.004],[.032,.022,.034]);part(g,TOR,CUFF,[s*.032,.078,.004],[.034,.036,.35],[Math.PI/2,0,0]);
+  // forearm and sleeve running back from the wrist toward the elbow
+  const arm=new THREE.Group();arm.position.set(s*.032,.095,.004);arm.quaternion.setFromUnitVectors(V(0,1,0),V(s*.12,1,.22).normalize());g.add(arm);H.arm=arm;
+  part(arm,ARM_GEO,SKIN,[0,.05,0],[.025,.1,.027]);part(arm,ARM_GEO,SLEEVE,[0,.17,0],[.031,.16,.033]);
+  part(arm,TOR,TRIM,[0,.093,0],[.032,.034,.5],[Math.PI/2,0,0]);part(arm,SPH,SLEEVE,[0,.25,0],[.038,.022,.04]);
   const F=[[-.03,[.024,.017,.013],.0088],[-.01,[.026,.018,.014],.0092],[.012,[.024,.017,.013],.0088],[.032,[.019,.013,.011],.0078]];
   for(const[z,L,r]of F){let par=new THREE.Group();par.position.set(s*.036,-.012,z);g.add(par);const joints=[par];
     part(par,SPH,SKIN,[0,0,0],r*1.12);
     for(let j=0;j<3;j++){part(par,CYL,SKIN,[0,-L[j]/2,0],[r,L[j],r]);const nx=new THREE.Group();nx.position.y=-L[j];par.add(nx);part(nx,SPH,SKIN,[0,0,0],r*(j===2?1:1.02));if(j<2)joints.push(nx);par=nx;}
     part(par,SPH,NAIL,[s*.004,-.004,0],[r*.55,r*.7,r*.8]);H.fingers.push(joints);}
-  // thumb lies over the top (thumb side, -Z) of the controller
-  const t0=new THREE.Group();t0.position.set(s*.03,.035,-.04);t0.rotation.set(-.9,0,s*.6);g.add(t0);part(t0,SPH,SKIN,[0,0,0],.012);
-  let tp=t0;const tj=[t0];for(const L of[.024,.02]){part(tp,CYL,SKIN,[0,-L/2,0],[.0098,L,.0098]);const nx=new THREE.Group();nx.position.y=-L;tp.add(nx);part(nx,SPH,SKIN,[0,0,0],.0102);tj.push(nx);tp=nx;}
-  part(tp,SPH,NAIL,[0,-.006,-.004],[.006,.007,.005]);H.thumb=tj;poseHand(H);return H;}
-function poseHand(H){const s=H.s;
+  // thumb grows from the palm on the index-finger side and wraps over the top of the controller (toward the palm side, -s*X)
+  const d0=V(-s*.42,-.5,-.76).normalize(),q0=new THREE.Quaternion().setFromUnitVectors(V(0,-1,0),d0),qi=q0.clone().invert();
+  H.tAx=d0.clone().cross(V(-s,0,0)).normalize().applyQuaternion(qi);const bend=V(-s,0,0).applyQuaternion(qi);bend.y=0;bend.normalize();
+  const tb=new THREE.Group();tb.position.set(s*.026,.046,-.034);tb.quaternion.copy(q0);g.add(tb);H.tq0=q0;
+  part(tb,SPH,SKIN,[0,-.012,0],[.015,.022,.015]);
+  let tp=tb;const tj=[tb],TL=[.03,.024,.02];
+  for(let j=0;j<3;j++){const L=TL[j],r=j?.0098:.0115;part(tp,CYL,SKIN,[0,-L/2,0],[r,L,r]);const nx=new THREE.Group();nx.position.y=-L;tp.add(nx);part(nx,SPH,SKIN,[0,0,0],r*1.04);if(j<2)tj.push(nx);tp=nx;}
+  part(tp,SPH,NAIL,[-bend.x*.0045,-.004,-bend.z*.0045],[.0065,.0075,.0065]);H.thumb=tj;poseHand(H);return H;}
+const _tq=new THREE.Quaternion(),TB=[-.6,.05,.05];
+function poseHand(H){const s=H.s,tc=H.tc;
   H.fingers.forEach((j,i)=>{const c=H.curl[i];j[0].rotation.z=-s*(.35+c*1.25);j[1].rotation.z=-s*(.25+c*1.35);j[2].rotation.z=-s*(.15+c*1.1);});
-  H.thumb[0].rotation.set(-.9-H.tc*.5,0,s*(.6+H.tc*.25));H.thumb[1].rotation.z=s*(.15+H.tc*.5);H.thumb[2].rotation.z=s*(.1+H.tc*.5);}
-function updateHands(dt){const k=1-Math.exp(-dt*18);for(const gr of grips){const H=gr.userData.hand,src=gr.userData.src;if(!H||!src||gr.userData.isHand)continue;const gp=src.gamepad;if(!gp)continue;const b=gp.buttons;
+  if(H.onTab){H.thumb[0].quaternion.copy(H.tq0).multiply(_tq.setFromAxisAngle(H.tAx,TB[0]));H.thumb[1].quaternion.setFromAxisAngle(H.tAx,TB[1]);H.thumb[2].quaternion.setFromAxisAngle(H.tAx,TB[2]);}else{H.thumb[0].quaternion.copy(H.tq0).multiply(_tq.setFromAxisAngle(H.tAx,.05+tc*.25));H.thumb[1].quaternion.setFromAxisAngle(H.tAx,.2+tc*.35);H.thumb[2].quaternion.setFromAxisAngle(H.tAx,.15+tc*.4);}}
+/* the left hand holds the tablet from below, palm up, whenever the tablet is showing (hand frame: +X palm side -> tablet back, fingers toward the tablet's top) */
+const TAB_HAND_P=V(0,-.035,-.01),TAB_HAND_Q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0,0,1),V(0,-1,0),V(1,0,0)));
+function placeLeftHand(gr,H){const onTab=H.s<0&&!!mapTab3d.parent&&mapTab3d.visible;H.onTab=onTab;
+  if(onTab&&H.g.parent!==mapTab3d){mapTab3d.add(H.g);H.g.position.copy(TAB_HAND_P);H.g.quaternion.copy(TAB_HAND_Q);H.arm.quaternion.setFromUnitVectors(V(0,1,0),V(H.s*.35,1,-.4).normalize());}
+  else if(!onTab&&H.g.parent!==gr){gr.add(H.g);H.g.position.set(0,0,0);H.g.quaternion.identity();H.arm.quaternion.setFromUnitVectors(V(0,1,0),V(H.s*.12,1,.22).normalize());}}
+function updateHands(dt){const k=1-Math.exp(-dt*18);for(const gr of grips){const H=gr.userData.hand,src=gr.userData.src;if(!H||!src||gr.userData.isHand)continue;placeLeftHand(gr,H);const gp=src.gamepad;if(!gp)continue;const b=gp.buttons;
     const trig=b[0]?b[0].value:0,trigT=b[0]&&b[0].touched,sq=b[1]?b[1].value:0,thumbT=[3,4,5].some(i=>b[i]&&(b[i].touched||b[i].pressed));
-    const tgt=[trigT||trig>.05?.45+trig*.55:.05,.55+sq*.45,.58+sq*.42,.6+sq*.4],tc=thumbT?.85:.3;
+    const tgt=H.onTab?[-.2,-.18,-.18,-.15]:[trigT||trig>.05?.45+trig*.55:.05,.55+sq*.45,.58+sq*.42,.6+sq*.4],tc=H.onTab?-.6:thumbT?.85:.3;
     for(let i=0;i<4;i++)H.curl[i]+=(tgt[i]-H.curl[i])*k;H.tc+=(tc-H.tc)*k;poseHand(H);}}
 const ctrlRay=c=>({o:c.getWorldPosition(V()),d:V(0,0,-1).applyQuaternion(c.getWorldQuaternion(qT))});
 for(let i=0;i<2;i++){const c=renderer.xr.getController(i);rig.add(c);c.userData.hist=[];
@@ -2453,7 +2468,7 @@ function evoTick(dt){EV.t+=dt;const t=EV.t,TF=EVT.TF,sm=x=>x<=0?0:x>=1?1:x*x*(3-
   if(t>=EVT.END)endEvoScene();}
 const clock=new THREE.Clock();let hudT=0;
 let detT=0;
-renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;if(renderer.xr.isPresenting)updateHands(dt);
+renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;if(renderer.xr.isPresenting){updateHands(dt);if(!mapTab3d.parent){const lc=ctrls.find(c=>c.userData.hand==='left');if(lc){lc.add(wrist);lc.add(mapTab3d);drawWrist();}}}
   const ox=rig.position.x,oz=rig.position.z;
   if(!started){yaw+=dt*.05;rig.rotation.y=yaw;}else if(EV||CIN||PT.on){}else if(renderer.xr.isPresenting)vrInput(dt);else desktopMove(dt);
   if(!allowed(rig.position.x,rig.position.z)){if(allowed(rig.position.x,oz))rig.position.z=oz;else if(allowed(ox,rig.position.z))rig.position.x=ox;else{rig.position.x=ox;rig.position.z=oz;}}
