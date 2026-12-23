@@ -66,10 +66,10 @@ h2{font-size:22px;margin:0 0 10px}
     <details class="code"><summary>Have a save code from another device?</summary><textarea id="startCode" aria-label="Save code" placeholder="Paste your save code here"></textarea><button class="big alt" id="startLoad">Load and play</button> <span id="startNote" role="status"></span></details>
     <style>.code{margin:-6px 0 16px;font-size:15px}.code summary{cursor:pointer;font-weight:700;min-height:32px}.code textarea{width:100%;min-height:60px;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid #b9d6d0;padding:8px;margin:6px 0}#startNote{font-weight:700;color:#c0392b}</style>
     <div class="how">
-      <div><b>In VR (Meta Quest)</b><ul><li>Left stick: walk. Right stick: turn</li><li>Hold the trigger, swing, let go: throw a Catch Orb</li><li>Grip button: your partner attacks where you point</li><li>X or A: switch partner. Y or B: day or night</li></ul></div>
-      <div><b>On a computer</b><ul><li>WASD or arrows: walk. Drag the mouse: look</li><li>Click or Space: throw. Right-click or F: attack</li><li>N: day or night. C: your team and Critterdex</li></ul><b>On a phone or tablet</b><ul><li>Left stick: walk. Right stick: look around</li><li>Tap the screen or Throw: throw. Attack: your partner attacks</li></ul></div>
+      <div><b>In VR (Meta Quest)</b><ul><li>Left stick: walk. Right stick: turn</li><li>Hold the trigger, swing, let go: throw a Catch Orb</li><li>Grip button: your partner attacks where you point</li><li>X or A: switch partner. Y or B: day or night</li><li>Left trigger: map, Critterdex or Combine on your tablet</li></ul></div>
+      <div><b>On a computer</b><ul><li>WASD or arrows: walk. Drag the mouse: look</li><li>Click or Space: throw. Right-click or F: attack</li><li>N: day or night. C: your team, Critterdex and combining</li></ul><b>On a phone or tablet</b><ul><li>Left stick: walk. Right stick: look around</li><li>Tap the screen or Throw: throw. Attack: your partner attacks</li></ul></div>
     </div>
-    <p class="tip">Every battle gives your partner XP. It evolves at <b>level 15</b>, <b>level 30</b> and <b>level 50</b> (its golden Elder form). From 50 up to <b>level 100</b> its attacks keep getting stronger. Battle a critter until it says <b>Tired</b> to catch it easily, then stop attacking: hitting a tired critter too many times gives your partner a <b>time-out</b> for 2 days and nights. Catch every regular critter to unlock the three mythic critters. Catch the mythics to unlock a legendary critter, which only mythic partners can hurt.</p>
+    <p class="tip">Every battle gives your partner XP. It evolves at <b>level 15</b>, <b>level 30</b> and <b>level 50</b> (its golden Elder form). From 50 up to <b>level 100</b> its attacks keep getting stronger. You can also <b>combine</b> matching critters: 2 extras make the one you keep evolve, and each extra gives an Elder 2 more levels. Battle a critter until it says <b>Tired</b> to catch it easily, then stop attacking: hitting a tired critter too many times gives your partner a <b>time-out</b> for 2 days and nights. Catch every regular critter to unlock the three mythic critters. Catch the mythics to unlock a legendary critter, which only mythic partners can hurt.</p>
   </div>
 </div>
 
@@ -112,6 +112,12 @@ h2{font-size:22px;margin:0 0 10px}
 .dc .stars{color:#e0a400}
 .dc button{margin-top:4px;border:0;border-radius:99px;background:var(--sun);min-height:40px;padding:2px 12px;font-weight:700;font-size:14px;color:var(--ink)}
 .dc .cur{font-size:14px;font-weight:700;color:#0f6b6b}
+.dc button.mg{background:#7a3fd0;color:#fff}.dc .mgn{font-size:13px;font-weight:700;color:#7a3fd0;margin-top:4px}
+#mergeBox{position:fixed;inset:0;overflow:auto;display:grid;place-items:center;padding:16px;background:#05121cdd;z-index:30}#mergeBox[hidden]{display:none}
+#mergeBox .panel{max-width:520px;text-align:center}#mergeBox h2{margin:0 0 8px}
+.mgr{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:8px 0}.mgr .dc{width:128px}.mgr .ar{font-size:34px;font-weight:800;color:#7a3fd0}
+.mgr .dc.res{background:#f3ecff;box-shadow:0 0 0 3px #7a3fd0}.mgr.use .dc{width:112px;background:#fff1e6}.mgr.use svg{width:46px;height:46px}
+#mergeBox p{margin:8px 0;font-size:17px}.mgb{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:16px}#mergeYes{background:#7a3fd0;color:#fff;box-shadow:0 4px 0 #4a2090}#mergeYes:disabled{opacity:.45}
 </style>
 <div id="hud" hidden>
   <div id="pcard"><div id="pname"></div><div class="bar"><i id="php"></i></div><div class="bar xp"><i id="pxp"></i></div><div id="pinfo"></div><div id="orbInfo"></div><div id="area"></div></div>
@@ -135,6 +141,7 @@ h2{font-size:22px;margin:0 0 10px}
     <div class="row"><button id="saveNow">Save now</button><button id="copyCode">Copy save code</button><button id="loadCode">Load from code</button></div>
     <textarea id="codeBox" aria-label="Save code" placeholder="Paste a save code here, then press Load from code"></textarea><div id="saveNote" role="status"></div></div>
   <button class="big" id="dexClose">Back to the forest</button></div></div>
+<div id="mergeBox" role="dialog" aria-modal="true" aria-labelledby="mergeTitle" hidden><div class="panel"><h2 id="mergeTitle"></h2><div id="mergeBody"></div><div class="mgb"><button class="big" id="mergeNo">Not now</button><button class="big" id="mergeYes">Yes, combine!</button></div></div></div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
@@ -2171,7 +2178,7 @@ function setPartner(idx){partnerIdx=idx;const mem=team[idx];const old=partner?pa
   const c=makeCreature(mem.key,mem.stage);c.g.scale.setScalar(.95*growOf(mem.stage,c.size,mem.key)*Math.min(c.size,1.8)*(mem.key==='sylvacorn'?.85:1));scene.add(c.g);
   if(old)c.g.position.copy(old);else{const f=fwdFlat(),bg=c.g.scale.x;c.g.position.copy(playerPos().addScaledVector(V(-f.z,0,f.x),.7+bg*.8).addScaledVector(f,1+bg*1.1));c.g.position.y=heightAt(c.g.position.x,c.g.position.z);}
   const st=pStats(mem);partner=Object.assign(c,{mem,maxHp:st.maxHp,hp:st.maxHp,faint:0,cd:0,lastHurt:9,face:null,faceT:0,evo:null});
-  makeKids(partner);makeSegs(partner);burst(center(partner),TYPE_COLOR[SPECIES[mem.key].type],18);updateHud();save();}
+  makeKids(partner);makeSegs(partner);burst(center(partner),TYPE_COLOR[SPECIES[mem.key].type],18);updateHud();save();if(tabMode==='merge')drawVRMerge();}
 function cyclePartner(){if(partner&&partner.evo)return;const ok=team.map((m,i)=>i).filter(i=>!(team[i].timeout>0));if(!ok.length){msg('Everyone is on time-out right now.');return;}
   if(ok.length<2&&partner){msg('Catch more critters to switch partners!');return;}const next=ok.find(i=>i>partnerIdx)??ok[0];setPartner(next);msg('Go, '+cname(partner.key,partner.stage)+'!');}
 const TIMEOUT=600;
@@ -2200,13 +2207,32 @@ function updateCaches(dt){if(MODE!=='hard')return;orbClock+=dt;if(orbClock>=ORB_
 function msg(t){if(!t)return;lastMsg=t;const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(msg.h);msg.h=setTimeout(()=>el.classList.remove('show'),3000);drawWrist();}
 function gainXP(n){if(!partner||partner.evo)return;const m=partner.mem;m.xp+=n;let up=false;while(m.lvl<MAXLV&&m.xp>=need(m.lvl)){m.xp-=need(m.lvl);m.lvl++;up=true;}if(m.lvl>=MAXLV)m.xp=0;
   if(up){const st=pStats(m);partner.maxHp=st.maxHp;partner.hp=st.maxHp;floatText('Level up! Lv '+m.lvl,center(partner).add(V(0,1,0)),'#3f8cff');sfx('win');
-    if(!isMythic(m.key)&&m.stage<4&&m.lvl>=EVO_LV[m.stage-1])startEvolve();else msg(cname(m.key,m.stage)+' grew to level '+m.lvl+(m.lvl>=MAXLV?' — max level!':m.lvl>50?'! Its attacks hit harder.':'!'));}
+    if(!isMythic(m.key)&&m.stage<4&&m.lvl>=EVO_LV[m.stage-1])startEvolve();else msg(cname(m.key,m.stage)+' grew to level '+m.lvl+(m.lvl>=MAXLV?' — max level!':m.lvl>50?'! Its attacks hit harder.':'!'));if(tabMode==='merge')drawVRMerge();}
   updateHud();save();}
 function startEvolve(){const P=partner;const glow=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
   glow.position.y=P.h*.5;P.g.add(glow);P.evo={t:0,glow};msg('What? '+cname(P.key,P.stage)+' is evolving!');beginEvoScene(P);if(!EV.mus)sfx('charge');}
-function finishEvolve(){const m=partner.mem,oldN=cname(m.key,m.stage);m.stage++;dexTop[m.key]=Math.max(dexTop[m.key]||1,m.stage);setPartner(partnerIdx);if(EV){partner.g.position.copy(EV.pos);partner.evo={post:true};evoReveal(partner);}
+function finishEvolve(){const m=partner.mem,oldN=cname(m.key,m.stage);if(partner.evo.use)mergeSpend(m,partner.evo.use,partner.evo.lvl);m.stage++;dexTop[m.key]=Math.max(dexTop[m.key]||1,m.stage);setPartner(partnerIdx);if(EV){partner.g.position.copy(EV.pos);partner.evo={post:true};evoReveal(partner);}
   const c=center(partner);burst(c,0xffffff,30,2.4);burst(c,TYPE_COLOR[SPECIES[m.key].type],30,2);floatText(cname(m.key,m.stage)+'!',c.clone().add(V(0,1.2,0)),'#e0a400',1.4);
   if(!EV||!EV.mus)sfx('evolve');msg(oldN+' evolved into '+cname(m.key,m.stage)+'!');renderDex();}
+
+/* ---------- combine matching critters: 2 extras evolve the one you keep; once it is an Elder each extra adds levels ---------- */
+const MERGE_N=2,MERGE_LV=2;
+const mergeBusy=()=>!!(EV||CIN||PT.on||(partner&&partner.evo));
+// what combining would do for team member m. Extras are the weakest matches first; never your partner, a resting critter, or a higher form than m
+function mergePlan(m){if(!m||isMythic(m.key)||SPECIES[m.key].boss||m.timeout>0||(m.stage>=4&&m.lvl>=MAXLV))return null;
+  const elder=m.stage>=4,need=elder?1:MERGE_N,have=team.filter(o=>o!==m&&o.key===m.key&&!(o.timeout>0)&&o.stage<=m.stage&&!(partner&&partner.mem===o)).sort((a,b)=>a.stage-b.stage||a.lvl-b.lvl);
+  const use=have.slice(0,need),top=Math.max(m.lvl,...use.map(o=>o.lvl));
+  return{m,elder,use,have:have.length,more:Math.max(0,need-have.length),ok:have.length>=need,stage:elder?4:m.stage+1,lvl:Math.min(MAXLV,elder?top+MERGE_LV:Math.max(top,EVO_LV[m.stage-1]))};}
+const samePlan=(a,b)=>!!a&&!!b&&a.ok&&b.ok&&a.m===b.m&&a.stage===b.stage&&a.lvl===b.lvl&&a.use.length===b.use.length&&a.use.every((o,i)=>o===b.use[i]);
+function mergeSpend(m,use,lvl){team=team.filter(o=>!use.includes(o));m.lvl=lvl;if(lvl>=MAXLV)m.xp=0;partnerIdx=partner?team.indexOf(partner.mem):Math.min(partnerIdx,team.length-1);}
+function doMerge(p){if(mergeBusy()||!samePlan(p,mergePlan(p.m)))return false;const m=p.m;
+  if(p.elder){mergeSpend(m,p.use,p.lvl);const t=cname(m.key,m.stage)+' grew to level '+m.lvl+(m.lvl>=MAXLV?' — max level!':'!');
+    if(partner&&partner.mem===m){const mh=pStats(m).maxHp;partner.hp=Math.min(mh,partner.hp+Math.max(0,mh-partner.maxHp));partner.maxHp=mh;floatText('Lv '+m.lvl+'!',center(partner).add(V(0,1,0)),'#7a3fd0',1.2);burst(center(partner),0xffd23f,26,1.8);}
+    sfx('win');msg(t);updateHud();renderDex();save();return true;}
+  // the extras are only used up when the evolution finishes, so closing the game half way loses nothing
+  if(!partner||partner.mem!==m||partner.faint>0)setPartner(team.indexOf(m));toggleDex(false);startEvolve();partner.evo.use=p.use;partner.evo.lvl=p.lvl;return true;}
+// tablet list: one entry per kind you have extras of, ready ones first. It grows your partner if it can, otherwise your strongest
+function mergeList(){const L=[];for(const k of KEYS){const ps=team.filter(m=>m.key===k).sort((a,b)=>(partner&&partner.mem===b)-(partner&&partner.mem===a)||b.stage-a.stage||b.lvl-a.lvl).map(mergePlan).filter(p=>p&&p.have);const p=ps.find(p=>p.ok)||ps[0];if(p)L.push(p);}return L.sort((a,b)=>b.ok-a.ok);}
 
 function pickTarget(o,d,maxDeg,maxDist){let best=null,bs=1e9;for(const w of wild){if(w.state!=='roam'||w.hidden)continue;const v=center(w).sub(o),dist=v.length();if(dist>maxDist+(w.fly||w.hang||w.alt>2?25:0))continue;const ang=Math.acos(Math.min(1,v.dot(d)/dist))*57.3;if(ang>maxDeg)continue;const s=ang+dist*.4;if(s<bs){bs=s;best=w;}}return best;}
 function partnerAttack(o,d){if(!started)return;if(!partner){msg('No partner right now! Pick one from your team.');return;}if(partner.evo)return;if(partner.faint>0){msg(cname(partner.key,partner.stage)+' needs a rest!');return;}if(partner.cd>0)return;
@@ -2324,12 +2350,19 @@ function icon(k,grey,stage=1){const c=grey?'#b9c3cc':hex(SPECIES[k].color),ac=he
   (stage>=3&&!grey?'<path d="M20 15L24 6L30 13L36 6L40 15Z" fill="#ffc93c"/>':'')+'</svg>';}
 const pill=t=>`<span class="pill" style="background:${hex(TYPE_COLOR[t])}">${cap(t)}</span>`;
 function renderStarters(){$('starters').innerHTML=['embercub','splashkit','sproutle'].map(k=>`<button class="st${k===chosen?' on':''}" data-k="${k}">${icon(k)}<b>${cname(k,1)}</b>${pill(SPECIES[k].type)}<small>evolves into ${cname(k,2)}</small></button>`).join('');}
-function renderDex(){if(tabMode==='dex')drawVRDex();
-  $('teamList').innerHTML=team.map((m,i)=>`<div class="dc">${icon(m.key,false,m.stage)}<b>${cname(m.key,m.stage)}</b><span class="stars">${starsOf(m.key,m.stage)}</span><span>Lv ${m.lvl} ${pill(SPECIES[m.key].type)}</span>${m.timeout>0?`<span class="cur" style="color:#c0392b">Time-out: ${mins(m.timeout)} min left</span>`:partner&&i===partnerIdx?'<span class="cur">Your partner</span>':`<button data-i="${i}">Make partner</button>`}</div>`).join('');
+function mergeBtn(m,i){const p=mergePlan(m);return !p||!p.have?'':p.ok?`<button class="mg" data-mg="${i}">${p.elder?'Combine: +'+MERGE_LV+' levels':'Combine to evolve'}</button>`:`<span class="mgn">${p.more} more to combine</span>`;}
+let mergeP=null;
+const mergeCard=(m,s,l,c='')=>`<div class="dc ${c}">${icon(m.key,false,s)}<b>${cname(m.key,s)}</b><span class="stars">${starsOf(m.key,s)}</span><span>Lv ${l}</span></div>`;
+function openMerge(p){mergeP=p;$('mergeTitle').textContent=p.elder?'Make '+cname(p.m.key,4)+' stronger?':'Evolve '+cname(p.m.key,p.m.stage)+'?';
+  $('mergeBody').innerHTML=`<div class="mgr">${mergeCard(p.m,p.m.stage,p.m.lvl)}<span class="ar" aria-label="becomes">➜</span>${mergeCard(p.m,p.stage,p.lvl,'res')}</div><p><b>${p.use.length>1?'These '+p.use.length+' join in and leave':'This one joins in and leaves'} your team for good:</b></p><div class="mgr use">${p.use.map(o=>mergeCard(o,o.stage,o.lvl)).join('')}</div>`;
+  $('mergeBox').hidden=false;const y=$('mergeYes');y.disabled=true;clearTimeout(openMerge.h);openMerge.h=setTimeout(()=>y.disabled=false,700);$('mergeNo').focus();}
+function closeMerge(){mergeP=null;$('mergeBox').hidden=true;}
+function renderDex(){if(tabMode==='dex')drawVRDex();else if(tabMode==='merge')drawVRMerge();
+  $('teamList').innerHTML=team.map((m,i)=>`<div class="dc">${icon(m.key,false,m.stage)}<b>${cname(m.key,m.stage)}</b><span class="stars">${starsOf(m.key,m.stage)}</span><span>Lv ${m.lvl} ${pill(SPECIES[m.key].type)}</span>${m.timeout>0?`<span class="cur" style="color:#c0392b">Time-out: ${mins(m.timeout)} min left</span>`:partner&&i===partnerIdx?'<span class="cur">Your partner</span>':`<button data-i="${i}">Make partner</button>`}${mergeBtn(m,i)}</div>`).join('');
   $('dexList').innerHTML=KEYS.map(k=>dex[k]?`<div class="dc">${icon(k,false,dexTop[k])}<b>${cname(k,dexTop[k])}</b>${pill(SPECIES[k].type)}<span>Caught ×${dex[k]}</span></div>`:`<div class="dc">${icon(k,true)}<b>???</b><span>${SPECIES[k].legend?(allButLegend()?'Legendary: hidden deep in the caves. Only mythic critters can hurt it':'Legendary: appears after you catch every other critter, mythics too'):isMythic(k)?(allRegular()?'Mythic: find the gold star!':'Mythic: appears after you catch every other critter'):SPECIES[k].tundra?'Lives in the snowy Frostglow Tundra':'Not caught yet'}</span></div>`).join('');
   $('dexNum').textContent=Object.keys(dex).filter(k=>!SPECIES[k].boss).length+'/'+KEYS.length;
   if(bossState)$('dexList').insertAdjacentHTML('beforeend',dex.ivorath?`<div class="dc godc">${icon('ivorath',false,1)}<b>Ivorath</b>${pill('ice')}<span><i class="god">GOD CRITTER</i> The Destroyer of Worlds. It rode a meteor here after shattering worlds across the stars. Caught ×${dex.ivorath}</span></div>`:`<div class="dc godc">${icon('ivorath',true)}<b>???</b><span><i class="god">GOD CRITTER</i> The Destroyer of Worlds crashed down in the forest! Find the crater.</span></div>`);}
-function toggleDex(open){if(open&&document.pointerLockElement)document.exitPointerLock();renderDex();$('dex').hidden=!open;}
+function toggleDex(open){closeMerge();if(open&&document.pointerLockElement)document.exitPointerLock();renderDex();$('dex').hidden=!open;}
 function startGame(cont){if(started)return;started=true;try{ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}initMusic();setMusic(MUS.on);
   $('start').hidden=true;if(!renderer.xr.isPresenting)$('hud').hidden=false;
   if(cont&&saved&&saved.team&&saved.team.length){team=saved.team;dex=saved.dex||{};dexTop=saved.dexTop||{};MODE=MODE_NAME[saved.mode]?saved.mode:'easy';ORBS=saved.orbs??100;orbClock=saved.oc||0;bossState=saved.boss==='arrived'||saved.boss==='caught'?saved.boss:null;{let pi=Math.min(saved.pi||0,team.length-1);if(team[pi].timeout>0)pi=team.findIndex(t=>!(t.timeout>0));if(pi>=0)setPartner(pi);}if(saved.night){nightTarget=1;night=1;$('nightBtn').textContent='Make it day';}msg('Welcome back! Your team is ready.');}
@@ -2353,7 +2386,9 @@ $('loadCode').addEventListener('click',()=>{const d=readCode($('codeBox').value)
 $('startLoad').addEventListener('click',()=>{const d=readCode($('startCode').value);if(!d){$('startNote').textContent='That code did not work. Check that you pasted all of it.';return;}saved=d;startGame(true);save();});
 setInterval(()=>{if(started)save();},30000);addEventListener('pagehide',()=>{if(started)save();});
 $('dexBtn').addEventListener('click',()=>toggleDex(true));$('dexClose').addEventListener('click',()=>toggleDex(false));
-$('teamList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b||(partner&&partner.evo)||team[+b.dataset.i].timeout>0)return;setPartner(+b.dataset.i);msg('Go, '+cname(partner.key,partner.stage)+'!');renderDex();});
+$('teamList').addEventListener('click',e=>{const g=e.target.closest('button[data-mg]');if(g){const p=mergePlan(team[+g.dataset.mg]);if(p&&p.ok&&!mergeBusy())openMerge(p);else renderDex();return;}const b=e.target.closest('button[data-i]');if(!b||(partner&&partner.evo)||team[+b.dataset.i].timeout>0)return;setPartner(+b.dataset.i);msg('Go, '+cname(partner.key,partner.stage)+'!');renderDex();});
+$('mergeNo').addEventListener('click',closeMerge);
+$('mergeYes').addEventListener('click',()=>{const p=mergeP;closeMerge();if(p&&!doMerge(p)){msg('Your team just changed. Try combining again.');renderDex();}});
 const vb=VRButton.createButton(renderer);vb.removeAttribute('style');$('vrSlot').appendChild(vb);
 renderer.xr.addEventListener('sessionstart',()=>{camera.position.set(0,0,0);camera.rotation.set(0,0,0);startGame(!!(saved&&saved.team));$('hud').hidden=true;});
 renderer.xr.addEventListener('sessionend',()=>{camera.position.set(0,1.6,0);pitch=0;if(started)$('hud').hidden=false;});
@@ -2495,7 +2530,7 @@ const JOY={L:{x:0,y:0},R:{x:0,y:0}};
 $('tAtk').addEventListener('click',()=>partnerAttack(camera.getWorldPosition(V()),camera.getWorldDirection(V())));
 $('tThrow').addEventListener('click',throwDesktop);
 addEventListener('keydown',e=>{keys[e.code]=true;if(!started)return;
-  if(e.code==='KeyC'){toggleDex($('dex').hidden);return;}if(!playing())return;
+  if(e.code==='Escape'&&!$('mergeBox').hidden){closeMerge();return;}if(e.code==='KeyC'){toggleDex($('dex').hidden);return;}if(!playing())return;
   if(e.code==='Space'){e.preventDefault();throwDesktop();}if(e.code==='KeyF')partnerAttack(camera.getWorldPosition(V()),camera.getWorldDirection(V()));
   if(e.code==='KeyX')cyclePartner();if(e.code==='KeyN')setNight(!nightTarget);if(e.code==='KeyM')setMusic(!MUS.on);});
 addEventListener('keyup',e=>{keys[e.code]=false;});
@@ -2571,7 +2606,7 @@ for(let i=0;i<2;i++){const c=renderer.xr.getController(i);rig.add(c);c.userData.
     const ri=new THREE.Mesh(new THREE.RingGeometry(.03,.044,32),rm(0xffffff));ri.renderOrder=999;tg.add(ri);}
   c.addEventListener('connected',e=>{c.userData.hand=e.data.handedness;if(e.data.handedness==='left'){c.add(wrist);c.add(mapTab3d);drawWrist();}});
   c.addEventListener('disconnected',()=>{c.userData.hand=null;if(wrist.parent===c){c.remove(wrist);c.remove(mapTab3d);}});
-  c.addEventListener('selectstart',()=>{if(PT.on){portalPress(c);return;}if(!started)startGame(!!(saved&&saved.team));else if(c.userData.hand==='left'&&mapTab3d.parent===c){setTabMode(tabMode==='map'?'dex':'map');return;}const o=makeOrb();o.position.set(0,0,-.07);c.add(o);c.userData.held=o;});
+  c.addEventListener('selectstart',()=>{if(PT.on){portalPress(c);return;}if(!started)startGame(!!(saved&&saved.team));else if(c.userData.hand==='left'&&mapTab3d.parent===c){setTabMode(tabMode==='map'?'dex':tabMode==='dex'?'merge':'map');return;}const o=makeOrb();o.position.set(0,0,-.07);c.add(o);c.userData.held=o;});
   c.addEventListener('selectend',()=>{if(PT.on){portalRelease(c);return;}const o=c.userData.held;if(!o)return;c.userData.held=null;const wp=o.getWorldPosition(V());c.remove(o);
     const h=c.userData.hist,{d}=ctrlRay(c);let vel=V();
     if(h.length>1){const a=h[0],b=h[h.length-1];vel=b.p.clone().sub(a.p).divideScalar(Math.max(.016,b.t-a.t)).multiplyScalar(1.5);}
@@ -2588,11 +2623,11 @@ for(let i=0;i<2;i++){const c=renderer.xr.getController(i);rig.add(c);c.userData.
 let turnLock=false;const btnWas={};
 function vrInput(dt){const s=renderer.xr.getSession();if(!s)return;
   for(const src of s.inputSources){const gp=src.gamepad;if(!gp)continue;const ax=gp.axes[2]||0,ay=gp.axes[3]||0,hd=src.handedness;
-    if(hd==='left'&&tabMode==='dex'){const v=Math.abs(ax)>Math.abs(ay)?ax:ay;if(Math.abs(v)>.6&&!pageLatch){pageLatch=true;dexPage+=v>0?1:-1;drawVRDex();sfx('pop');}if(Math.abs(ax)<.3&&Math.abs(ay)<.3)pageLatch=false;}
+    if(hd==='left'&&tabMode!=='map'){const v=Math.abs(ax)>Math.abs(ay)?ax:ay;if(Math.abs(v)>.6&&!pageLatch){pageLatch=true;if(tabMode==='dex'){dexPage+=v>0?1:-1;drawVRDex();}else mergeFlip(v>0?1:-1);sfx('pop');}if(Math.abs(ax)<.3&&Math.abs(ay)<.3)pageLatch=false;}
     else if(hd==='left'&&(Math.abs(ax)>.15||Math.abs(ay)>.15)){const f=fwdFlat(),r=V(-f.z,0,f.x);rig.position.addScaledVector(f,-ay*2.8*dt).addScaledVector(r,ax*2.8*dt);}
     if(hd==='right'){if(Math.abs(ax)>.7&&!turnLock){turnLock=true;const head=camera.getWorldPosition(V()),loc=rig.worldToLocal(head.clone());rig.rotation.y-=Math.sign(ax)*Math.PI/6;rig.updateMatrixWorld(true);const after=rig.localToWorld(loc);rig.position.x+=head.x-after.x;rig.position.z+=head.z-after.z;}
       if(Math.abs(ax)<.3)turnLock=false;}
-    for(const bi of[4,5]){const k=hd+bi,pr=!!(gp.buttons[bi]&&gp.buttons[bi].pressed);if(pr&&!btnWas[k]){if(bi===4)cyclePartner();else setNight(!nightTarget);}btnWas[k]=pr;}}}
+    for(const bi of[4,5]){const k=hd+bi,pr=!!(gp.buttons[bi]&&gp.buttons[bi].pressed);if(bi===4&&hd==='left'&&(tabMode==='merge'||mHold.on)){mergeHold(pr,pr&&!btnWas[k],dt);btnWas[k]=pr;continue;}if(pr&&!btnWas[k]){if(bi===4)cyclePartner();else setNight(!nightTarget);}btnWas[k]=pr;}}}
 function desktopMove(dt){const f=V(-Math.sin(yaw),0,-Math.cos(yaw)),r=V(Math.cos(yaw),0,-Math.sin(yaw));let mf=0,mr=0;
   if(keys.KeyW||keys.ArrowUp||touchWalk)mf++;if(keys.KeyS||keys.ArrowDown)mf--;if(keys.KeyD)mr++;if(keys.KeyA)mr--;
   if(keys.ArrowLeft||keys.KeyQ)yaw+=dt*1.8;if(keys.ArrowRight||keys.KeyE)yaw-=dt*1.8;
@@ -2787,9 +2822,9 @@ const mapTab3d=new THREE.Group();let mapScr,dexScr;{const fr=new THREE.Mesh(new 
   dexScr=new THREE.Mesh(new THREE.PlaneGeometry(.2,.25),new THREE.MeshBasicMaterial({map:vdexTex,fog:false}));dexScr.position.set(0,-.017,.002);dexScr.visible=false;
   mapTab3d.add(fr,bg,tb,mapScr,dexScr);mapTab3d.position.set(.2,.09,.05);mapTab3d.rotation.set(-1,-.35,0);}
 function drawTabBar(){const x=tabCv.getContext('2d');x.clearRect(0,0,512,72);x.fillStyle='#061226';x.fillRect(0,0,512,72);
-  [['MAP','map',0],['CRITTERDEX','dex',256]].forEach(([t,m,x0])=>{const on=tabMode===m;x.fillStyle=on?'#3df5ff':'#12304a';rr(x,x0+6,6,244,60,22);x.fill();x.fillStyle=on?'#061226':'#7fb8d6';x.font='800 30px "Baloo 2",sans-serif';x.textAlign='center';x.fillText(t,x0+128,47);});x.textAlign='left';tabTex.needsUpdate=true;}
+  [['MAP','map',0,128],['CRITTERDEX','dex',132,204],['COMBINE','merge',340,172]].forEach(([t,m,x0,w])=>{const on=tabMode===m;x.fillStyle=on?'#3df5ff':'#12304a';rr(x,x0+4,6,w-8,60,22);x.fill();x.fillStyle=on?'#061226':'#7fb8d6';x.font='800 27px "Baloo 2",sans-serif';x.textAlign='center';x.fillText(t,x0+w/2,46,w-24);});x.textAlign='left';tabTex.needsUpdate=true;}
 const iconImg={};
-function iconBmp(k,grey,st){const id=k+(grey?'g':'')+st;let im=iconImg[id];if(!im){im=new Image();im.onload=()=>{if(tabMode==='dex')drawVRDex();};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(icon(k,grey,st).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" '));iconImg[id]=im;}return im.complete&&im.naturalWidth?im:null;}
+function iconBmp(k,grey,st){const id=k+(grey?'g':'')+st;let im=iconImg[id];if(!im){im=new Image();im.onload=()=>{if(tabMode==='dex')drawVRDex();else if(tabMode==='merge')drawVRMerge();};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(icon(k,grey,st).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" '));iconImg[id]=im;}return im.complete&&im.naturalWidth?im:null;}
 function wrapTxt(x,t,cx,y,w,lh,maxL){const ws=t.split(' ');let line='',n=0;for(let i=0;i<ws.length;i++){const tst=line?line+' '+ws[i]:ws[i];if(x.measureText(tst).width>w&&line){if(n===maxL-1){while(x.measureText(line+'…').width>w)line=line.slice(0,-1);x.fillText(line+'…',cx,y+n*lh);return;}x.fillText(line,cx,y+n*lh);n++;line=ws[i];}else line=tst;}if(line)x.fillText(line,cx,y+n*lh);}
 function dexEntries(){const L=KEYS.slice();if(bossState)L.push('ivorath');return L;}
 function dexHint(k){const S=SPECIES[k];if(S.boss)return 'Crashed down in the forest! Find the crater.';if(S.legend)return allButLegend()?'Hidden deep in the caves. Only mythics can hurt it':'Appears after every other critter is caught';if(isMythic(k))return allRegular()?'Mythic: find the gold star on your map!':'Appears after you catch every other critter';return S.tundra?'Lives in the snowy Frostglow Tundra':'Not caught yet';}
@@ -2810,7 +2845,28 @@ function drawVRDex(){const x=vdexCv.getContext('2d'),L=dexEntries(),PER=6,pages=
     else wrapTxt(x,dexHint(k),cx+117,cy+136,220,17,2);x.textAlign='left';});
   x.fillStyle='#7fb8d6';x.font='700 20px "Baloo 2",sans-serif';x.fillText('◀ ▶  Left stick: flip pages',18,622);x.textAlign='right';x.fillStyle='#ffffff';x.fillText('Page '+(dexPage+1)+'/'+pages,494,622);x.textAlign='left';
   vdexTex.needsUpdate=true;}
-function setTabMode(m){tabMode=m;mapScr.visible=m==='map';dexScr.visible=m==='dex';drawTabBar();if(m==='dex')drawVRDex();sfx('pop');}
+/* Combine screen on the tablet: left stick picks a kind, holding X combines (a quick tap does nothing) */
+let mergeKey=null;const mHold={on:false,t:0,p:null,step:0},HOLD_T=1.5;
+function mergeAt(L){const i=L.findIndex(p=>p.m.key===mergeKey);return i<0?0:i;}
+function mergeFlip(d){mHold.on=false;const L=mergeList();if(L.length)mergeKey=L[(mergeAt(L)+d+L.length)%L.length].m.key;drawVRMerge();}
+function mergeHold(pr,edge,dt){if(edge&&tabMode==='merge'){const L=mergeList(),p=L[mergeAt(L)];if(!p)msg('Catch two of the same critter first!');else if(!p.ok)msg('Catch '+p.more+' more '+SPECIES[p.m.key].names[0]+' to combine!');else{mergeKey=p.m.key;Object.assign(mHold,{on:true,t:0,p,step:0});}drawVRMerge();return;}
+  if(!mHold.on)return;if(!pr){mHold.on=false;msg('Keep holding X to combine.');drawVRMerge();return;}
+  mHold.t+=dt;if(mHold.t>=HOLD_T){mHold.on=false;if(!doMerge(mHold.p))msg('Your team just changed. Try combining again.');drawVRMerge();return;}
+  const s=Math.floor(mHold.t/HOLD_T*12);if(s!==mHold.step){mHold.step=s;drawVRMerge();}}
+function drawVRMerge(){const x=vdexCv.getContext('2d'),L=mergeList(),i=mergeAt(L),p=mHold.on?mHold.p:L[i],F=(w,s)=>x.font=w+' '+s+'px "Baloo 2",sans-serif';
+  x.fillStyle='#0a1a30';x.fillRect(0,0,512,640);x.textAlign='left';x.fillStyle='#ffffff';F(800,34);x.fillText('Combine',18,44);
+  if(!p){x.textAlign='center';F(700,26);x.fillStyle='#bfe9ff';wrapTxt(x,'Catch more of the same critter, then combine them here to make one evolve!',256,280,420,36,4);x.textAlign='left';vdexTex.needsUpdate=true;return;}
+  const n=L.filter(q=>q.ok).length;x.textAlign='right';F(700,22);x.fillStyle=n?'#5dff9a':'#ffb020';x.fillText(n?n+' ready':'None ready yet',494,40);x.textAlign='center';
+  const card=(m,s,l,cx,cy,w,h,ic,col,line)=>{x.fillStyle=col;rr(x,cx,cy,w,h,20);x.fill();x.lineWidth=3;x.strokeStyle=line;x.stroke();const im=iconBmp(m.key,false,s);if(im)x.drawImage(im,cx+w/2-ic/2,cy+6,ic,ic);x.fillStyle='#ffffff';F(800,w>200?24:19);x.fillText(cname(m.key,s),cx+w/2,cy+h-34,w-14);x.fillStyle='#ffd23f';F(700,w>200?21:17);x.fillText('Lv '+l,cx+w/2,cy+h-11);};
+  card(p.m,p.m.stage,p.m.lvl,18,64,206,200,130,'#163a55','#3df5ff');card(p.m,p.stage,p.lvl,288,64,206,200,130,'#35205e','#c89bff');
+  x.fillStyle='#c89bff';x.beginPath();x.moveTo(236,146);x.lineTo(254,146);x.lineTo(254,130);x.lineTo(278,160);x.lineTo(254,190);x.lineTo(254,174);x.lineTo(236,174);x.closePath();x.fill();
+  x.fillStyle='#bfe9ff';F(700,23);x.fillText(p.use.length>1?'These join in and leave your team:':'This one joins in and leaves your team:',256,304,480);
+  const N=p.use.length+p.more,W=170,x0=256-(N*W+(N-1)*16)/2;for(let j=0;j<N;j++){const o=p.use[j],cx=x0+j*(W+16);if(o)card(o,o.stage,o.lvl,cx,320,W,160,94,'#4a2f1c','#ffb020');
+    else{x.fillStyle='#101f33';rr(x,cx,320,W,160,20);x.fill();x.lineWidth=3;x.strokeStyle='#24405c';x.stroke();x.fillStyle='#8aa3b8';F(800,60);x.fillText('?',cx+W/2,404);F(700,19);x.fillText('Catch 1 more',cx+W/2,452);}}
+  x.fillStyle=p.ok?'#4a2090':'#24405c';rr(x,40,500,432,74,37);x.fill();if(mHold.on){x.save();rr(x,40,500,432,74,37);x.clip();x.fillStyle='#22c3b6';x.fillRect(40,500,432*Math.min(1,mHold.t/HOLD_T),74);x.restore();}
+  x.fillStyle=p.ok?'#ffffff':'#8aa3b8';F(800,30);x.fillText(p.ok?(mHold.on?'Keep holding...':p.elder?'Hold X: +'+MERGE_LV+' levels':'Hold X to evolve'):'Catch '+p.more+' more!',256,547);
+  x.textAlign='left';x.fillStyle='#7fb8d6';F(700,20);x.fillText('◀ ▶  Left stick: next critter',18,622);x.textAlign='right';x.fillStyle='#ffffff';x.fillText((i+1)+'/'+L.length,494,622);x.textAlign='left';vdexTex.needsUpdate=true;}
+function setTabMode(m){tabMode=m;mapScr.visible=m==='map';dexScr.visible=m!=='map';mHold.on=false;drawTabBar();if(m==='dex')drawVRDex();else if(m==='merge')drawVRMerge();sfx('pop');}
 drawTabBar();
 function star(x,cx,cy,r){x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);}x.closePath();x.fill();}
 function drawMap(){const x=mapCv.getContext('2d');x.drawImage(mapBg,0,0);
@@ -3015,7 +3071,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
     rig.position.y+=(ty-rig.position.y)*Math.min(1,dt*10);if(Math.abs(ty-rig.position.y)>2&&Math.hypot(rx-BX,rz-BZ)>BCR+2)rig.position.y=ty;}
   if(PT.on)portalTick(dt,t);else portalClosingTick(dt);
   BAN.update(t,dt,rig.position);if(started){updateCaches(dt);tickCrater(dt);if(bossState==='arrived'&&!CIN&&!dex.ivorath&&((tickCrater.k=(tickCrater.k||0)+dt)>6)){tickCrater.k=0;if(!wild.some(w=>w.key==='ivorath'))spawnBoss();}}
-  for(let i=0;i<team.length;i++){const m=team[i];if(m.timeout>0){m.timeout-=dt;if(m.timeout<=0){m.timeout=0;msg(cname(m.key,m.stage)+' is back from time-out!');if(!partner)setPartner(i);save();}}}
+  for(let i=0;i<team.length;i++){const m=team[i];if(m.timeout>0){m.timeout-=dt;if(m.timeout<=0){m.timeout=0;msg(cname(m.key,m.stage)+' is back from time-out!');if(!partner)setPartner(i);save();if(tabMode==='merge')drawVRMerge();}}}
   if(renderer.xr.isPresenting){const now=performance.now()/1000;for(const c of ctrls){const h=c.userData.hist;h.push({p:c.getWorldPosition(V()),t:now});while(h.length>2&&now-h[0].t>.12)h.shift();}}
   updateNight(dt);updatePartner(dt);for(let i=wild.length-1;i>=0;i--)updateWild(wild[i],dt);camera.getWorldPosition(camW);for(const w of wild)fogHide(w);for(const w of wild){alive(w,dt);updateKids(w,dt);}if(partner){alive(partner,dt);updateKids(partner,dt);}updateOrbs(dt);updateCaptures(dt);updateFx(dt,t);
   hudT-=dt;if(hudT<0&&started){hudT=.3;const pp=playerPos(),a0=areaAt(pp.x,pp.z),a=curArea===-2||a0===nextArea?a0:curArea;nextArea=a0;if(a!==curArea){const first=curArea===-2;curArea=a;if(!first)msg('Entering '+areaName(a));}updateHud();drawMap();}
