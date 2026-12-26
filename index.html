@@ -2150,7 +2150,7 @@ function floatText(txt,pos,color='#17324d',big=1){const c=document.createElement
 function burst(pos,color,n=16,sp=1.6){for(let i=0;i<n;i++){const m=new THREE.Mesh(PG,new THREE.MeshBasicMaterial({color,transparent:true}));m.position.copy(pos);scene.add(m);parts.push({m,v:V(rnd(-1,1),rnd(.5,2.2),rnd(-1,1)).multiplyScalar(sp),life:rnd(.5,.9)});}}
 let ac=null;
 const SFX={throw:[500,900,.12,'triangle'],zap:[700,300,.15,'square'],hit:[220,80,.15,'sawtooth'],pop:[300,1200,.1,'sine'],click:[900,880,.05,'square'],fail:[400,150,.3,'sine']};
-function tone(f1,f2,d,type,delay=0){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.1,t);g.gain.exponentialRampToValueAtTime(.001,t+d+.05);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.1);}
+function tone(f1,f2,d,type,delay=0,vol=.1){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(Math.min(.001,vol),t+d+.05);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.1);}
 function sfx(k){if(k==='win'){[523,659,784,1046].forEach((f,i)=>tone(f,f,.14,'triangle',i*.11));return;}
   if(k==='evolve'){[392,523,659,784,1046,1318].forEach((f,i)=>tone(f,f*1.01,.2,'triangle',i*.13));return;}
   if(k==='charge'){tone(200,1400,1.7,'sine');return;}const p=SFX[k];tone(p[0],p[1],p[2],p[3]);}
@@ -2198,12 +2198,15 @@ function wormTrail(o){if(!o.segs||!o.trail)return;const sc=o.g.scale.x,p=o.g.pos
     const q=T[Math.max(0,i)],g=o.segs[s],d=Math.hypot(q.x-prev.x,q.y-prev.y,q.z-prev.z)||1,f=Math.min(1,(want-acc)/d);
     g.position.set(prev.x+(q.x-prev.x)*f,prev.y+(q.y-prev.y)*f,prev.z+(q.z-prev.z)*f);const ahead=s?o.segs[s-1].position:V(p.x,hy,p.z);g.lookAt(ahead);g.visible=o.g.visible;}
   let tot=0;for(let j=T.length-1;j>0;j--){tot+=Math.hypot(T[j].x-T[j-1].x,T[j].z-T[j-1].z);if(tot>need){T.splice(0,j-1);break;}}}
+// digging is not an attack: a soft low rumble that fades with distance and is silent past DIG_R
+const DIG_R=25;
+function digSound(x,z){const k=1-Math.hypot(x-camW.x,z-camW.z)/DIG_R;if(k<=0)return;tone(95,48,.5,'sine',0,.14*k);tone(130,60,.35,'triangle',.12,.05*k);}
 function makeHole(x,z,s){const y=heightAt(x,z)+.04,g=new THREE.Group();g.position.set(x,y,z);
   const dk=new THREE.Mesh(new THREE.CircleGeometry(1.15*s,24),new THREE.MeshBasicMaterial({color:0x120804,transparent:true}));dk.rotation.x=-Math.PI/2;
   const rg=new THREE.Mesh(new THREE.TorusGeometry(1.2*s,.16*s,8,28),new THREE.MeshBasicMaterial({color:0xc0401a,transparent:true}));rg.rotation.x=-Math.PI/2;rg.position.y=.04;
   const gl=new THREE.Mesh(new THREE.CircleGeometry(.75*s,20),new THREE.MeshBasicMaterial({color:0xff5a1a,transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));gl.rotation.x=-Math.PI/2;gl.position.y=.02;
   g.add(dk,rg,gl);const rm=M(0x6a5c4a,0,{flatShading:true});for(let i=0;i<8;i++){const a=i/8*TAU+rnd(0,.4),r=rnd(1.3,1.8)*s;part(g,ICO,rm,[Math.cos(a)*r,.1*s,Math.sin(a)*r],rnd(.15,.32)*s,[rnd(0,3),rnd(0,3),0]);}
-  scene.add(g);holes.push({g,mats:[dk.material,rg.material,gl.material],life:28});burst(V(x,y+.4,z),0x8a6a4a,22,2.2);sfx('hit');}
+  scene.add(g);holes.push({g,mats:[dk.material,rg.material,gl.material],life:28});burst(V(x,y+.4,z),0x8a6a4a,22,2.2);digSound(x,z);}
 /* ================= theme music ================= */
 const MUS={on:true,step:0,next:0,bus:null,gain:null,echo:null,pad:null,noise:null};
 try{MUS.on=localStorage.getItem('cqMusic')!=='off';}catch(e){}
