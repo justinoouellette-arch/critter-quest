@@ -980,7 +980,7 @@ const BUILD={
       [r,H,hr,S]=[[.235,.25,.2,.52],[.225,.31,.19,.74],[.25,.37,.205,.95]][st-1],cy=1,hy=cy+H*.86+hr*.5,hz=.05;
     // round snowy body, soft grey flecks, fluffy trousers and talons
     part(b,SPH,w,[0,cy,0],[r,H,r*.94]);part(b,SPH,w,[0,hy,hz],[hr*1.08,hr,hr*.95]);
-    fur(b,[0,cy,0],[r,H,r*.94],[340,400,460][st-1],[.075,.08,.09][st-1],[w,w,w,w,w2,w2,gy],{flow:[0,-1,-.1],lift:.35,w:.38,glow:A,gp:.05});
+    fur(b,[0,cy,0],[r,H,r*.94],[340,400,430][st-1],[.075,.08,.09][st-1],[w,w,w,w,w2,w2,gy],{flow:[0,-1,-.1],lift:.35,w:.38,glow:A,gp:.05});
     fur(b,[0,hy,hz-.01],[hr*1.08,hr,hr*.95],190,.06,[w,w,w2],{flow:[0,-.3,-1],lift:.4,w:.34,skip:d=>d.z>.5});
     fur(b,[0,cy+H*.72,.03],[r*.9,H*.26,r*.86],110+st*20,.1,[w,w2],{flow:[0,-.8,.1],lift:.8,w:.3,glow:A,gp:.12});
     for(const k of[-1,1]){part(b,SPH,w,[k*r*.42,cy-H*.86,.05],[r*.34,H*.34,r*.36]);for(let i=0;i<3;i++)part(b,CONE,bill,[k*r*.42+(i-1)*.032,cy-H*1.2,.1],[.013,.07,.013],[2.5,0,0]);}
@@ -998,19 +998,26 @@ const BUILD={
       for(let i=0;i<n-1;i++){const t=i/(n-2);blade(g,k*S*(.05+t*.76),.012,.04,k*(.04+t*t*.9),S*.25,S*.06,i%2?w:gy);}
       for(let i=0;i<n-2;i++){const t=i/(n-3);blade(g,k*S*(.05+t*.7),.026,.055,k*(.04+t*t*.7),S*.15,S*.058,w);}}
     for(let i=0;i<7;i++){const t=(i-3)/3;blade(b,t*.05,cy-H*.62-Math.abs(t)*.004,-r*.6,t*.5,.26+st*.05,.045,i%2?w2:w,tipG);}
-    // the antlers: a sweeping main beam on each side with curved points, pale at the root, bright blue, then violet at the tips
-    const L=[.52,.86,1.2][st-1],R=[.03,.037,.045][st-1],T=[[.34,.66],[.13,.38,.6,.8],[.1,.25,.4,.55,.7,.84]][st-1],mats=[G(0xdcf6ff,.35,1.5),G(0xaaf2ff,.5,2),G(0x6feaff,.7,2.5),G(0x7fd0ff,.72,2.6),G(0x94b4ff,.74,2.6),G(0xb39bff,.76,2.7)],bead=G(0xf0e6ff,1,3);
-    for(const k of[-1,1]){const o=V(k*hr*.42,hy+hr*.8,hz-hr*.15),beam=new THREE.CatmullRomCurve3([[0,-.04,0],[.2,.15,-.1],[.45,.4,-.14],[.53,.72,-.03],[.42,1,.13]].map(p=>V(o.x+k*p[0]*L,o.y+p[1]*L,o.z+p[2]*L)));
-      antler(b,beam,R,R*.3,14,mats,[0,.15,.3,.6,.75,.88,1]);part(b,S_LO,bead,beam.getPoint(1).toArray(),R*.62);
-      T.forEach((t,i)=>{const p=beam.getPointAt(t),q=L*(.36-.16*t)*(i===0&&st>1?.85:1),f=i%2?-.12:.42,c=new THREE.CatmullRomCurve3([p.clone(),V(p.x+k*q*.34,p.y+q*.3,p.z+q*f*.8),V(p.x+k*q*(.42-.25*t),p.y+q,p.z+q*f*1.25)]),r0=R*(1-.62*t)*.8;
-        antler(b,c,r0,r0*.3,6,mats.slice(2),[0,.34,.5,.67,1]);part(b,S_LO,bead,c.getPoint(1).toArray(),R*.5);});
-      part(b,S_MID,w,[o.x,o.y-.01,o.z],[R*2.1,R*1.3,R*2.1]);}
+    // the antlers: thick sweeping beams crowded with forked points, pale at the root, bright blue, then violet at the tips
+    const L=[.54,.88,1.2][st-1],R=[.042,.054,.066][st-1],mats=[G(0xdcf6ff,.35,1.5),G(0xaaf2ff,.5,2),G(0x6feaff,.7,2.5),G(0x7fd0ff,.72,2.6),G(0x94b4ff,.74,2.6),G(0xb39bff,.76,2.7)],bead=G(0xf0e6ff,1,3);
+    for(const k of[-1,1]){const o=V(k*hr*.46,hy+hr*.78,hz-hr*.15),crv=a=>new THREE.CatmullRomCurve3(a.map(q=>q.isVector3?q:V(o.x+k*q[0]*L,o.y+q[1]*L,o.z+q[2]*L)));
+      // a point: grows from p toward (out, up, front), curls up at the end, and can fork again
+      const point=(p,dx,dy,dz,len,r,fork)=>{const e=V(p.x+k*dx*len,p.y+dy*len,p.z+dz*len),c=crv([p.clone(),V(p.x+k*dx*len*.62,p.y+dy*len*.36,p.z+dz*len*.62),e]);antler(b,c,r,r*.32,4,mats.slice(2),[0,.25,.5,.75,1],5);part(b,S_LO,bead,[e.x,e.y,e.z],r*.62);
+        if(fork)point(c.getPointAt(.45),dx*.2+.42,.8,dz*-.9,len*.56,r*.7);};
+      const beam=crv([[0,-.05,0],[.21,.14,-.1],[.47,.38,-.14],[.57,.7,-.03],[.47,1,.13]]);antler(b,beam,R,R*.42,14,mats,[0,.15,.3,.6,.75,.88,1]);
+      const T=[[.2,.42,.64,.84],[.1,.24,.38,.52,.66,.8,.92],[.08,.2,.32,.44,.56,.68,.8,.92]][st-1];
+      T.forEach((t,i)=>{const p=beam.getPointAt(t),w=i%4;point(p,[.12,.62,-.5,.4][w],[.85,.8,.86,.9][w],[.62,-.2,.1,-.55][w],L*(.44-.17*t),R*(1-.55*t)*.74,st>1&&i<T.length-1);});
+      const top=beam.getPoint(1);point(top,.1,1,.25,L*.17,R*.42);point(beam.getPointAt(.95),-.55,.85,.2,L*.2,R*.42);
+      // a second, shorter beam sweeps out behind the first
+      if(st>1){const q=beam.getPointAt(.16),back=crv([q,V(q.x+k*L*.24,q.y+L*.12,q.z-L*.16),V(q.x+k*L*.42,q.y+L*.36,q.z-L*.24),V(q.x+k*L*.44,q.y+L*.66,q.z-L*.16)]);antler(b,back,R*.72,R*.26,9,mats.slice(1),[0,.2,.45,.65,.85,1]);part(b,S_LO,bead,back.getPoint(1).toArray(),R*.36);
+        [.35,.55,.75].slice(0,st).forEach((t,i)=>point(back.getPointAt(t),i%2?.1:.6,.85,i%2?-.5:.1,L*(.34-.14*t),R*.44,st>2&&i<2));}
+      part(b,S_MID,w,[o.x,o.y-.01,o.z],[R*1.7,R*1.1,R*1.7]);}
     if(st>2)orbit(b,6,0x9ff4ff,.62,cy-.1,.022,.7);
     return hy+hr*.8+L+.04;},
 };
 /* fur: slim three-sided tufts combed back over a body part; the glowing ones shine at night */
 // a smooth, tapering, curved antler piece; its colors change along the length
-function antler(par,curve,r0,r1,seg,mats,cuts){const N=6,g=new THREE.TubeGeometry(curve,seg,r0,N,false),P=g.attributes.position,v=V();
+function antler(par,curve,r0,r1,seg,mats,cuts,N=6){const g=new THREE.TubeGeometry(curve,seg,r0,N,false),P=g.attributes.position,v=V();
   for(let i=0;i<=seg;i++){const c=curve.getPointAt(i/seg),s=1+(r1/r0-1)*i/seg;for(let j=0;j<=N;j++){const n=i*(N+1)+j;v.fromBufferAttribute(P,n).sub(c).multiplyScalar(s).add(c);P.setXYZ(n,v.x,v.y,v.z);}}
   const ix=[...g.index.array];mats.forEach((m,q)=>{const a=Math.round(cuts[q]*seg)*N*6,z=Math.round(cuts[q+1]*seg)*N*6,h=new THREE.BufferGeometry();h.setAttribute('position',P);h.setAttribute('normal',g.attributes.normal);h.setIndex(ix.slice(a,z));part(par,h,m,[0,0,0],1);});}
 const FURG=new THREE.ConeGeometry(1,1,3,1,true).translate(0,.5,0),ROSG=new THREE.RingGeometry(.52,1,7,1).rotateX(-Math.PI/2);
