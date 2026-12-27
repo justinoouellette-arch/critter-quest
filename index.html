@@ -67,7 +67,7 @@ h2{font-size:22px;margin:0 0 10px}
     <style>.code{margin:-6px 0 16px;font-size:15px}.code summary{cursor:pointer;font-weight:700;min-height:32px}.code textarea{width:100%;min-height:60px;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid #b9d6d0;padding:8px;margin:6px 0}#startNote{font-weight:700;color:#c0392b}</style>
     <div class="how">
       <div><b>In VR (Meta Quest)</b><ul><li>Left stick: walk. Right stick: turn</li><li>Hold the trigger, swing, let go: throw a Catch Orb</li><li>Grip button: your partner attacks where you point</li><li>Right stick up or down: pick another attack</li><li>X or A: switch partner. B: day or night</li><li>Y: switch between 1st and 3rd person</li><li>Left trigger: map, Critterdex, Combine or Badges on your tablet</li></ul></div>
-      <div><b>On a computer</b><ul><li>WASD or arrows: walk. Drag the mouse: look</li><li>Click or Space: throw. Right-click or F: attack</li><li>1, 2, 3 or the mouse wheel: pick another attack</li><li>V: switch between 1st and 3rd person</li><li>N: day or night. C: your team, badges, Critterdex and combining</li><li>H: wave at your friends when you play together</li></ul><b>On a phone or tablet</b><ul><li>Left stick: walk. Right stick: look around</li><li>Tap the screen or Throw: throw. Attack: your partner attacks. Once it knows more attacks, tap 1, 2 or 3</li><li>View button: switch between 1st and 3rd person</li></ul></div>
+      <div><b>On a computer</b><ul><li>WASD or arrows: walk. Drag the mouse: look</li><li>Click or Space: throw. Right-click or F: attack</li><li>1, 2, 3 or the mouse wheel: pick another attack</li><li>V: switch between 1st and 3rd person</li><li>N: day or night. C: your team, badges, Critterdex and combining</li><li>H: wave at your friends when you play together</li></ul><b>On a phone or tablet</b><ul><li>Left stick: walk. Right stick: look around</li><li>Tap the screen or Throw: throw. Attack: your partner attacks. Once it knows more attacks, tap 1, 2 or 3</li><li>Team &amp; Save: play with friends, turn the music on or off, and switch between 1st and 3rd person</li></ul></div>
     </div>
     <p class="tip">Every battle gives your partner XP. It evolves at <b>level 15</b>, <b>level 30</b> and <b>level 50</b> (its golden Elder form). It learns a <b>second attack</b> at its second form and a <b>third</b> at its third form: strong attacks hit harder but take longer to recharge. From 50 up to <b>level 100</b> its attacks keep getting stronger. You can also <b>combine</b> matching critters: 2 extras make the one you keep evolve, and each extra gives an Elder 2 more levels. Every type is great against some types and weak against others: water is great against fire! The Type guide in Team &amp; Save shows them all. Battle a critter until it says <b>Tired</b> to catch it easily, but be quick: after a moment it runs away, and if you don't catch it in time it gets its strength back. Stop attacking once it is tired: hitting a tired critter too many times hurts your partner too. Bring hurt critters to Nurse Sandy at the <b>Critter Hospital</b> (the pink heart on your map), and pick them up after 2 days and nights. Catch every regular critter to unlock the three mythic critters. Catch the mythics to unlock a legendary critter, which only mythic partners can hurt. And keep your eyes open: the forest is full of <b>secret badges</b>!</p>
   </div>
@@ -85,8 +85,8 @@ h2{font-size:22px;margin:0 0 10px}
 #area{font-weight:700;color:#0f6b6b}
 .tr{position:absolute;top:12px;right:12px;display:flex;gap:8px;pointer-events:auto}
 .tr button{border:0;border-radius:99px;min-height:46px;padding:4px 16px;font-weight:800;font-size:16px;color:var(--ink);background:var(--sun);box-shadow:0 4px 0 #c99a00}
-.tr #nightBtn{background:#1d2b6b;color:#fff;box-shadow:0 4px 0 #0c1440}.tr #musicBtn,.tr #viewBtn{background:#fff;}
-@media(max-width:600px){.tr{flex-direction:column;align-items:flex-end}.tr button{min-height:40px;font-size:14px;padding:2px 12px}}
+.tr #nightBtn{background:#1d2b6b;color:#fff;box-shadow:0 4px 0 #0c1440}
+@media(max-width:600px){.tr{flex-direction:column;align-items:flex-end}.tr button{min-height:42px;font-size:14px;line-height:1.15;padding:2px 12px}#dexCount{display:block;font-size:12px}#pcard{width:min(270px,calc(100vw - 152px))}}
 #toast{position:absolute;top:76px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:8px 20px;font-weight:700;font-size:17px;opacity:0;transition:opacity .3s;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
 #cross{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #17324d66}
@@ -145,7 +145,7 @@ h2{font-size:22px;margin:0 0 10px}
 </style>
 <div id="hud" hidden>
   <div id="pcard"><div id="pname"></div><div class="bar"><i id="php"></i></div><div class="bar xp"><i id="pxp"></i></div><div id="pinfo"></div><div id="orbInfo"></div><div id="hospInfo"></div><div id="area"></div></div>
-  <div class="tr"><button id="waveBtn" hidden>Wave</button><button id="friendsBtn">Friends</button><button id="musicBtn">Music on</button><button id="viewBtn"></button><button id="nightBtn">Make it night</button><button id="dexBtn">Team &amp; Save <span id="dexCount"></span></button></div>
+  <div class="tr"><button id="waveBtn" hidden>Wave</button><button id="nightBtn">Make it night</button><button id="dexBtn">Team &amp; Save <span id="dexCount"></span></button></div>
   <div id="toast"></div>
   <div id="cross"></div>
   <div id="hint">Drag to look · Click or Space: throw · Right-click or F: attack · 1 2 3: pick attack · V: view · N: night · M: music · C: team</div>
@@ -160,12 +160,14 @@ h2{font-size:22px;margin:0 0 10px}
 .save button{border:0;border-radius:99px;min-height:44px;padding:4px 16px;font-weight:700;font-size:15px;background:#0f6b6b;color:#fff}
 .save textarea{width:100%;min-height:64px;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid #b9d6d0;padding:8px;margin-top:8px}
 #saveNote{font-weight:700;color:#0f6b6b;font-size:15px;flex-basis:100%}#saveNote:empty{display:none}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}.opts button{flex:1 1 auto;border:0;border-radius:99px;min-height:46px;padding:4px 14px;font-weight:800;font-size:16px;color:var(--ink);background:#e3ebef;box-shadow:0 4px 0 #b3c2cb}
 /* Save and Back stay in reach at the top while the page scrolls */
 .dtop{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;margin:0 -8px 12px;padding:8px 8px 12px;background:#fff;border-radius:18px}
 .dtop::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 18px);height:36px;border-radius:10px 10px 0 0;background:#fff;z-index:-1}.save summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:#0f6b6b}.save summary::before{content:"▸";margin-right:8px}.save[open] summary::before{content:"▾"}
 @media(max-width:600px){.dtop .big{flex:1 1 0;padding:4px 10px;font-size:17px}}
 </style>
 <div id="dex" hidden><div class="panel"><div class="dtop"><button class="big" id="dexClose">Back to the forest</button><button class="big alt" id="saveNow">Save now</button><div id="saveNote" role="status"></div></div>
+  <div class="opts"><button id="friendsBtn">Friends</button><button id="musicBtn">Music on</button><button id="viewBtn"></button></div>
   <details class="save"><summary>Move your team to another device</summary><p>The game saves by itself after every catch, level-up and evolution. To play on another device, copy the save code here, then paste it there.</p>
     <div class="row"><button id="copyCode">Copy save code</button><button id="loadCode">Load from code</button></div>
     <textarea id="codeBox" aria-label="Save code" placeholder="Paste a save code here, then press Load from code"></textarea></details>
@@ -190,7 +192,7 @@ h2{font-size:22px;margin:0 0 10px}
 #netIn{text-align:center;letter-spacing:.14em;text-transform:uppercase}#netIn::placeholder{letter-spacing:.14em;color:#a9bcc8}.netb{background:#eaf6f3;border-radius:18px;padding:14px;margin:14px 0}.netb .big{width:100%}.netr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}.netr .big{width:auto}
 #netCode{font-weight:800;font-size:clamp(44px,13vw,68px);line-height:1.05;letter-spacing:.06em;text-align:center;color:#7a3fd0;user-select:text;-webkit-user-select:text}#netState{text-align:center}#netList{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#netList li{display:flex;align-items:center;gap:8px;background:#f0f7fa;border-radius:99px;padding:4px 14px 4px 8px;font-weight:800}#netList i{width:20px;height:20px;border-radius:50%}
 #netNote{font-weight:800;color:#a8420c;min-height:24px}#netBox .big:disabled{opacity:.5}.netx{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.big.quiet{background:#e3ebef;box-shadow:0 4px 0 #b3c2cb}
-.tr #friendsBtn{background:#7a3fd0;color:#fff;box-shadow:0 4px 0 #4a2090}.tr #waveBtn{background:#fff}#netStart{background:#7a3fd0;box-shadow:0 4px 0 #4a2090}
+.opts #friendsBtn{background:#7a3fd0;color:#fff;box-shadow:0 4px 0 #4a2090}.tr #waveBtn{background:#fff}#netStart{background:#7a3fd0;box-shadow:0 4px 0 #4a2090}
 @media(pointer:coarse) and (max-height:540px){#pcard{width:238px}}
 @media(max-width:900px){.tr{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 310px)}}@media(max-width:600px){.tr{max-width:none}}
 </style>
@@ -5127,7 +5129,7 @@ async function netLost(wake){if(!NET.role||NET.role==='re')return;const me=NET.l
     try{const q=netJoin(NET.code,6000);g=NET.gen;await q;NET.quiet=performance.now()+20000;msg('Back together!');return;}catch(x){e=x;}if(NET.gen!==g||NET.role!=='re')return;
     if(e&&e.type==='peer-unavailable'&&performance.now()-t0>turn*2500)try{const q=netHost(NET.code);g=NET.gen;await q;NET.quiet=performance.now()+20000;return;}catch(x){NET.role='re';}
     if(NET.gen!==g)return;await wait(900+Math.random()*500);}
-  netLeave();msg('The connection to your friends was lost. Open Friends to join again.');}
+  netLeave();msg('The connection to your friends was lost. Open Friends in Team & Save to join again.');}
 function netLeave(){if(GM&&GM.pvp)duelStop('');for(const c of NET.conns.values())netSend(c,{t:'bye'});netSend(NET.hc,{t:'bye'});NET.gen++;NET.role=null;const P=NET.peer;NET.peer=null;NET.hc=null;NET.conns.clear();if(P)setTimeout(()=>{try{P.destroy();}catch(e){}},250);for(const id of[...NET.peers.keys()])netGone(id,true);NET.list=[];netUI();}
 /* ---------- everyone ---------- */
 function netRoster(list,first){if(!Array.isArray(list))return;const L=[];for(const q of list.slice(0,NET_MAX))if(q&&typeof q.id==='string'&&!L.some(o=>o.id===q.id))L.push({id:q.id.slice(0,12),n:netName(q.n)||'Explorer',c:num(q.c,0,5)|0});NET.list=L;const quiet=first||performance.now()<NET.quiet;
@@ -5244,7 +5246,7 @@ async function netGo(join){if(NET.busy)return;const n=netName($('netName').value
   catch(e){if(e&&e.type!=='stopped')netNote(NET_ERR[e&&e.type]||'Could not go online. Check the internet connection and try again.');}
   NET.busy=false;$('netHostBtn').disabled=$('netJoinBtn').disabled=false;netUI();}
 {try{$('netName').value=netName(localStorage.getItem('critterQuestName'));}catch(e){}
-  $('netStart').addEventListener('click',()=>netOpenBox(true));$('friendsBtn').addEventListener('click',()=>netOpenBox(true));$('netClose').addEventListener('click',()=>netOpenBox(false));$('waveBtn').addEventListener('click',netWave);
+  $('netStart').addEventListener('click',()=>netOpenBox(true));$('friendsBtn').addEventListener('click',()=>{toggleDex(false);netOpenBox(true);});$('netClose').addEventListener('click',()=>netOpenBox(false));$('waveBtn').addEventListener('click',netWave);
   $('netHostBtn').addEventListener('click',()=>netGo(false));$('netForm').addEventListener('submit',e=>{e.preventDefault();netGo(true);});$('netLeave').addEventListener('click',()=>{netLeave();netNote('You left the game. Your critters are still here.');});
   $('netIn').addEventListener('input',()=>{const v=netClean($('netIn').value);$('netIn').value=v.length>3?netShow(v):v;});
   $('netShare').addEventListener('click',async()=>{const u=location.origin+location.pathname+'?join='+NET.code,t='Play Critter Quest with me! The code is '+netShow(NET.code);try{if(isTouchDev&&navigator.share)await navigator.share({title:'Critter Quest',text:t,url:u});else{await navigator.clipboard.writeText(t+' '+u);netNote('Copied! Paste it in a message to your family.');}}catch(e){if(!e||e.name!=='AbortError')netNote(u);}});
