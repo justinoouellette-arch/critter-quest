@@ -2234,7 +2234,8 @@ function sfx(k){if(k==='run'){[330,440,590].forEach((f,i)=>tone(f,f*1.35,.09,'tr
 /* ---------- critter voices: each critter says its own name, growls and grunts ---------- */
 // The clips live in critter-voices.bin next to this page: 4-byte length, a JSON index {"embercub1n":[start,size],...} (key, form 1-3, n/r/g = name/growl/grunt), then MP3s.
 // It loads after the page, so the game starts as fast as before; with no file the game just plays without voices.
-const VOX={idx:null,buf:null,at:0,cache:new Map(),live:0,wait:rnd(5,9),last:null,said:'',saidT:-9,log:null};
+// vol = how loud a critter close by is. .14 sits just under the louder notes of the music; it was .85 at first and too loud
+const VOX={vol:.14,idx:null,buf:null,at:0,cache:new Map(),live:0,wait:rnd(5,9),last:null,said:'',saidT:-9,log:null};
 const VOX_K={name:'n',growl:'r',grunt:'g'};
 async function voxLoad(){for(const u of['critter-voices.bin?v=1','https://justinoouellette-arch.github.io/critter-quest/critter-voices.bin?v=1'])try{
   const r=await fetch(u);if(!r.ok)continue;const b=await r.arrayBuffer(),n=new DataView(b).getUint32(0,true);VOX.idx=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));VOX.at=4+n;VOX.buf=b;return;}catch(e){}}
@@ -2249,7 +2250,7 @@ function cry(o,kind,delay=0,at){if(!ac||!VOX.idx||!started||!o||voxHush())return
   const mine=o===partner,p=at||center(o),c=camera.getWorldPosition(V()),d=p.distanceTo(c),R=22+8*Math.min(3,o.base||1),v=mine?Math.max(.5,1-d/40):Math.pow(Math.max(0,1-d/R),1.4);if(v<.03)return;
   const right=V(1,0,0).applyQuaternion(camera.getWorldQuaternion(new THREE.Quaternion())),pan=EV?0:clampN(p.sub(c).normalize().dot(right)*.75,-.75,.75),clip=voxClip(o,kind);if(!clip)return;
   o.vxT=now;if(kind==='name'){VOX.said=o.key;VOX.saidT=now;}VOX.live++;if(VOX.log)VOX.log.push([o.key,o.stage,kind,+v.toFixed(2),mine]);
-  clip.then(b=>{if(!b){VOX.live--;return;}const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=rnd(.97,1.03);g.gain.value=.85*v;
+  clip.then(b=>{if(!b){VOX.live--;return;}const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=rnd(.97,1.03);g.gain.value=VOX.vol*v;
     if(ac.createStereoPanner){const q=ac.createStereoPanner();q.pan.value=pan;s.connect(g).connect(q).connect(ac.destination);}else s.connect(g).connect(ac.destination);
     s.onended=()=>{VOX.live--;};s.start(Math.max(ac.currentTime,now+delay));});}
 // now and then a critter close by says its name
