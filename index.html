@@ -67,7 +67,7 @@ h2{font-size:22px;margin:0 0 10px}
     <style>.code{margin:-6px 0 16px;font-size:15px}.code summary{cursor:pointer;font-weight:700;min-height:32px}.code textarea{width:100%;min-height:60px;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid #b9d6d0;padding:8px;margin:6px 0}#startNote{font-weight:700;color:#c0392b}</style>
     <div class="how">
       <div><b>In VR (Meta Quest)</b><ul><li>Left stick: walk. Right stick: turn</li><li>Hold the trigger, swing, let go: throw a Catch Orb</li><li>Grip button: your partner attacks where you point</li><li>Right stick up or down: pick another attack</li><li>X or A: switch partner. B: day or night</li><li>Y: switch between 1st and 3rd person</li><li>Left trigger: map, Critterdex, Combine or Badges on your tablet</li></ul></div>
-      <div><b>On a computer</b><ul><li>WASD or arrows: walk. Drag the mouse: look</li><li>Click or Space: throw. Right-click or F: attack</li><li>1, 2, 3 or the mouse wheel: pick another attack</li><li>V: switch between 1st and 3rd person</li><li>N: day or night. C: your team, badges, Critterdex and combining</li><li>H: wave at your friends when you play together</li></ul><b>On a phone or tablet</b><ul><li>Left stick: walk. Right stick: look around</li><li>Tap the screen or Throw: throw. Attack: your partner attacks. Once it knows more attacks, tap 1, 2 or 3</li><li>Team &amp; Save: play with friends, turn the music on or off, and switch between 1st and 3rd person</li></ul></div>
+      <div><b>On a computer</b><ul><li>WASD or arrows: walk. Drag the mouse: look</li><li>Click or Space: throw. Right-click or F: attack</li><li>1, 2, 3 or the mouse wheel: pick another attack</li><li>V: switch between 1st and 3rd person</li><li>N: day or night. C: your team, badges, Critterdex and combining</li><li>H: wave at your friends when you play together</li></ul><b>On a phone or tablet</b><ul><li>Left stick: walk. Right stick: look around</li><li>Tap the screen or Throw: throw. Attack: your partner attacks. Once it knows more attacks, tap 1, 2 or 3</li><li>Team &amp; Save: play with friends, turn the music on or off, and switch between 1st and 3rd person</li><li>Tap the box at the top left to fold it away, and tap the small tab to open it again</li></ul></div>
     </div>
     <p class="tip">Every battle gives your partner XP. It evolves at <b>level 15</b>, <b>level 30</b> and <b>level 50</b> (its golden Elder form). It learns a <b>second attack</b> at its second form and a <b>third</b> at its third form: strong attacks hit harder but take longer to recharge. From 50 up to <b>level 100</b> its attacks keep getting stronger. You can also <b>combine</b> matching critters: 2 extras make the one you keep evolve, and each extra gives an Elder 2 more levels. Every type is great against some types and weak against others: water is great against fire! The Type guide in Team &amp; Save shows them all. Battle a critter until it says <b>Tired</b> to catch it easily, but be quick: after a moment it runs away, and if you don't catch it in time it gets its strength back. Stop attacking once it is tired: hitting a tired critter too many times hurts your partner too. Bring hurt critters to Nurse Sandy at the <b>Critter Hospital</b> (the pink heart on your map), and pick them up after 2 days and nights. Catch every regular critter to unlock the three mythic critters. Catch the mythics to unlock a legendary critter, which only mythic partners can hurt. And keep your eyes open: the forest is full of <b>secret badges</b>!</p>
   </div>
@@ -78,6 +78,9 @@ h2{font-size:22px;margin:0 0 10px}
 #pcard{position:absolute;top:12px;left:12px;background:#fffffff0;border-radius:18px;padding:10px 14px;width:min(270px,62vw);box-shadow:0 6px 20px #0004}
 #pname{font-weight:800;font-size:20px;line-height:1.1}
 #pname span{color:#e0a400;font-size:16px}
+/* a tap on the card folds it into a small tab at the edge that keeps only the health bar; a tap on the tab opens it again */
+#pfold{position:absolute;inset:0;width:100%;border:0;border-radius:inherit;background:none;pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#pfold svg{position:absolute;right:8px;top:8px;width:24px;height:24px;fill:none;stroke:#5b7285;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}#pname{padding-right:22px}
+#hud #pcard.fold{left:0;width:84px;height:44px;padding:0;border-radius:0 18px 18px 0}#pcard.fold>*{display:none}#pcard.fold>#pfold{display:block}#pcard.fold>.bar:not(.xp){display:block;position:absolute;left:10px;top:17px;width:42px;margin:0}#pcard.fold svg{top:10px;transform:scaleX(-1)}
 .bar{height:11px;background:#d9e3ea;border-radius:9px;margin:5px 0 3px;overflow:hidden}
 .bar i{display:block;height:100%;width:100%;background:#3fc45a;border-radius:9px;transition:width .2s}
 .bar.xp{height:7px}.bar.xp i{background:#3f8cff}
@@ -144,7 +147,7 @@ h2{font-size:22px;margin:0 0 10px}
 #mergeBox p{margin:8px 0;font-size:17px}.mgb{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:16px}#mergeYes{background:#7a3fd0;color:#fff;box-shadow:0 4px 0 #4a2090}#mergeYes:disabled{opacity:.45}
 </style>
 <div id="hud" hidden>
-  <div id="pcard"><div id="pname"></div><div class="bar"><i id="php"></i></div><div class="bar xp"><i id="pxp"></i></div><div id="pinfo"></div><div id="orbInfo"></div><div id="hospInfo"></div><div id="area"></div></div>
+  <div id="pcard"><div id="pname"></div><div class="bar"><i id="php"></i></div><div class="bar xp"><i id="pxp"></i></div><div id="pinfo"></div><div id="orbInfo"></div><div id="hospInfo"></div><div id="area"></div><button id="pfold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div>
   <div class="tr"><button id="waveBtn" hidden>Wave</button><button id="nightBtn">Make it night</button><button id="dexBtn">Team &amp; Save <span id="dexCount"></span></button></div>
   <div id="toast"></div>
   <div id="cross"></div>
@@ -3695,6 +3698,9 @@ $('loadCode').addEventListener('click',()=>{const d=readCode($('codeBox').value)
   if(partner&&partner.evo)return;if(GM){if(GM.pvp)netEmit('quit',{},GM.pvp);gymDrop();GM=null;GYM.score.visible=false;GYM.sayT=0;}team=d.team;dex=d.dex;dexTop=d.dexTop;MODE=d.mode;ORBS=d.orbs;orbClock=d.oc;bossState=d.boss;({SEEN,BADGES,GYMW}=readB(d));restoreBoss();partner&&scene.remove(partner.g);partner=null;{const pi=away(team[d.pi])?firstFree():d.pi;if(pi>=0)setPartner(pi);else updateHud();}setupCaches();renderDex();save();note('Team loaded!');msg('Your team is here!');});
 $('startLoad').addEventListener('click',()=>{const d=readCode($('startCode').value);if(!d){$('startNote').textContent='That code did not work. Check that you pasted all of it.';return;}saved=d;startGame(true);save();});
 setInterval(()=>{if(started)save();},30000);addEventListener('pagehide',()=>{if(started)save();});
+function foldCard(on){$('pcard').classList.toggle('fold',on);$('pfold').setAttribute('aria-expanded',!on);$('pfold').setAttribute('aria-label',on?'Show your partner card':'Hide your partner card');}
+{let on=false;try{on=localStorage.getItem('critterQuestFold')==='1';}catch(e){}foldCard(on);}
+$('pfold').addEventListener('click',e=>{const on=!$('pcard').classList.contains('fold');foldCard(on);sfx('pop');if(e.detail)$('pfold').blur();try{localStorage.setItem('critterQuestFold',on?'1':'0');}catch(e){}});
 $('dexBtn').addEventListener('click',()=>toggleDex(true));$('dexClose').addEventListener('click',()=>toggleDex(false));
 $('teamList').addEventListener('click',e=>{const g=e.target.closest('button[data-mg]');if(g){const p=mergePlan(team[+g.dataset.mg]);if(p&&p.ok&&!mergeBusy())openMerge(p);else renderDex();return;}const b=e.target.closest('button[data-i]');if(!b||(partner&&partner.evo)||away(team[+b.dataset.i]))return;setPartner(+b.dataset.i);msg('Go, '+cname(partner.key,partner.stage)+'!');renderDex();});
 $('mergeNo').addEventListener('click',closeMerge);
@@ -3959,7 +3965,7 @@ function bob(o,moving,dt){const m=o.mo,u=o.b.userData;if(u.elder)u.elder.rotatio
   let sx=1,sy=m.sq*(1+(m.st||0));if(o.squish){const k=Math.sin(o.t*3.2)*.035;sy+=k;}sx=1/Math.sqrt(Math.max(.4,sy));
   if(o.flash>0){o.flash-=dt;const s=Math.sin(o.flash*40)*.1;sx+=s;sy-=s;}o.b.scale.set(sx,sy,sx);}
 function updatePartner(dt){sigTick(dt);const P=partner;if(!P)return;P.t+=dt;P.cd=Math.max(0,P.cd-dt);P.faceT-=dt;
-  const big=P.g.scale.x,wing=P.b.userData.dragon?1.7:P.b.userData.fan?.5*P.stage:0,f=fwdFlat(),want=playerPos().addScaledVector(V(-f.z,0,f.x),.7+big*.8+wing).addScaledVector(f,inThird()?.35+big*.25:1+big*1.1+wing);if(inThird()&&V3.spd>.35)want.addScaledVector(V(Math.sin(V3.go),0,Math.cos(V3.go)),V3.spd*.42);let gy=standY(want.x,want.z),wet=!P.fly&&inLakeWater(want.x,want.z)&&!onBridge(want.x,want.z);
+  const big=P.g.scale.x,wing=P.b.userData.dragon?1.7:P.b.userData.fan?.5*P.stage:0,f=fwdFlat(),want=playerPos().addScaledVector(V(-f.z,0,f.x),.7+big*.8+wing-(flat3()?V3.pr:0)).addScaledVector(f,inThird()?.35+big*.25+(flat3()?V3.pa:0):1+big*1.1+wing);if(inThird()&&V3.spd>.35)want.addScaledVector(V(Math.sin(V3.go),0,Math.cos(V3.go)),V3.spd*.42);let gy=standY(want.x,want.z),wet=!P.fly&&inLakeWater(want.x,want.z)&&!onBridge(want.x,want.z);
   if(wet){if(canSwimKey(P.key))gy=WL-(P.swim?0:.3);else{const pp=playerPos();want.set(pp.x+(f.x>=0?-1:1)*(1.2+big*.6),0,LZ);gy=standY(want.x,want.z);wet=false;}}
   {const pp=playerPos();if(inCaveFloor(pp.x,pp.z)&&!caveOK(want.x,want.z,.3)){want.set(pp.x-f.x*(1.3+big*.6),0,pp.z-f.z*(1.3+big*.6));gy=standY(want.x,want.z);}}
   if(tunD(want.x,want.z)<TR&&!P.fly){if(tunWater(want.x,want.z)&&canSwimKey(P.key)){gy=TWL-(P.swim?0:.3);wet=true;}
@@ -5259,6 +5265,7 @@ const V3={mv:V(),flat:true,vr:false,k:0,f:1,D:3.8,off:V(),slide:0,yaw:0,wk:0,ph:
 try{const s=JSON.parse(localStorage.getItem('critterQuestView')||'null');if(s){V3.flat=s.flat!==false;V3.vr=!!s.vr;}}catch(e){}
 const tpCam=new THREE.PerspectiveCamera(70,1,.05,600),heroLook=()=>makeExplorer('friend'+NET.color,NET_COL[NET.color]);let hero=heroLook(),heroCol=NET.color;scene.add(tpCam);
 const vBlink=new THREE.Mesh(new THREE.SphereGeometry(.4,12,8),new THREE.MeshBasicMaterial({color:0x000000,side:THREE.BackSide,transparent:true,opacity:0,depthTest:false,depthWrite:false,fog:false,toneMapped:false}));vBlink.renderOrder=9999;vBlink.visible=false;vBlink.frustumCulled=false;camera.add(vBlink);
+const flat3=()=>V3.flat&&!renderer.xr.isPresenting;
 const inThird=()=>renderer.xr.isPresenting?V3.vr:V3.flat;
 const vr3=()=>renderer.xr.isPresenting&&V3.vr&&started&&!PT.on&&!isIntro();
 const tpOn=()=>!renderer.xr.isPresenting&&V3.k>.02&&started;
@@ -5298,6 +5305,11 @@ function partnerSize(dt){const P=partner,S=V3.size;if(!P||P.evo)return S;if(S.of
 // how far back (d), sideways (x) and up (y) the view has to be to show the explorer and the whole partner. th, tv = half the width and height of the picture at 1 m
 function viewFit(dt,th,tv,m,base,cap){const S=partnerSize(dt);if(!partner)return{d:base,x:Math.min(.6,m*base*th),y:.5};const P=partner,k=P.g.scale.x,wing=P.b.userData.dragon?1.7:P.b.userData.fan?.5*P.stage:0,fw=.35+k*.25,right=.7+k*.8+wing+S.w;
   const half=right/(1+m),near=Math.max(0,S.l*.8-fw),y0=1.6+.5,d=Math.min(cap,Math.max(base,half/th*1.12+near,(S.h-y0)/tv*1.12+near)),y=.5+Math.min(1.8,(d-base)*.16);return{d,x:clampN(m*half,Math.min(.6,m*d*th),m*d*th),y};}
+V3.pr=0;V3.pa=0;V3.oh=.2;V3.ot=0;
+// a wild critter straight ahead (or any fight) lifts the view a little, so the explorer never hides it
+function overHead(dt,d){if((V3.ot-=dt)<=0){V3.ot=.25;const p=rig.position,l=Math.hypot(d.x,d.z)||1;let on=!!GM||partner&&partner.faceT>0;if(!on)for(const w of wild){if(w.state==='burrow'||w.hidden)continue;const x=w.g.position.x-p.x,z=w.g.position.z-p.z,a=(x*d.x+z*d.z)/l;if(a>1&&a<14&&Math.abs(x*d.z-z*d.x)/l<1.2+a*.12){on=true;break;}}V3.oh=GM?.4:on?1.15:.2;if(on)V3.ot=1;}return V3.oh*clampN(1-d.y*4,0,1);}
+function partnerSpot(th,d){V3.pr=V3.pa=0;if(!partner)return;const S=V3.size,k=partner.g.scale.x,u=partner.b.userData,lat=.7+k*.8+(u.dragon?1.7:u.fan?.5*partner.stage:0),z=d+.35+k*.25-S.l*.8,over=(lat+S.w)*1.1-z*th;
+  if(over>0){V3.pr=Math.min(lat*.35,over*.6);V3.pa=clampN((lat+S.w-V3.pr)*1.1/th-z,0,1.5+k*1.8);}}
 // the clearest way back: straight, or a little higher over bushes and rocks. It keeps the one it has while that is clear
 V3.li=0;V3.lt=0;V3.clr=0;
 function camWay(h,o,dt,low){const L=o.length(),up=[0,.17*L,.3*L],go=i=>{V3.o3.copy(o);V3.o3.y+=up[i];return camReach(h,V3.o3);};if(low||L<5)V3.li=0;let f=go(V3.li);V3.lt=V3.li&&f>.97?V3.lt+dt:0;
@@ -5306,9 +5318,11 @@ function camWay(h,o,dt,low){const L=o.length(),up=[0,.17*L,.3*L],go=i=>{V3.o3.co
 V3.o3=V();
 function flatView(dt){const want=V3.flat&&started?1:0;V3.k+=(want-V3.k)*ease(7,dt);if(Math.abs(want-V3.k)<.004)V3.k=want;if(!started||V3.k<=0)return;
   tpCam.fov=camera.fov;tpCam.aspect=camera.aspect;tpCam.updateProjectionMatrix();rig.updateMatrixWorld(true);
-  const h=camera.getWorldPosition(V()),q=camera.getWorldQuaternion(tpCam.quaternion),d=V(0,0,-1).applyQuaternion(q),r=V(1,0,0).applyQuaternion(q),low=inCaveFloor(rig.position.x,rig.position.z)||tunIn(rig.position.x,rig.position.z),tv=Math.tan(camera.fov*DEG/2),tall=camera.aspect<.8;
-  const F=viewFit(dt,tv*camera.aspect,tv,tall?.3:.5,(4.6+(partner&&partner.faceT>0||GM?.6:0))*(isTouchDev&&innerHeight<540?1.3:1),tall?20:16),k2=ease(2.5,dt);V3.D+=(F.d-V3.D)*k2;V3.x=(V3.x??F.x)+(F.x-(V3.x??F.x))*k2;V3.up=(V3.up||0)+(F.y+(GM||partner&&partner.faceT>0?.4:0)-(V3.up||0))*k2;
-  const o=r.multiplyScalar(V3.x).addScaledVector(d,-V3.D);o.y+=V3.up;const y1=o.y,f=camWay(h,o,dt,low);V3.ly2=(V3.ly2||0)+(o.y-y1-(V3.ly2||0))*ease(5,dt);if(V3.jump)V3.ly2=o.y-y1;o.y=y1+V3.ly2;
+  const h=camera.getWorldPosition(V()),q=camera.getWorldQuaternion(tpCam.quaternion),d=V(0,0,-1).applyQuaternion(q),low=inCaveFloor(rig.position.x,rig.position.z)||tunIn(rig.position.x,rig.position.z),tv=Math.tan(camera.fov*DEG/2),tall=camera.aspect<.8;
+  const F=viewFit(dt,tv*camera.aspect,tv,tall?.3:.5,(4.6+(partner&&partner.faceT>0||GM?.6:0))*(isTouchDev&&innerHeight<540?1.3:1),tall?20:16),k2=ease(2.5,dt);V3.D+=(F.d-V3.D)*k2;V3.up=(V3.up||0)+(F.y+overHead(dt,d)-(V3.up||0))*k2;
+  // the explorer stays in the middle. Where that would push the partner out at the side, it walks a little closer and further ahead instead (partner.update uses V3.pr and V3.pa)
+  partnerSpot(tv*camera.aspect,F.d);
+  const o=d.multiplyScalar(-V3.D);o.y+=V3.up;const y1=o.y,f=camWay(h,o,dt,low);V3.ly2=(V3.ly2||0)+(o.y-y1-(V3.ly2||0))*ease(5,dt);if(V3.jump)V3.ly2=o.y-y1;o.y=y1+V3.ly2;
   // in at once when something is in the way, out again only after the way has been clear for a moment
   V3.clr=f>V3.f+.02?V3.clr+dt:0;if(f<V3.f)V3.f+=(f-V3.f)*ease(14,dt);else if(V3.clr>.35||f-V3.f<.03)V3.f+=(f-V3.f)*ease(2.6,dt);if(V3.jump){V3.f=f;V3.jump=false;}
   const p=tpCam.position.copy(h).addScaledVector(o,V3.f*V3.k);
