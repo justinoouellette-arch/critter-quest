@@ -109,7 +109,7 @@ h2{font-size:22px;margin:0 0 10px}
 @media(pointer:coarse){#mapTab{bottom:190px;width:128px}} @media(pointer:coarse) and (max-height:540px){#mapTab{top:8px;bottom:auto;left:min(296px,calc(50% - 160px));width:96px}}
 #touch{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:space-between;padding:0 16px;pointer-events:none}
 #touch button{pointer-events:auto;width:86px;height:86px;border-radius:50%;border:0;font-weight:800;font-size:17px;background:#ffffffe6;color:var(--ink);box-shadow:0 4px 0 #0003}
-#touch .r{display:flex;gap:12px} #touch{top:0;padding:0;display:block} .joy{position:absolute;bottom:22px;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,#06101f55,#06101f99);border:3px solid #3df5ffcc;box-shadow:0 0 16px #3df5ff77;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none} #joyL{left:22px} #joyR{right:22px} .joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#ffffffee;box-shadow:0 0 12px #3df5ff,0 3px 0 #0003;pointer-events:none} .joy span{position:absolute;left:0;right:0;top:-24px;text-align:center;font-weight:800;font-size:13px;color:#fff;text-shadow:0 1px 3px #000a;letter-spacing:1px} .tbtns{position:absolute;right:20px;bottom:186px;display:flex;gap:10px;pointer-events:none} #touch .tbtns button{width:70px;height:70px;font-size:15px}
+#touch .r{display:flex;gap:12px} #touch{top:0;padding:0;display:block} .joy{position:absolute;bottom:22px;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,#06101f55,#06101f99);border:3px solid #3df5ffcc;box-shadow:0 0 16px #3df5ff77;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none} #joyL{left:22px} #joyR{right:22px} .joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#ffffffee;box-shadow:0 0 12px #3df5ff,0 3px 0 #0003;pointer-events:none} .joy span{position:absolute;left:0;right:0;top:-24px;text-align:center;font-weight:800;font-size:13px;color:#fff;text-shadow:0 1px 3px #000a;letter-spacing:1px} .tbtns{position:absolute;right:20px;bottom:186px;display:flex;gap:10px;pointer-events:none} #touch .tbtns button{width:70px;height:70px;font-size:15px}
 #touch #tThrow{background:#22c3b6;color:#fff}
 /* phones and tablets: small round buttons between the two sticks. 1, 2 and 3 attack; the name of the picked attack stands above them */
 #touch .tbtns{right:auto;left:50%;transform:translateX(-50%);bottom:22px;gap:8px;align-items:center;--b:58px}
@@ -3840,12 +3840,23 @@ canvas.addEventListener('touchmove',e=>{if(!tch)return;const t=[...e.changedTouc
 const tEnd=e=>{if(!tch||![...e.changedTouches].some(q=>q.identifier===tch.id))return;if(e.type==='touchend'&&!tch.moved)throwDesktop();tch=null;};canvas.addEventListener('touchend',tEnd);canvas.addEventListener('touchcancel',tEnd);
 const isTouchDev=matchMedia('(pointer:coarse)').matches&&!/OculusBrowser|Quest|Pico|Wolvic/i.test(navigator.userAgent);if(isTouchDev){$('touch').hidden=false;$('hint').hidden=true;$('tThrow').before($('sigs'));const n=document.createElement('div');n.id='sigNm';$('tAtk').before(n);}
 const JOY={L:{x:0,y:0},R:{x:0,y:0}};
-  for(const[k,id]of[['L','joyL'],['R','joyR']]){const el=$(id),knob=el.querySelector('i');let pid=null;
-    const upd=e=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=r.width/2-14;let dx=e.clientX-cx,dy=e.clientY-cy;const d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d;}
-      JOY[k].x=dx/R;JOY[k].y=dy/R;knob.style.transform=`translate(${dx}px,${dy}px)`;};
-    const end=e=>{if(e.pointerId!==pid)return;pid=null;JOY[k].x=JOY[k].y=0;knob.style.transform='';};
-    el.addEventListener('pointerdown',e=>{if(pid!==null)return;pid=e.pointerId;try{el.setPointerCapture(pid);}catch(_){}upd(e);e.preventDefault();});
-    el.addEventListener('pointermove',e=>{if(e.pointerId===pid)upd(e);});el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('lostpointercapture',end);}
+// a stick lets go as soon as its finger is missing from the phone's own list of fingers on the glass, so a lost "finger up" can't jam it. The newest finger on a stick always wins
+const sticks=[['L','joyL'],['R','joyR']].map(([k,id])=>{const el=$(id),knob=el.querySelector('i'),S={id:null,mouse:null};
+  const upd=e=>{const r=el.getBoundingClientRect(),R=r.width/2-14;if(R<=0)return;let dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;const d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d;}
+    JOY[k].x=dx/R;JOY[k].y=dy/R;knob.style.transform=`translate(${dx}px,${dy}px)`;};
+  S.free=()=>{S.id=S.mouse=null;JOY[k].x=JOY[k].y=0;knob.style.transform='';};
+  S.touch=e=>{const down=e.type==='touchstart';if(down||e.type==='touchmove')for(const t of e.changedTouches)if(el.contains(t.target)&&(down||S.id===null||S.id===t.identifier)){S.id=t.identifier;upd(t);}
+    if(S.id!==null&&![...e.touches].some(t=>t.identifier===S.id))S.free();};
+  el.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault();},{passive:false});
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;S.mouse=e.pointerId;try{el.setPointerCapture(e.pointerId);}catch(_){}upd(e);e.preventDefault();});
+  el.addEventListener('pointermove',e=>{if(e.pointerId===S.mouse){if(e.buttons)upd(e);else S.free();}});
+  for(const n of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,e=>{if(e.pointerId===S.mouse)S.free();});
+  return S;});
+for(const n of['touchstart','touchmove','touchend','touchcancel'])addEventListener(n,e=>{for(const S of sticks)S.touch(e);
+  if(tch&&(n==='touchstart'||n==='touchmove')&&![...e.touches].some(t=>t.identifier===tch.id))tch=null;},{capture:true,passive:true});
+// a call, a notification or switching apps: let go of everything
+const letGo=()=>{for(const S of sticks)S.free();tch=drag=null;for(const c in keys)keys[c]=false;};
+addEventListener('blur',letGo);addEventListener('pagehide',letGo);addEventListener('orientationchange',letGo);document.addEventListener('visibilitychange',letGo);
   window.__JOY=JOY;
 // these answer the moment a finger touches them, so they also work while another finger holds a stick. The click that follows a touch is ignored
 {const press=(id,f)=>{const el=$(id);let last=-1e4;el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;last=performance.now();f(e);});el.addEventListener('click',e=>{if(performance.now()-last>900)f(e);});};
