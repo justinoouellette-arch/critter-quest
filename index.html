@@ -3951,7 +3951,7 @@ function desktopMove(dt){const f=V(-Math.sin(yaw),0,-Math.cos(yaw)),r=V(Math.cos
   if(keys.KeyW||keys.ArrowUp||touchWalk)mf++;if(keys.KeyS||keys.ArrowDown)mf--;if(keys.KeyD)mr++;if(keys.KeyA)mr--;
   if(keys.ArrowLeft||keys.KeyQ)yaw+=dt*1.8;if(keys.ArrowRight||keys.KeyE)yaw-=dt*1.8;
   const J=window.__JOY;if(J){const dz=v=>Math.abs(v)<.15?0:(v-Math.sign(v)*.15)/.85;mf-=dz(J.L.y);mr+=dz(J.L.x);yaw-=dz(J.R.x)*dt*2.4;pitch=Math.max(-1.3,Math.min(1.3,pitch-dz(J.R.y)*dt*1.7));}
-  if(!$('dex').hidden||!$('netBox').hidden){mf=mr=0;}const ml=Math.hypot(mf,mr);if(ml>1){mf/=ml;mr/=ml;}const sp=keys.ShiftLeft?7:4.5;rig.position.addScaledVector(f,mf*sp*dt).addScaledVector(r,mr*sp*dt);rig.rotation.y=yaw;camera.rotation.x=pitch;}
+  if(!$('dex').hidden||!$('netBox').hidden){mf=mr=0;}const ml=Math.hypot(mf,mr);if(ml>1){mf/=ml;mr/=ml;}const sp=keys.ShiftLeft?7:4.5,M=V3.mv,wx=(f.x*mf+r.x*mr)*sp,wz=(f.z*mf+r.z*mr)*sp,mk=V3.flat?ease(wx||wz?9:12,dt):1;M.x+=(wx-M.x)*mk;M.z+=(wz-M.z)*mk;if(!wx&&!wz&&M.x*M.x+M.z*M.z<.004)M.x=M.z=0;rig.position.x+=M.x*dt;rig.position.z+=M.z*dt;rig.rotation.y=yaw;camera.rotation.x=pitch;}
 
 /* ================= per-frame ================= */
 function bob(o,moving,dt){const m=o.mo,u=o.b.userData;if(u.elder)u.elder.rotation.y+=dt*.6;
@@ -4344,7 +4344,7 @@ const evPanel=(()=>{const g=new THREE.Group(),mk=(geo,mat,z,ro)=>{mat.depthTest=
 /* the player's explorer, seen in the evolution, badge and welcome-film panoramas: red cap, messy hair, freckles, the same purple jacket and glowing trim the VR arms wear, and an orange backpack */
 const makeExplorer=(gk='explorer',C=null,far=false)=>{const g=new THREE.Group(),b=new THREE.Group();g.add(b);const u=b.userData,J=(p,x,y,z)=>{const q=new THREE.Group();q.position.set(x,y,z);p.add(q);return q;};
   seeded('explorer',()=>{const sk=M(0xfcc9a0,0x46281a),hair=M(0x7a4526,0x1c0d05,{roughness:.9}),hair2=M(0x935a33,0x221006,{roughness:.9}),dim=(c,k)=>new THREE.Color(c).multiplyScalar(k).getHex(),vest=C?M(dim(C[0],.8),dim(C[0],.16),{roughness:.8}):M(0x6a42c8,0x160a34,{roughness:.8}),slv=C?M(C[0],dim(C[0],.2),{roughness:.7}):M(0x7a4fd6,0x1a0d3a,{roughness:.7}),trim=M(0x3df5ff,0x1fb8c8,{roughness:.4}),pants=M(0x34436e,0x080c18,{roughness:.85}),cap=C?M(C[1],dim(C[1],.18),{roughness:.75}):M(0xff4d4d,0x380808,{roughness:.75}),shoe=M(0xff5a4a,0x300a08),sole=M(0xfff6e4,0x201c14),pack=M(0xffb020,0x3a2000,{roughness:.8}),strap=M(0xc9781a,0x2a1400,{roughness:.8}),gold=M(0xffc93c,0x5a3a00,{metalness:.4,roughness:.35}),scarf=M(0xffe14f,0x3a3000,{roughness:.8});
-    if(C){u.lg=[];u.kn=[];}for(const k of[-1,1]){const l=C?J(b,0,.6,0):b,o=C?.6:0;if(C){const n=J(l,0,-.26,0);u.lg.push(l);u.kn.push(n);part(l,CYL,pants,[k*.09,-.115,0],[.08,.29,.083]);part(n,LOWS,pants,[k*.09,0,0],[.078,.08,.08]);part(n,CYL,pants,[k*.09,-.11,0],[.077,.22,.079]);part(n,TOR,strap,[k*.09,-.18,0],[.078,.08,.6],[Math.PI/2,0,0]);part(n,LOWS,shoe,[k*.092,-.265,.04],[.082,.07,.14]);part(n,LOWS,sole,[k*.092,-.308,.045],[.086,.03,.148]);part(n,LOWS,sole,[k*.092,-.26,.135],[.055,.045,.05]);continue;}part(l,CYL,pants,[k*.09,.38-o,0],[.078,.5,.08]);part(l,TOR,strap,[k*.09,.16-o,0],[.078,.08,.6],[Math.PI/2,0,0]);part(l,LOWS,shoe,[k*.092,.075-o,.04],[.082,.07,.14]);part(l,LOWS,sole,[k*.092,.032-o,.045],[.086,.03,.148]);part(l,LOWS,sole,[k*.092,.08-o,.135],[.055,.045,.05]);}
+    if(C){u.lg=[];u.kn=[];u.an=[];}for(const k of[-1,1]){const l=C?J(b,0,.6,0):b,o=C?.6:0;if(C){const n=J(l,0,-.26,0);u.lg.push(l);u.kn.push(n);part(l,CYL,pants,[k*.09,-.115,0],[.08,.29,.083]);part(n,LOWS,pants,[k*.09,0,0],[.078,.08,.08]);part(n,CYL,pants,[k*.09,-.11,0],[.077,.22,.079]);part(n,TOR,strap,[k*.09,-.18,0],[.078,.08,.6],[Math.PI/2,0,0]);const f=J(n,0,-.26,0);u.an.push(f);part(f,LOWS,shoe,[k*.092,-.005,.04],[.082,.07,.14]);part(f,LOWS,sole,[k*.092,-.048,.045],[.086,.03,.148]);part(f,LOWS,sole,[k*.092,0,.135],[.055,.045,.05]);continue;}part(l,CYL,pants,[k*.09,.38-o,0],[.078,.5,.08]);part(l,TOR,strap,[k*.09,.16-o,0],[.078,.08,.6],[Math.PI/2,0,0]);part(l,LOWS,shoe,[k*.092,.075-o,.04],[.082,.07,.14]);part(l,LOWS,sole,[k*.092,.032-o,.045],[.086,.03,.148]);part(l,LOWS,sole,[k*.092,.08-o,.135],[.055,.045,.05]);}
     const body=u.body=J(b,0,0,0),lat=new THREE.LatheGeometry([[.05,.55],[.185,.56],[.195,.62],[.18,.76],[.185,.92],[.165,1.03],[.07,1.09]].map(([x,y])=>new THREE.Vector2(x,y)),16);part(body,lat,vest,[0,0,0],[1,1,.78]);part(body,TOR,strap,[0,.63,0],[.196,.154,.8],[Math.PI/2,0,0]);part(body,LOWS,gold,[0,.63,.152],[.032,.028,.014]);
     part(body,CYL,trim,[0,.84,.143],[.008,.32,.008]);for(const k of[-1,1]){part(body,LOWS,trim,[k*.1,.73,.125],[.045,.012,.02]);part(body,CYL,strap,[k*.115,.89,.118],[.022,.32,.014],[-.1,0,k*.1]);} // zip, pockets, backpack straps
     part(body,LOWS,G(0x5dff9a,.7,2.4),[-.055,.92,.14],[.024,.03,.014]);
@@ -5175,12 +5175,11 @@ function netTick(dt){const show=started&&!isIntro()&&!PT.on;NET.foeT-=dt;NET.wav
   for(const p of NET.peers.values()){const s=p.s;if(!s||s.off||!show){if(p.av||p.gm||p.gf)ghostOff(p);continue;}
     if(!p.av){if(built)continue;built=true;const n=makeExplorer('friend'+p.c,NET_COL[p.c]),f=makeExplorer('friendfar'+p.c,NET_COL[p.c],true);p.av={n,f,tag:netTag(p),t:0,sp:0,ph:0,wave:0,x:s.x,y:s.y,z:s.z,r:s.r,l:0};scene.add(p.av.tag.s);burst(V(s.x,s.y+1,s.z),NET_COL[p.c][0],20);}
     const A=p.av,jump=Math.hypot(s.x-A.x,s.z-A.z)>14,k=jump?1:ease(9,dt),x0=A.x,z0=A.z;A.t+=dt;A.x+=(s.x-A.x)*k;A.y+=(s.y-A.y)*k;A.z+=(s.z-A.z)*k;A.r+=wrapA(s.r-A.r)*ease(10,dt);A.l+=(s.l-A.l)*ease(8,dt);A.wave-=dt;
-    const v=jump||dt<=0?0:Math.hypot(A.x-x0,A.z-z0)/dt;A.sp+=(v-A.sp)*ease(8,dt);A.ph+=dt*(3+A.sp*2.6);const wk=clampN(A.sp/2.2,0,1),dist=Math.hypot(A.x-camW.x,A.z-camW.z),see=dist<scene.fog.far+8&&peerSeen(A),near=dist<11;
+    const v=jump||dt<=0?0:Math.hypot(A.x-x0,A.z-z0)/dt;A.sp+=(v-A.sp)*ease(8,dt);A.hp=(A.hp||0)+dt*(3+A.sp*2.6);const wk=clampN(A.sp/2.2,0,1),dist=Math.hypot(A.x-camW.x,A.z-camW.z),see=dist<scene.fog.far+8&&peerSeen(A),near=dist<11;
     A.n.visible=see&&near;A.f.visible=see&&!near;A.tag.s.visible=dist<70&&dist>.8;const ts=1.15*(dist>7?dist/7:1);A.tag.s.scale.set(1.05*ts,.236*ts,1);A.tag.s.position.set(A.x,A.y+1.86+.14*ts,A.z);
-    const g=near?A.n:A.f,hop=Math.abs(Math.sin(A.ph))*.035*wk;g.position.set(A.x,A.y+hop,A.z);g.rotation.y=A.r;
-    if(near&&see){const u=A.n.userData.u;avTick(A.wave>0?'wave':s.gm?'ready':'idle',A.t,dt,false,0,A.n);u.head.rotation.x=-A.l*.7;const w=Math.sin(A.ph)*wk;u.lg[0].rotation.x=w*.62;u.lg[1].rotation.x=-w*.62;for(const i of[0,1])u.kn[i].rotation.x=wk*(.1+.85*Math.max(0,(i?1:-1)*Math.cos(A.ph)));
-      if(s.h&&A.wave<=0){for(const[i,sh,el]of[[0,u.ls,u.le],[3,u.rs,u.re]]){const c=el===u.le?1:-1;netReach(sh,el,s.h[i]*.86-c*.185,s.h[i+1]*.86+.38,s.h[i+2]*.86);}}
-      else if(A.wave>0)u.re.rotation.z+=Math.sin(A.t*11)*.45;else{u.rs.rotation.x-=w*.4;u.ls.rotation.x+=w*.4;}}
+    const g=near?A.n:A.f,hop=near?0:Math.abs(Math.sin(A.hp))*.035*wk;g.position.set(A.x,A.y+hop,A.z);g.rotation.y=A.r;
+    if(near&&see){const u=A.n.userData.u;avTick(A.wave>0?'wave':s.gm?'ready':'idle',A.t,dt,false,0,A.n);u.head.rotation.x=-A.l*.7;walkPose(A.n,A,A.sp,dt,A.wave>0||s.h?0:1);if(s.h&&A.wave<=0){for(const[i,sh,el]of[[0,u.ls,u.le],[3,u.rs,u.re]]){const c=el===u.le?1:-1;netReach(sh,el,s.h[i]*.86-c*.185,s.h[i+1]*.86+.38,s.h[i+2]*.86);}}
+      else if(A.wave>0)u.re.rotation.z+=Math.sin(A.t*11)*.45;}
     critTick(p,'gm',s.m,dt,false);critTick(p,'gf',s.f,dt,true);}
   duelPads(dt,show);}
 /* ---------- things that happen once ---------- */
@@ -5256,7 +5255,7 @@ async function netGo(join){if(NET.busy)return;const n=netName($('netName').value
 /* ================= first and third person ================= */
 // The game's own player stays where it always was (rig + camera = the explorer's head), so walking, aiming, critters and the map work the same in both views.
 // Third person only changes where the picture is taken from: on a screen tpCam floats behind the explorer, in VR the player's whole space is moved back while a frame is drawn (V3.off).
-const V3={flat:true,vr:false,k:0,f:1,D:3.8,off:V(),slide:0,yaw:0,wk:0,ph:0,last:V(1e9,0,0),spd:0,act:'',at:0,face:0,home:0,turn:0,on3:false,hy:0,hp:0,t:0};
+const V3={mv:V(),flat:true,vr:false,k:0,f:1,D:3.8,off:V(),slide:0,yaw:0,wk:0,ph:0,last:V(1e9,0,0),spd:0,act:'',at:0,face:0,home:0,turn:0,on3:false,hy:0,hp:0,t:0};
 try{const s=JSON.parse(localStorage.getItem('critterQuestView')||'null');if(s){V3.flat=s.flat!==false;V3.vr=!!s.vr;}}catch(e){}
 const tpCam=new THREE.PerspectiveCamera(70,1,.05,600),heroLook=()=>makeExplorer('friend'+NET.color,NET_COL[NET.color]);let hero=heroLook(),heroCol=NET.color;scene.add(tpCam);
 const vBlink=new THREE.Mesh(new THREE.SphereGeometry(.4,12,8),new THREE.MeshBasicMaterial({color:0x000000,side:THREE.BackSide,transparent:true,opacity:0,depthTest:false,depthWrite:false,fog:false,toneMapped:false}));vBlink.renderOrder=9999;vBlink.visible=false;vBlink.frustumCulled=false;camera.add(vBlink);
@@ -5282,44 +5281,70 @@ $('viewBtn').addEventListener('click',toggleView);viewLabel();
 function camFree(x,z){const p=rig.position;if(inCaveFloor(p.x,p.z))return caveOK(x,z,.4);if(tunIn(p.x,p.z)&&!tunIn(x,z)&&tunWall(x,z))return false;
   if(tunWall(x,z)||hospWall(x,z)||gymWall(x,z)||inPyr(x,z,.4)||banBlock(x,z,p.y)||Math.hypot(x-CC0,z-CC1)<50)return false;
   for(const t of V3.trees)if(Math.hypot(x-t.x,z-t.z)<t.r+.3)return false;return true;}
-V3.trees=[];V3.near=[];V3.hits=[];V3.o2=V();V3.ray=new THREE.Raycaster();
+V3.gait={};V3.vx=V3.vz=0;V3.trees=[];V3.near=[];V3.hits=[];V3.o2=V();V3.ray=new THREE.Raycaster();
 // how far along the way from the head to the wanted spot the camera can go (0 to 1)
-function camReach(h,o){const p=rig.position;if(!V3.tp||Math.hypot(V3.tp.x-p.x,V3.tp.z-p.z)>4){V3.tp=p.clone();V3.trees=TREES.filter(t=>Math.hypot(t.x-p.x,t.z-p.z)<14+t.r);V3.near=inCaveFloor(p.x,p.z)?[]:badgeNear(p,8).filter(n=>{const e=n.q.matrixWorld.elements,b=n.q.geometry.boundingBox||(n.q.geometry.computeBoundingBox(),n.q.geometry.boundingBox),w=i=>Math.hypot(e[i*4],e[i*4+1],e[i*4+2])*(b.max.getComponent(i)-b.min.getComponent(i));return n.r>.4&&[w(0),w(1),w(2)].sort((x,y)=>x-y)[1]>.35;});}
+function camReach(h,o){const p=rig.position;if(!V3.tp||Math.hypot(V3.tp.x-p.x,V3.tp.z-p.z)>4||V3.nr<o.length()+4){V3.tp=p.clone();V3.nr=o.length()+6;V3.trees=TREES.filter(t=>Math.hypot(t.x-p.x,t.z-p.z)<V3.nr+4+t.r);V3.near=inCaveFloor(p.x,p.z)?[]:badgeNear(p,V3.nr).filter(n=>{const e=n.q.matrixWorld.elements,b=n.q.geometry.boundingBox||(n.q.geometry.computeBoundingBox(),n.q.geometry.boundingBox),w=i=>Math.hypot(e[i*4],e[i*4+1],e[i*4+2])*(b.max.getComponent(i)-b.min.getComponent(i));return n.r>.4&&[w(0),w(1),w(2)].sort((x,y)=>x-y)[1]>.35;});}
   let best=1;const n=Math.max(6,Math.ceil(o.length()/.3));for(let i=1;i<=n;i++){const k=i/n;if(!camFree(h.x+o.x*k,h.z+o.z*k)){best=Math.max(0,(i-1.2)/n);break;}}
   // bushes, rocks and tree tops: a straight look from the head to the camera (thin things like vines don't count, nor does a bush the explorer stands in).
   // two looks, one from the head and one from the chest
   const R=V3.ray.ray;for(const y of[0,-.55]){V3.o2.copy(o);V3.o2.y-=y;const L=V3.o2.length();R.origin.copy(h);R.origin.y+=y;R.direction.copy(V3.o2).divideScalar(L);V3.ray.far=L*best+.35;for(const n of V3.near){if(R.distanceSqToPoint(n.c)>n.r*n.r)continue;V3.hits.length=0;n.q.raycast(V3.ray,V3.hits);if(!V3.hits.length)continue;
     const q=V3.hits.reduce((a,b)=>b.distance<a.distance?b:a);if(tmpV.copy(q.face.normal).transformDirection(n.q.matrixWorld).dot(R.direction)>0)continue;best=Math.min(best,Math.max(0,(q.distance-.35)/L));}}return best;}
 const camLift=(x,z)=>surfaceAt(x,z);
+// how big the partner really is, with wings, rings and crown: half its width, half its length and its height. Measured now and then, so spread wings count too
+V3.size={w:.5,l:.5,h:1};V3.sizeT=0;
+function partnerSize(dt){const P=partner,S=V3.size;if(!P||P.evo)return S;if(S.of!==P.b){S.of=P.b;S.w=S.l=S.h=.3;V3.sizeT=0;V3.sizeN=0;}if((V3.sizeT-=dt)>0||V3.sizeN>8)return S;V3.sizeT=.4;V3.sizeN++;
+  P.g.updateMatrixWorld(true);const inv=_m1.copy(P.g.matrixWorld).invert(),k=P.g.scale.x,bx=new THREE.Box3(),q=new THREE.Box3();P.g.traverseVisible(o=>{if(!o.isMesh||o===P.sh)return;const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();bx.union(q.copy(g.boundingBox).applyMatrix4(_m2.multiplyMatrices(inv,o.matrixWorld)));});
+  if(!bx.isEmpty()){S.w=Math.max(S.w,(bx.max.x-bx.min.x)/2*k);S.l=Math.max(S.l,(bx.max.z-bx.min.z)/2*k);S.h=Math.max(S.h,bx.max.y*k+(P.fly?.6:0));}return S;}
+// how far back (d), sideways (x) and up (y) the view has to be to show the explorer and the whole partner. th, tv = half the width and height of the picture at 1 m
+function viewFit(dt,th,tv,m,base,cap){const S=partnerSize(dt);if(!partner)return{d:base,x:Math.min(.6,m*base*th),y:.5};const P=partner,k=P.g.scale.x,wing=P.b.userData.dragon?1.7:P.b.userData.fan?.5*P.stage:0,fw=.35+k*.25,right=.7+k*.8+wing+S.w;
+  const half=right/(1+m),near=Math.max(0,S.l*.8-fw),y0=1.6+.5,d=Math.min(cap,Math.max(base,half/th*1.12+near,(S.h-y0)/tv*1.12+near)),y=.5+Math.min(1.8,(d-base)*.16);return{d,x:clampN(m*half,Math.min(.6,m*d*th),m*d*th),y};}
+// the clearest way back: straight, or a little higher over bushes and rocks. It keeps the one it has while that is clear
+V3.li=0;V3.lt=0;V3.clr=0;
+function camWay(h,o,dt,low){const L=o.length(),up=[0,.17*L,.3*L],go=i=>{V3.o3.copy(o);V3.o3.y+=up[i];return camReach(h,V3.o3);};if(low||L<5)V3.li=0;let f=go(V3.li);V3.lt=V3.li&&f>.97?V3.lt+dt:0;
+  if(!low&&L>=5){if(f<.95){let b=V3.li,bf=f+.12;for(let i=0;i<3;i++)if(i!==V3.li){const g=go(i);if(g>bf){bf=g;b=i;}}if(b!==V3.li){V3.li=b;f=bf;V3.lt=0;}}else if(V3.lt>1.2){V3.lt=0;if(go(V3.li-1)>.97)V3.li--;}}
+  o.y+=up[V3.li];return f;}
+V3.o3=V();
 function flatView(dt){const want=V3.flat&&started?1:0;V3.k+=(want-V3.k)*ease(7,dt);if(Math.abs(want-V3.k)<.004)V3.k=want;if(!started||V3.k<=0)return;
   tpCam.fov=camera.fov;tpCam.aspect=camera.aspect;tpCam.updateProjectionMatrix();rig.updateMatrixWorld(true);
-  const h=camera.getWorldPosition(V()),q=camera.getWorldQuaternion(tpCam.quaternion),d=V(0,0,-1).applyQuaternion(q),r=V(1,0,0).applyQuaternion(q),ph=partner?Math.min(5,partner.h*partner.g.scale.x):0;
-  const D=(3.5+ph*.4+(partner&&partner.faceT>0||GM?.8:0))*(camera.aspect<.8?1.2:isTouchDev&&innerHeight<540?1.35:1);V3.D+=(D-V3.D)*ease(2.5,dt);
-  V3.up=(V3.up||0)+((GM||partner&&partner.faceT>0?.5:0)-(V3.up||0))*ease(2.5,dt);const o=r.multiplyScalar(camera.aspect<.8?.12:.6).addScaledVector(d,-V3.D);o.y+=.5+V3.up;const f=camReach(h,o);V3.f+=(f-V3.f)*ease(f<V3.f?20:4,dt);if(V3.jump){V3.f=f;V3.jump=false;}
-  const p=tpCam.position.copy(h).addScaledVector(o,V3.f*V3.k),low=inCaveFloor(rig.position.x,rig.position.z)||tunIn(rig.position.x,rig.position.z);
+  const h=camera.getWorldPosition(V()),q=camera.getWorldQuaternion(tpCam.quaternion),d=V(0,0,-1).applyQuaternion(q),r=V(1,0,0).applyQuaternion(q),low=inCaveFloor(rig.position.x,rig.position.z)||tunIn(rig.position.x,rig.position.z),tv=Math.tan(camera.fov*DEG/2),tall=camera.aspect<.8;
+  const F=viewFit(dt,tv*camera.aspect,tv,tall?.3:.5,(4.6+(partner&&partner.faceT>0||GM?.6:0))*(isTouchDev&&innerHeight<540?1.3:1),tall?20:16),k2=ease(2.5,dt);V3.D+=(F.d-V3.D)*k2;V3.x=(V3.x??F.x)+(F.x-(V3.x??F.x))*k2;V3.up=(V3.up||0)+(F.y+(GM||partner&&partner.faceT>0?.4:0)-(V3.up||0))*k2;
+  const o=r.multiplyScalar(V3.x).addScaledVector(d,-V3.D);o.y+=V3.up;const y1=o.y,f=camWay(h,o,dt,low);V3.ly2=(V3.ly2||0)+(o.y-y1-(V3.ly2||0))*ease(5,dt);if(V3.jump)V3.ly2=o.y-y1;o.y=y1+V3.ly2;
+  // in at once when something is in the way, out again only after the way has been clear for a moment
+  V3.clr=f>V3.f+.02?V3.clr+dt:0;if(f<V3.f)V3.f+=(f-V3.f)*ease(14,dt);else if(V3.clr>.35||f-V3.f<.03)V3.f+=(f-V3.f)*ease(2.6,dt);if(V3.jump){V3.f=f;V3.jump=false;}
+  const p=tpCam.position.copy(h).addScaledVector(o,V3.f*V3.k);
   p.y=Math.max(p.y,camLift(p.x,p.z)+.35);if(low)p.y=Math.min(p.y,rig.position.y+2.35);tpCam.updateMatrixWorld(true);}
 // VR: the view hangs back behind the explorer. It follows only while the player walks or turns with the sticks, and never drifts by itself
 function vrView(dt){const on=vr3();if(vBlink.visible){vBlink.material.opacity-=dt*3;if(vBlink.material.opacity<=0)vBlink.visible=false;}
   if(on!==V3.on3){V3.on3=on;if(started&&!PT.on){vBlink.visible=true;vBlink.material.opacity=1;}if(!on){V3.off.set(0,0,0);return;}const g=fwdFlat();V3.home=Math.atan2(-g.x,-g.z)-rig.rotation.y;V3.jump=true;}
-  if(!on)return;const p=rig.position,a=rig.rotation.y+V3.home,s=Math.sin(a),c=Math.cos(a),cut=V3.jump||Math.abs(wrapA(a-V3.turn))>.05;V3.turn=a;
+  if(!on)return;const p=rig.position,a=rig.rotation.y+V3.home,s=Math.sin(a),c=Math.cos(a);let cut=V3.jump||Math.abs(wrapA(a-V3.turn))>.05;V3.turn=a;
   if(V3.lx!==p.x||V3.lz!==p.z||V3.ly===undefined||Math.abs(V3.ly-p.y)>.002)V3.slide=.5;V3.lx=p.x;V3.lz=p.z;V3.ly=p.y;V3.slide-=dt;
-  if(cut||V3.slide>0){const h=camera.getWorldPosition(V()),o=V(s*2.7+c*.55,0,c*2.7-s*.55),f=camReach(h,o),x=h.x+o.x*f,z=h.z+o.z*f,low=inCaveFloor(p.x,p.z)||tunIn(p.x,p.z);o.multiplyScalar(f);o.y=low?.1:Math.max(.4,camLift(x,z)-p.y);
-    if(cut){V3.off.copy(o);V3.jump=false;}else V3.off.lerp(o,ease(o.lengthSq()<V3.off.lengthSq()?9:3,dt));}}
+  // the player picked another partner: one quick fade to the spot that fits it, if that is a real difference
+  if(partner!==V3.vp){V3.vp=partner;V3.vt=.7;}if(V3.vt>0&&!EV&&!CIN){V3.vt-=dt;const F=viewFit(dt,.95,.8,.5,3.3,13);if(V3.vt<=0&&!cut&&V3.vf&&Math.abs(F.d-V3.vf)>.6){V3.jump=cut=true;vBlink.visible=true;vBlink.material.opacity=1;}}
+  if(cut||V3.slide>0){const h=camera.getWorldPosition(V()),low=inCaveFloor(p.x,p.z)||tunIn(p.x,p.z),F=viewFit(dt,.95,.8,.5,3.3,13),o=V(s*F.d+c*F.x,0,c*F.d-s*F.x);o.y=F.y-.1;const f=camWay(h,o,dt,low),x=h.x+o.x*f,z=h.z+o.z*f,y=o.y;o.multiplyScalar(f);o.y=low?.1:Math.max(.4,y*f,camLift(x,z)-p.y);
+    // small changes glide along with the walking. A big one (something in the way, or a much bigger partner) is a quick fade to the new spot, never a ride
+    const gap=o.distanceTo(V3.off),out=o.lengthSq()>V3.off.lengthSq();V3.clr=out&&gap>.4?V3.clr+dt:0;const was=V3.off.x;if(cut){V3.off.copy(o);V3.jump=false;V3.clr=0;}else if(gap>1.6){if(!out||V3.clr>1){V3.off.copy(o);V3.clr=0;vBlink.visible=true;vBlink.material.opacity=1;}}else if(!out||V3.clr>.4||gap<.4)V3.off.lerp(o,ease(3,dt));if(cut||V3.off.x!==was)V3.vf=F.d;}}
+/* the walk of the explorers, yours and your friends'. Each foot stays planted while it carries the body, then swings forward in one smooth arc; hips, knees and ankles follow the feet.
+   W keeps the step (ph, 0 to 1) and how much of the walk is showing (w). Call it after avTick, which sets the arms and head */
+const G_ST=.56;
+function walkPose(who,W,spd,dt,arms){const u=who.userData.u,go=spd>.3?1:0;W.w=(W.w||0)+(go-(W.w||0))*ease(go?9:7,dt);W.s=(W.s||0)+(spd-(W.s||0))*ease(10,dt);const v=W.s,w=W.w*W.w*(3-2*W.w),run=smooth((v-1.6)/3.2),be=.24+.55*Math.exp(-.42*v),st=Math.min(G_ST,.26+.2*v);
+  W.ph=((W.ph||0)+dt*v*be/st*(1-.14*run))%1;const P2=TAU*W.ph,drop=.028+.034*run,H=.085+.15*run,c2=Math.cos(2*(P2-Math.PI*be)),y0=w*(-drop+c2*(.012-.05*run));
+  for(let i=0;i<2;i++){const p=(W.ph+i*.5)%1;let z,y=0,t;
+    if(p<be){const q=p/be;z=st*(.5-q);t=-.22*(1-smooth(q/.22))+.55*smooth((q-.6)/.4);}
+    else{const q=(p-be)/(1-be),q2=q*q,q3=q2*q,m=-st*(1-be)/be*(1-.6*run);z=(2*q3-3*q2+1)*-st/2+(q3-2*q2+q)*m+(3*q2-2*q3)*st/2+(q3-q2)*m;const e=Math.sin(Math.PI*Math.pow(q,.85));y=H*e*e;t=.55+(-.77)*smooth(q)+(.35+.35*run)*Math.sin(Math.PI*Math.min(1,q*1.5))**2;}
+    z*=w;y*=w;t*=w;const ty=.6+y0-(.08+y+(t>0?t*t/(t+.25)*.16:0)),e0=Math.hypot(z,ty),d=e0<.46?e0:.46+.054*(1-Math.exp((.46-e0)/.054)),k=2*Math.acos(d/.52),h=Math.atan2(-z,ty)-k/2;u.lg[i].rotation.x=h;u.kn[i].rotation.x=k;u.an[i].rotation.x=t-h-k;}
+  who.children[0].position.y=y0;const s=Math.cos(P2),tw=.1*w*s,B=u.body;B.rotation.x=(.035+.12*run)*w;B.position.z=-.6*Math.sin(B.rotation.x);B.rotation.y=tw;B.rotation.z+=Math.sin(P2)*.022*w;u.head.rotation.y-=tw*.8;u.head.rotation.x-=B.rotation.x*.6;
+  const a=arms*w,sw=s*(.42+.38*run),el=-.32-1.0*run,mx=(o,x)=>{o.rotation.x+=(x-o.rotation.x)*a;};mx(u.rs,sw-.08);mx(u.ls,-sw-.08);mx(u.re,el+s*.16);mx(u.le,el-s*.16);}
 // the explorer you see: walks, runs, looks around, throws and points
 function heroTick(dt){if(heroCol!==NET.color){scene.remove(hero);heroCol=NET.color;hero=heroLook();}
   V3.t+=dt;const u=hero.userData.u,L=V3.last,xr=renderer.xr.isPresenting,h=playerPos(),y=rig.position.y,dx=h.x-L.x,dz=h.z-L.z,dd=Math.hypot(dx,dz);
-  if(dd>3||L.x>1e8){L.set(h.x,y,h.z);V3.spd=0;const f=fwdFlat();V3.yaw=Math.atan2(f.x,f.z);}
-  else if(!xr||dd>.18||V3.slide>.4||V3.spd>.3){const v=dt>0?dd/dt:0;V3.spd+=(Math.min(v,8)-V3.spd)*ease(12,dt);if(v>.4)V3.go=Math.atan2(dx,dz);L.set(h.x,y,h.z);}
+  if(dd>3||L.x>1e8){L.set(h.x,y,h.z);V3.spd=V3.vx=V3.vz=0;const f=fwdFlat();V3.yaw=Math.atan2(f.x,f.z);}
+  else if(!xr||dd>.18||V3.slide>.4||V3.spd>.3){if(dt>0){const k=ease(14,dt);V3.vx+=(dx/dt-V3.vx)*k;V3.vz+=(dz/dt-V3.vz)*k;}V3.spd=Math.min(8,Math.hypot(V3.vx,V3.vz));if(V3.spd>.3)V3.go=Math.atan2(V3.vx,V3.vz);L.set(h.x,y,h.z);}
   L.y=y;hero.position.copy(L);
   V3.at-=dt;const act=V3.at>0?V3.act:'',moving=V3.spd>.35,foe=partner&&partner.faceT>0&&partner.face&&partner.face.state==='roam'?partner.face:null;let to=null;
   if(act&&V3.face!==null)to=V3.face;else if(moving)to=V3.go;else if(foe)to=Math.atan2(foe.g.position.x-L.x,foe.g.position.z-L.z);
-  if(to!==null)V3.yaw=wrapA(V3.yaw+wrapA(to-V3.yaw)*ease(act?16:10,dt));hero.rotation.y=V3.yaw;
+  {const da=to===null?0:wrapA(to-V3.yaw);V3.yv=(V3.yv||0)+(clampN(da*(act?14:9),-11,11)-(V3.yv||0))*ease(18,dt);V3.yaw=wrapA(V3.yaw+V3.yv*dt);}hero.rotation.y=V3.yaw;
   avTick(act||(foe||GM?'ready':'idle'),V3.t,dt,false,0,hero);
-  // legs: the foot that is on the ground carries the body, so it doesn't slide or float
-  V3.wk+=((moving?1:0)-V3.wk)*ease(9,dt);V3.ph+=dt*V3.spd*(V3.spd>3.4?2.7:3.5);const w=V3.wk,run=clampN((V3.spd-2)/2.5,0,1),A=(.5+.32*run)*w*Math.min(1,.35+V3.spd/2.4);let low=9;
-  u.lg.forEach((j,i)=>{const p=V3.ph+(i?Math.PI:0),a=A*Math.sin(p)-.1*run*w,b=w*(.12+(.65+.75*run)*Math.max(0,-Math.cos(p))*Math.min(1,.3+V3.spd/2.4));j.rotation.x=a;u.kn[i].rotation.x=b;low=Math.min(low,.6-.26*Math.cos(a)-.34*Math.cos(a+b));});
-  hero.children[0].position.y=-low+Math.abs(Math.cos(V3.ph))*.045*run*w;u.body.rotation.x=(.05+.1*run)*w;u.body.position.z=-.6*Math.sin(u.body.rotation.x);u.body.rotation.y=Math.sin(V3.ph)*.1*w;
-  const armW=act?0:w,sw=Math.sin(V3.ph)*(.55+.3*run),mix=(a,b)=>a+(b-a)*armW;u.rs.rotation.x=mix(u.rs.rotation.x,-sw-.05);u.ls.rotation.x=mix(u.ls.rotation.x,sw-.05);u.re.rotation.x=mix(u.re.rotation.x,-.35-1.1*run);u.le.rotation.x=mix(u.le.rotation.x,-.35-1.1*run);
+  V3.aw=(V3.aw??1)+((act?0:1)-(V3.aw??1))*ease(9,dt);walkPose(hero,V3.gait,V3.spd,dt,V3.aw);
   if(act==='wave')u.re.rotation.z+=Math.sin(V3.t*11)*.45;
   // eyes and head follow the nearest critter, or your partner while you stand still
   if((V3.lk=(V3.lk||0)-dt)<=0){V3.lk=.5;let b=null,bd=9;for(const q of wild){if(q.state!=='roam'||q.hidden||!q.g.visible)continue;const e=Math.hypot(q.g.position.x-L.x,q.g.position.z-L.z);if(e<bd){bd=e;b=q;}}V3.lo=b||(V3.t%14<7?partner:null);}
