@@ -2231,6 +2231,33 @@ function sfx(k){if(k==='run'){[330,440,590].forEach((f,i)=>tone(f,f*1.35,.09,'tr
 
 
 
+/* ---------- critter voices: each critter says its own name, growls and grunts ---------- */
+// The clips live in critter-voices.bin next to this page: 4-byte length, a JSON index {"embercub1n":[start,size],...} (key, form 1-3, n/r/g = name/growl/grunt), then MP3s.
+// It loads after the page, so the game starts as fast as before; with no file the game just plays without voices.
+const VOX={idx:null,buf:null,at:0,cache:new Map(),live:0,wait:rnd(5,9),last:null,said:'',saidT:-9,log:null};
+const VOX_K={name:'n',growl:'r',grunt:'g'};
+async function voxLoad(){for(const u of['critter-voices.bin?v=1','https://justinoouellette-arch.github.io/critter-quest/critter-voices.bin?v=1'])try{
+  const r=await fetch(u);if(!r.ok)continue;const b=await r.arrayBuffer(),n=new DataView(b).getUint32(0,true);VOX.idx=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));VOX.at=4+n;VOX.buf=b;return;}catch(e){}}
+setTimeout(voxLoad,1200);
+function voxClip(o,kind){const id=o.key+(isMythic(o.key)?1:Math.min(3,o.stage||1))+VOX_K[kind],C=VOX.cache;let c=C.get(id);
+  if(c){C.delete(id);C.set(id,c);return c;}const e=VOX.idx[id];if(!e)return null;
+  c=ac.decodeAudioData(VOX.buf.slice(VOX.at+e[0],VOX.at+e[0]+e[1])).catch(()=>null);C.set(id,c);if(C.size>40)C.delete(C.keys().next().value);return c;}
+const voxHush=()=>isIntro()||isBdg()||!!CIN||PT.on;
+// o = the critter, kind = name, growl or grunt; at = where, if not where it stands. Fades with distance, softly to the left or right
+function cry(o,kind,delay=0,at){if(!ac||!VOX.idx||!started||!o||voxHush())return;const now=ac.currentTime;
+  if(VOX.live>=3||(kind==='name'?VOX.said===o.key&&now-VOX.saidT<2:now-(o.vxT??-9)<1.3))return;
+  const mine=o===partner,p=at||center(o),c=camera.getWorldPosition(V()),d=p.distanceTo(c),R=22+8*Math.min(3,o.base||1),v=mine?Math.max(.5,1-d/40):Math.pow(Math.max(0,1-d/R),1.4);if(v<.03)return;
+  const right=V(1,0,0).applyQuaternion(camera.getWorldQuaternion(new THREE.Quaternion())),pan=EV?0:clampN(p.sub(c).normalize().dot(right)*.75,-.75,.75),clip=voxClip(o,kind);if(!clip)return;
+  o.vxT=now;if(kind==='name'){VOX.said=o.key;VOX.saidT=now;}VOX.live++;if(VOX.log)VOX.log.push([o.key,o.stage,kind,+v.toFixed(2),mine]);
+  clip.then(b=>{if(!b){VOX.live--;return;}const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=rnd(.97,1.03);g.gain.value=.85*v;
+    if(ac.createStereoPanner){const q=ac.createStereoPanner();q.pan.value=pan;s.connect(g).connect(q).connect(ac.destination);}else s.connect(g).connect(ac.destination);
+    s.onended=()=>{VOX.live--;};s.start(Math.max(ac.currentTime,now+delay));});}
+// now and then a critter close by says its name
+function voiceTick(dt){if(!started||!VOX.idx||voxHush()||EV)return;VOX.wait-=dt;if(VOX.wait>0)return;VOX.wait=rnd(5,11);
+  const c=camera.getWorldPosition(V()),L=wild.filter(w=>w.state==='roam'&&!w.hidden&&!w.fogged&&w!==VOX.last&&w.g.position.distanceTo(c)<18);
+  if(partner&&partner.faint<=0&&!partner.evo&&partner!==VOX.last)L.push(partner);if(!L.length)return;
+  const w=VOX.last=pick(L),k=Math.random();cry(w,w.angry>0?'growl':k<.76?'name':k<.9?'grunt':'growl');}
+
 /* ---------- ducklings ---------- */
 function makeKids(o){if(!SPECIES[o.key].kids)return;o.kids=[];const st=Math.min(3,o.stage||1),P=o.g.scale.x,ratio=[.36,.6,.84][st-1],len=ratio*.52*P;
   const yel=M(0xffe14f,0,{roughness:.8}),teen=M(0xe8c46a,0,{roughness:.8}),tb=M(0x9a6a3a,0,{roughness:.8}),or=M(0xff9a2a);
@@ -2455,7 +2482,7 @@ function setPartner(idx){partnerIdx=idx;const mem=team[idx];const old=partner?pa
   const c=makeCreature(mem.key,mem.stage);c.g.scale.setScalar(.95*growOf(mem.stage,c.size,mem.key)*Math.min(c.size,1.8)*(mem.key==='sylvacorn'?.85:mem.key==='rubelith'?.514:1));scene.add(c.g);
   if(old)c.g.position.copy(old);else{const f=fwdFlat(),bg=c.g.scale.x;c.g.position.copy(playerPos().addScaledVector(V(-f.z,0,f.x),.7+bg*.8).addScaledVector(f,1+bg*1.1));c.g.position.y=heightAt(c.g.position.x,c.g.position.z);}
   const st=pStats(mem);partner=Object.assign(c,{mem,maxHp:st.maxHp,hp:st.maxHp,faint:0,cd:0,lastHurt:9,face:null,faceT:0,evo:null});
-  makeKids(partner);makeSegs(partner);burst(center(partner),TYPE_COLOR[SPECIES[mem.key].type],18);updateHud();save();if(tabMode==='merge')drawVRMerge();}
+  makeKids(partner);makeSegs(partner);burst(center(partner),TYPE_COLOR[SPECIES[mem.key].type],18);cry(partner,'name',EV?1.2:.35);updateHud();save();if(tabMode==='merge')drawVRMerge();}
 function cyclePartner(){if(partner&&partner.evo)return;const ok=team.map((m,i)=>i).filter(i=>!away(team[i]));if(!ok.length){msg('Everyone is hurt or at the hospital. You can still catch a new critter!');return;}
   if(ok.length<2&&partner){msg(team.some(away)?'Your other critters are hurt or at the hospital.':'Catch more critters to switch partners!');return;}const next=ok.find(i=>i>partnerIdx)??ok[0];setPartner(next);msg('Go, '+cname(partner.key,partner.stage)+'!');}
 const HEAL_T=2*CYCLE; // a hospital stay: two day/night cycles
@@ -2517,13 +2544,13 @@ function partnerAttack(o,d){if(!started||isIntro())return;if(!partner){msg(first
   const w=pickTarget(o,d,24,40);if(!w){msg('Point at a wild critter to attack!');return;}
   partner.cd=.9-.1*(partner.stage-1);partner.face=w;partner.faceT=2;const ty=SPECIES[partner.key].type,e=eff(ty,SPECIES[w.key].type);
   shoot(partner,w,ty,Math.round(pStats(partner.mem).dmg*e*rnd(.85,1.15)),e,partner.stage);sfx('zap');}
-function shoot(from,to,type,dmg,e,stage=1){if(from&&from.mo)from.mo.lun=1;if(from&&from.kids&&from.stage>=3&&to&&to.g){dmg=Math.round(dmg*(from===partner?2.2:2));let i=0;for(const k of from.kids)k.charge={to,t:-.08*i++};floatText('Flock attack!',center(from).add(V(0,.8*(from.base||from.g.scale.x),0)),'#1f7a3a');}
+function shoot(from,to,type,dmg,e,stage=1){cry(from,from===partner&&Math.random()<.3?'name':'growl');if(from&&from.mo)from.mo.lun=1;if(from&&from.kids&&from.stage>=3&&to&&to.g){dmg=Math.round(dmg*(from===partner?2.2:2));let i=0;for(const k of from.kids)k.charge={to,t:-.08*i++};floatText('Flock attack!',center(from).add(V(0,.8*(from.base||from.g.scale.x),0)),'#1f7a3a');}
   const g=new THREE.Group(),col=TYPE_COLOR[type],s=1+.35*(stage-1);
   const core=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:col}));core.scale.setScalar(.09*s);
   const glow=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));glow.scale.setScalar(.2*s);
   g.add(core,glow);const st=center(from);g.position.copy(st);scene.add(g);const v=center(to).sub(st).normalize().multiplyScalar(6);v.y+=2;blasts.push({g,to,type,dmg,e,v,life:3});}
 function killBlast(i){const b=blasts[i];scene.remove(b.g);b.g.children.forEach(m=>m.material.dispose());blasts.splice(i,1);}
-function hitBlast(b){if(b.to&&b.to.mem&&b.to!==partner)return;burst(center(b.to),TYPE_COLOR[b.type],14);sfx('hit');
+function hitBlast(b){if(b.to&&b.to.mem&&b.to!==partner)return;burst(center(b.to),TYPE_COLOR[b.type],14);sfx('hit');cry(b.to,'grunt',.08);
   if(b.to===partner){partner.hp=Math.max(0,partner.hp-b.dmg);partner.lastHurt=0;partner.flash=.3;floatText('-'+b.dmg,center(partner).add(V(0,.6,0)),'#c0392b');
     if(partner.hp<=0){timeoutPartner(true);return;}updateHud();return;}
   if(b.to.legend&&!(partner&&isMythic(partner.key))){const w=b.to;w.angry=12;floatText('No effect!',center(w).add(V(0,1.1*w.base,0)),'#8a4ae0');
@@ -2550,13 +2577,13 @@ function startCapture(w,orb){w.state='capturing';if(w.kids)for(const k of w.kids
 function endCapture(c){const w=c.w,name=cname(w.key,w.stage);scene.remove(c.m);
   if(c.ok){burst(c.m.position.clone().add(V(0,.2,0)),0xffd23f,30);scene.remove(w.g);w.label.t.dispose();w.label.s.material.dispose();dropKids(w);dropSegs(w);wild.splice(wild.indexOf(w),1);
     const isNew=!dex[w.key];dex[w.key]=(dex[w.key]||0)+1;if(w.key==='ivorath'){bossState='caught';setTimeout(()=>msg('You caught IVORATH, the God Critter, Destroyer of Worlds! You are the Grand Critter Champion!'),2600);}dexTop[w.key]=Math.max(dexTop[w.key]||1,w.stage);team.push({key:w.key,stage:w.stage,lvl:w.lvl,xp:0});if(!partner)setPartner(team.length-1);
-    floatText('Caught!',c.m.position.clone().add(V(0,.8,0)),'#1f7a3a');sfx('win');
+    floatText('Caught!',c.m.position.clone().add(V(0,.8,0)),'#1f7a3a');sfx('win');cry(w,'name',.6,c.m.position.clone());
     if(isNew&&!isMythic(w.key)&&allRegular()&&!allCaught()){setTimeout(()=>{msg('You caught every critter! The mythic critters have appeared! Look for the gold stars on your map.');spawnMythics();},3200);}
     else if(isNew&&isMythic(w.key)&&allButLegend()&&!dex.starlume){setTimeout(()=>{msg('Something glitters deep inside the Crystal Caverns... a legendary critter has appeared!');spawnLegend();},3200);}
     else if(allCaught()&&isNew&&!SPECIES[w.key].boss){if(!bossState)setTimeout(()=>{if(!bossState)startMeteor();},9000);msg('You found every critter! Critter Champion!');setTimeout(()=>{msg('The mythic critters are back for rematches! Look for the gold stars on your map.');spawnMythics();},4500);}else msg(isNew?'New Critterdex entry: '+name+'!':'You caught a '+name+'!');
     setTimeout(()=>gainXP(Math.round(25*(1+w.lvl/15))),1200);if(!isMythic(w.key))setTimeout(()=>spawnWild(false,w.region),2500);else setTimeout(()=>msg('Amazing! You caught the mythic '+name+'!'),3200);renderDex();save();}
   else{w.g.visible=true;w.g.scale.setScalar(w.base);if(w.segs)for(const g of w.segs)g.visible=true;{const gy=(w.fly?airGround:heightAt)(c.m.position.x,c.m.position.z);w.g.position.set(c.m.position.x,w.fly?Math.max(gy+2,c.m.position.y):gy,c.m.position.z);if(w.fly){w.alt=w.g.position.y-gy;w.altTimer=2;}}w.state='roam';w.angry=12;if(w.tired)w.fw=Math.min(w.fw??9,.6);w.label.s.visible=true;
-    burst(c.m.position,TYPE_COLOR[SPECIES[w.key].type],18);sfx('fail');msg(name+' popped out! Try again.');}
+    burst(c.m.position,TYPE_COLOR[SPECIES[w.key].type],18);sfx('fail');cry(w,'growl',.15);msg(name+' popped out! Try again.');}
   updateHud();}
 
 /* ================= HUD, wrist, team ================= */
@@ -2967,7 +2994,7 @@ function fleeGo(w,dt){const p=w.g.position,m=w.mo;w.fz=(w.fz||0)-dt;
 const fleeSpeed=w=>(w.fly?2.7:w.swim?2.4:w.size>1.5?2.1:2.3)*FLEE.pace[MODE]; // always slower than the player walks (2.8 in VR)
 function fleeTick(w,dt){if(!w.tired||w.rematch)return;const nm=()=>cname(w.key,w.stage),near=Math.hypot(w.g.position.x-camW.x,w.g.position.z-camW.z);
   if(!(w.flee>0)){if(w.air||w.cs)return;w.fw=(w.fw??FLEE.wait)-dt;if(w.fw>0)return;
-    w.flee=FLEE.secs[MODE]+(w.mythic?FLEE.mythic:0);w.fd=null;w.mo.pace=1;w.mo.stuck=0;drawLabel(w);if(near<45){msg(nm()+' is running away! Quick, throw a Catch Orb!');floatText('Running away!',center(w).add(V(0,1.1*w.base,0)),'#d9730d');sfx('run');}return;}
+    w.flee=FLEE.secs[MODE]+(w.mythic?FLEE.mythic:0);w.fd=null;w.mo.pace=1;w.mo.stuck=0;drawLabel(w);if(near<45){msg(nm()+' is running away! Quick, throw a Catch Orb!');floatText('Running away!',center(w).add(V(0,1.1*w.base,0)),'#d9730d');sfx('run');cry(w,'name',.3);}return;}
   w.angry=0;w.flee=Math.max(.001,w.flee-dt);w.fpt=(w.fpt||0)-dt;
   if(w.fpt<=0&&w.mo.spd>1&&near<30&&!w.fly&&!w.hang){w.fpt=.45;const p=w.g.position,s=Math.min(2,w.g.scale.x);burst(V(p.x-Math.sin(w.g.rotation.y)*.3*s,p.y+.06,p.z-Math.cos(w.g.rotation.y)*.3*s),w.swim||w.stream?0xdff6ff:w.tun?0xf4fbff:0xcbb994,2,.6);}
   if(w.flee>.001||orbs.some(o=>o.target===w))return; // an orb already on its way still counts
@@ -3286,7 +3313,7 @@ function cinTick(dt){const C=CIN,t=(C.t+=dt),c=C.c,sm=x=>x<=0?0:x>=1?1:x*x*(3-2*
   else{cineCam.aspect=innerWidth/innerHeight;cineCam.updateProjectionMatrix();}
   if(t>=TEND)endCin();}
 function endCin(){const C=CIN;for(const p of C.trail)scene.remove(p.m);for(const d of C.debris)scene.remove(d.m);
-  if(C.boss){C.boss.state='roam';C.boss.label.s.visible=true;C.boss.b.rotation.x=0;C.boss.angry=0;}
+  if(C.boss){C.boss.state='roam';C.boss.label.s.visible=true;C.boss.b.rotation.x=0;C.boss.angry=0;const b=C.boss;setTimeout(()=>cry(b,'growl'),500);}
   evPanel.visible=false;evDom.t.style.height=evDom.b.style.height='0';evDom.c.style.opacity=0;$('hud').style.visibility='';if(ac&&MUS.bus)MUS.bus.gain.setTargetAtTime(1,ac.currentTime,.8);
   CIN=null;msg('The final boss IVORATH has crashed into the forest! Find the crater, marked on your map, if you dare.');renderDex();save();}
 /* ================= evolution ceremony ================= */
@@ -3804,7 +3831,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
   BAN.update(t,dt,isIntro()?cineCam.position:rig.position);if(started){updateCaches(dt);tickCrater(dt);if(bossState==='arrived'&&!CIN&&!dex.ivorath&&((tickCrater.k=(tickCrater.k||0)+dt)>6)){tickCrater.k=0;if(!wild.some(w=>w.key==='ivorath'))spawnBoss();}}
   hospTick(dt);
   if(renderer.xr.isPresenting){const now=performance.now()/1000;for(const c of ctrls){const h=c.userData.hist;h.push({p:c.getWorldPosition(V()),t:now});while(h.length>2&&now-h[0].t>.12)h.shift();}}
-  updateNight(dt);if(isIntro())camW.copy(cineCam.position);else{updatePartner(dt);for(let i=wild.length-1;i>=0;i--)updateWild(wild[i],dt);camera.getWorldPosition(camW);for(const w of wild){if(w.state==='roam'&&!w.air&&!w.hang&&!((w.alt||0)>9))hospPush(w.g.position,7.4+Math.min(2.5,w.g.scale.x*.4));fogHide(w);}for(const w of wild){alive(w,dt);updateKids(w,dt);}if(partner){alive(partner,dt);updateKids(partner,dt);}}updateOrbs(dt);updateCaptures(dt);updateFx(dt,t);
+  updateNight(dt);if(isIntro())camW.copy(cineCam.position);else{updatePartner(dt);for(let i=wild.length-1;i>=0;i--)updateWild(wild[i],dt);camera.getWorldPosition(camW);for(const w of wild){if(w.state==='roam'&&!w.air&&!w.hang&&!((w.alt||0)>9))hospPush(w.g.position,7.4+Math.min(2.5,w.g.scale.x*.4));fogHide(w);}for(const w of wild){alive(w,dt);updateKids(w,dt);}if(partner){alive(partner,dt);updateKids(partner,dt);}}updateOrbs(dt);updateCaptures(dt);updateFx(dt,t);voiceTick(dt);
   hudT-=dt;if(hudT<0&&started){hudT=.3;const pp=playerPos(),a0=areaAt(pp.x,pp.z),a=curArea===-2||a0===nextArea?a0:curArea;nextArea=a0;if(a!==curArea){const first=curArea===-2;curArea=a;if(!first)msg('Entering '+areaName(a));}updateHud();drawMap();}
   if(EV)evoTick(dt);if(introWant&&!CIN&&!EV&&!PT.on&&(PT.state==='idle'||PT.state==='closing'))startIntro();if(isIntro())introTick(dt);else if(isBdg())bdgTick(dt);else if(CIN)cinTick(dt);else badgeTick(dt);if(isIntro()&&CIN.vr){renderer.render(CIN.th,camera);return;}renderer.render(scene,((EV&&!EV.vr)||(CIN&&!CIN.vr))&&!renderer.xr.isPresenting?cineCam:camera);});
 }
