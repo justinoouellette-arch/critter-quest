@@ -5121,10 +5121,10 @@ function gymDrop(){const w=GM&&GM.foe;if(!w)return;scene.remove(w.g);w.label.t.d
 function gymFoe(w,dt){w.t+=dt;animParts(w,w.t);const p=w.g.position,C=V(GX,GH,GZ);w.born+=dt;
   if(w.state==='gone'){w.g.scale.setScalar(Math.max(.01,w.base*(1-w.born/.45)));w.g.rotation.y+=dt*14;return;}
   if(w.born<.6){const k=w.born/.6;w.g.scale.setScalar(w.base*Math.min(1.08,k*1.2));}else w.g.scale.setScalar(w.base);
-  const P=partner&&partner.faint<=0&&!partner.evo?partner:null,pp=P&&P.g.position;w.mt-=dt;if(w.mt<=0||Math.hypot(w.dest.x-p.x,w.dest.z-p.z)<.4){w.mt=rnd(1.4,3);if(pp){const a=Math.atan2(p.x-pp.x,p.z-pp.z)+rnd(-1.1,1.1),r=rnd(4.5,7.5)+.6*w.base+.4*Math.max(0,pp.y-GH);w.dest.set(pp.x+Math.sin(a)*r,0,pp.z+Math.cos(a)*r);const x=w.dest.x-C.x,z=w.dest.z-C.z,q=Math.hypot(x,z),m=BAR-2.6;if(q>m){w.dest.x=C.x+x/q*m;w.dest.z=C.z+z/q*m;}}else w.dest.set(C.x+rnd(-4,4),0,C.z+rnd(-4,4));}
+  const P=partner&&partner.faint<=0&&!partner.evo?partner:null,pp=P&&P.g.position;w.mt-=dt;if(w.mt<=0||Math.hypot(w.dest.x-p.x,w.dest.z-p.z)<.4){w.mt=rnd(1.4,3);if(pp){const a=Math.atan2(p.x-pp.x,p.z-pp.z)+rnd(-1.1,1.1),r=rnd(4.5,7.5)+.6*w.base+.4*Math.max(0,pp.y-GH);w.dest.set(pp.x+Math.sin(a)*r,0,pp.z+Math.cos(a)*r);const x=w.dest.x-C.x,z=w.dest.z-C.z,q=Math.hypot(x,z),m=w.fly&&!bWet()?B_OUT-2:BAR-2.6;if(q>m){w.dest.x=C.x+x/q*m;w.dest.z=C.z+z/q*m;}}else w.dest.set(C.x+rnd(-4,4),0,C.z+rnd(-4,4));}
   if(pp&&Math.hypot(pp.x-p.x,pp.z-p.z)<2.6+w.base*.5&&w.mt<2.6){const dx=p.x-pp.x,dz=p.z-pp.z,d=Math.hypot(dx,dz)||1;w.dest.set(p.x+dx/d*3.2,0,p.z+dz/d*3.2);w.mt=1.2;}
   {const a0=w.alt,wet=BW.on&&BW.k>.5;if(wet&&pp)w.alt+=(clampN(pp.y-GH+.2*Math.sin(w.t*.8),.4,Math.max(.5,w.fly?B_TOP-1:BW.h-bTall(w)*.7))-w.alt)*ease(1.1,dt);else if(w.fly&&pp)w.alt+=(clampN(pp.y-GH+.3,1.2,B_TOP-1)-w.alt)*ease(.9,dt);else if(!w.fly&&w.alt>0)w.alt=Math.max(0,w.alt-dt*7);w.vy=dt>0?(w.alt-a0)/dt:0;if(!w.fly)w.sh.position.y=.025-w.alt/w.g.scale.x;}
-  w.angry=1;const moving=steer(w,w.mo.lun>.4?null:w.dest,(w.fly?3.2:w.size>1.5?2.2:2.8)*(pp?1+clampN((Math.hypot(pp.x-p.x,pp.z-p.z)-7)/6,0,1):1),dt);const dx=p.x-C.x,dz=p.z-C.z,d=Math.hypot(dx,dz),FR=BAR-2;if(d>FR){p.x=C.x+dx/d*FR;p.z=C.z+dz/d*FR;w.mt=Math.min(w.mt,.2);}
+  w.angry=1;const moving=steer(w,w.mo.lun>.4?null:w.dest,(w.fly?3.2:w.size>1.5?2.2:2.8)*(pp?1+clampN((Math.hypot(pp.x-p.x,pp.z-p.z)-7)/6,0,1):1),dt);const dx=p.x-C.x,dz=p.z-C.z,d=Math.hypot(dx,dz),out=w.fly&&!bWet(),FR=out?B_OUT-1:BAR-2;if(d>FR){const k=Math.max(FR,d-14*dt)/d;p.x=C.x+dx*k;p.z=C.z+dz*k;w.mt=Math.min(w.mt,.2);}if(out&&d>B_IN){bGate(p,15);w.alt=Math.max(w.alt,Math.min(3.4,w.alt+6*dt));}
   faceTo(w.g,pp||w.dest,dt);p.y=GH+w.alt;bob(w,moving,dt);w.b.rotation.z=0;if(w.fly)w.b.rotation.x=(w.b.userData.flyTilt||0);w.swim=bSwim(w)&&bIn(w)||!!SPECIES[w.key].swim;
   if(P&&!CIN&&!EV&&w.born>1.2){w.atkCd-=dt;if(w.atkCd<=0){w.atkCd=rnd(2.1,2.9);const ty=SPECIES[w.key].type,e=eff(ty,SPECIES[P.key].type),st=Math.min(3,w.stage);shoot(w,P,ty,Math.max(1,Math.round((50+Math.min(w.lvl,50)*1.7+(st-1)*12)*GYM_PCT[MODE]*e*rnd(.85,1.15))),e,w.stage);}}}
 // your partner's attack lands
@@ -5468,7 +5468,13 @@ function drawGame(){const cut=((EV&&!EV.vr)||(CIN&&!CIN.vr))&&!renderer.xr.isPre
 const DG_T=.55,BT={on:false,P:null,c:V(),R:8,hole:0,mx:0,mz:0,up:false,dn:false,jq:0,tu:false,td:false,mu:'',vy:0,alt:0,roll:0,rcd:0,rd:1,rx:0,rz:0,pun:0,enter:0,at:V(),pv:V(),look:0,ly:0,lp:0,f:1,D:5,bl:0,fp:V(),fq:new THREE.Quaternion(),sy:0,sp:0,tip:0,stop:0,sh:0,cut:false,gl:0,rings:[],told:false};
 const bOn=()=>BT.on&&!!GM,bFlies=P=>!!(P.fly||(P.b.userData.wings||P.b.userData.wz||[]).length);
 const bFoe=()=>{const w=!GM?null:GM.pvp?(NET.peers.get(GM.pvp)||{}).gm:GM.foe;return w&&w.state==='roam'?w:null;};
-const bFloor=P=>GH+(SPECIES[P.key].swim?.5:P.fly?.3:0),B_TOP=14;
+const bFloor=P=>GH+(SPECIES[P.key].swim?.5:P.fly?.3:0),B_TOP=20;
+/* Winged critters may leave the big circle and fly over the whole gym (B_OUT from the middle). Outside the circle they stay above the fences and trainers, or above the water when there is some, and they keep clear of the big gate tree.
+   Very big ones (bBig: 0 small, 1 Autumnwyrm) also fly faster on screens and are shown from further back, so they have as much room for their size */
+const B_IN=BAR-.45,B_OUT=31,bBig=S=>clampN((S.w-2)/4,0,1),bWet=()=>BW.on||BW.h>.2;
+function bGate(p,r){const x=p.x-GX-GR*GSN,z=p.z-GZ-GR*GCS,d=Math.hypot(x,z);if(d<r&&d>.01){p.x+=x/d*(r-d);p.z+=z/d*(r-d);}}
+function bRoam(p,dt){const d=gymD(p.x,p.z),wet=bWet(),ok=!wet||BT.out||BT.alt>WDEEP+.7;BT.out=ok&&d>B_IN;BT.R=ok?B_OUT:B_IN;
+  const lo=wet?BT.out?WDEEP+.8:0:3.2*smooth(clampN((d-B_IN+1)/5,0,1));if(BT.alt<lo){BT.alt=Math.min(lo,BT.alt+9*dt);BT.vy=Math.max(0,BT.vy);}if(d>B_IN)bGate(p,17);}
 // keep a spot inside the ring, and off the trophy in the middle of the gym
 function bClamp(p,m=0){let x=p.x-BT.c.x,z=p.z-BT.c.z,d=Math.hypot(x,z);const R=BT.R-m,h=BT.hole?BT.hole+m:0;if(d>R){p.x=BT.c.x+x/d*R;p.z=BT.c.z+z/d*R;}else if(d<h){if(d<.01){x=1;z=0;d=1;}p.x=BT.c.x+x/d*h;p.z=BT.c.z+z/d*h;}return p;}
 // the match opens up into the big circle: you and your critter step over to its edge, facing the way you already were, and back again at the end
@@ -5477,7 +5483,7 @@ function bMove(pvp){const pp=playerPos();let a,s=-1;if(pvp){a=GSEC*2;s=Math.hypo
   if(pvp){const[X,Z]=gLoc(-Math.sin(a)*(BSP+3)*s,-Math.cos(a)*(BSP+3)*s);DP.board.s.position.set(X,GH+7.6,Z);DP.board.s.scale.set(8.2,1.73,1);}}
 function bShift(dx,dz){const P=partner;if(!P)return;P.g.position.x+=dx;P.g.position.z+=dz;if(P.kids)for(const k of P.kids){k.g.position.x+=dx;k.g.position.z+=dz;}if(P.segs){dropSegs(P);makeSegs(P);}if(P.mo)P.mo.px=null;}
 function bBack(){const H=BT.home;if(!H)return;BT.home=null;rig.position.copy(H[0]);const P=partner;if(P){const p=playerPos(),d=Math.hypot(GX-p.x,GZ-p.z)||1,k=1.6+P.h*P.g.scale.x*.5;bShift(p.x+(GX-p.x)/d*k-P.g.position.x,p.z+(GZ-p.z)/d*k-P.g.position.z);}}
-function battleBegin(){const pvp=!!GM.pvp;BT.c.set(GX,GH,GZ);bMove(pvp);Object.assign(BT,{on:true,P:null,R:BAR-.45,hole:0,mx:0,mz:0,up:false,dn:false,jq:0,tu:false,td:false,mu:'',vy:0,roll:0,rcd:0,pun:0,look:0,f:1,sy:yaw,sp:pitch,tip:pvp?1.6:2.4,stop:0,cut:true,gl:0});
+function battleBegin(){const pvp=!!GM.pvp;BT.c.set(GX,GH,GZ);bMove(pvp);Object.assign(BT,{on:true,P:null,R:B_IN,out:false,hole:0,mx:0,mz:0,up:false,dn:false,jq:0,tu:false,td:false,mu:'',vy:0,roll:0,rcd:0,pun:0,look:0,f:1,sy:yaw,sp:pitch,tip:pvp?1.6:2.4,stop:0,cut:true,gl:0});
   const pp=playerPos(),d=Math.hypot(BT.c.x-pp.x,BT.c.z-pp.z)||1,k=(pvp?8:3)+(partner?Math.min(3,partner.h*partner.g.scale.x*.6):0);BT.at.set(pp.x+(BT.c.x-pp.x)/d*k,GH,pp.z+(BT.c.z-pp.z)/d*k);bClamp(BT.at,.4);if(partner)bNew(partner,.6);
   V3.mv.set(0,0,0);V3.jump=true;const q=pvp&&bFoe(),to=q&&!pvp?q.g.position:BT.c;yaw=BT.ly=Math.atan2(-(to.x-BT.at.x),-(to.z-BT.at.z));pitch=BT.lp=-.2;BT.pv.set(BT.at.x,GH+1,BT.at.z);
   if(renderer.xr.isPresenting){if(V3.on3)bBlink();if(tabMode!=='map')setTabMode('map');}else bGrab();$('hud').classList.add('battle');for(const S of sticks)S.free();bButtons();}
@@ -5487,11 +5493,11 @@ function bGrab(){const c=viewCam();c.updateWorldMatrix(true,false);c.getWorldPos
 function camBlend(dt){if(BT.bl<=0)return;BT.bl=Math.max(0,BT.bl-dt/.9);const k=smooth(BT.bl);tpCam.position.lerp(BT.fp,k);tpCam.quaternion.slerp(BT.fq,k);tpCam.updateMatrixWorld(true);}
 function bBlink(){vBlink.visible=true;vBlink.material.opacity=1;}
 // a critter steps into the ring: the first one runs in from your side, the next ones appear where the last one was
-function bNew(P,enter=0){bWaterWant();BT.P=P;BT.leap=false;BT.wi=false;BT.vy=0;BT.roll=0;BT.pun=0;BT.enter=enter;BT.fr=P.g.position.clone();if(!enter)P.g.position.set(BT.at.x,bFloor(P)+(P.fly?.8:0),BT.at.z);P.mo.vx=P.mo.vz=0;BT.alt=P.g.position.y-bFloor(P);bButtons();}
+function bNew(P,enter=0){bWaterWant();BT.P=P;BT.leap=false;BT.wi=false;BT.vy=0;BT.roll=0;BT.pun=0;BT.enter=enter;BT.fr=P.g.position.clone();if(!enter&&(!bFlies(P)||bWet())&&gymD(BT.at.x,BT.at.z)>B_IN){const a=BT.at.clone();BT.R=B_IN;bClamp(BT.at,.6);if(a.distanceTo(BT.at)>2){if(renderer.xr.isPresenting)bBlink();else bGrab();BT.cut=true;}}if(!enter)P.g.position.set(BT.at.x,bFloor(P)+(P.fly?.8:0),BT.at.z);P.mo.vx=P.mo.vz=0;BT.alt=P.g.position.y-bFloor(P);bButtons();}
 function bRest(P){P.swim=!!SPECIES[P.key].swim;P.tl=0;P.g.position.y=Math.min(P.g.position.y,GH+2.5);P.b.position.x=0;if(P.pg)P.pg=null;P.air=false;P.alt=0;if(P.b.userData.fold!==undefined)P.b.userData.fold=true;const sp=SPECIES[P.key];P.sh.position.y=.025;P.sh.visible=!P.fly&&!sp.swim&&!sp.stream;if(P.b.userData.aura)P.b.userData.aura.visible=true;}
 /* ---------- controls ---------- */
 const bName=()=>partner?cname(partner.key,partner.stage):'your critter';
-function bHow(){const sw=BW.on&&bSwim(partner);if(sw)return'You are '+bName()+'! '+(renderer.xr.isPresenting?'Left stick: swim. A: up, and leap out of the water. Y: dive. B: dodge. Trigger: attack.':isTouchDev?'Swim up and down, and hold Up to leap out!':'Space: swim up and leap out. Q: dive. E: dodge. Click: attack.');const f=partner&&bFlies(partner);return'You are '+bName()+'! '+(renderer.xr.isPresenting?'Left stick: move. '+(f?'Hold A: fly up. Y: fly down. ':'A: jump. ')+'B: dodge. Trigger: attack.':isTouchDev?(f?'Hold Up to fly. ':'')+(f?'Dodge':'Jump or Dodge')+' out of the orange ring!':(f?'Hold Space: fly up. Q: down. ':'Space: jump. ')+'E: dodge. Click: attack.');}
+function bHow(){const sw=BW.on&&bSwim(partner);if(sw)return'You are '+bName()+'! '+(renderer.xr.isPresenting?'Left stick: swim. A: up, and leap out of the water. Y: dive. B: dodge. Trigger: attack.':isTouchDev?'Swim up and down, and hold Up to leap out!':'Space: swim up and leap out. Q: dive. E: dodge. Click: attack.');const f=partner&&bFlies(partner);return'You are '+bName()+'! '+(renderer.xr.isPresenting?'Left stick: move. '+(f?'Hold A: fly up. Y: fly down. Fly over the whole gym! ':'A: jump. ')+'B: dodge. Trigger: attack.':isTouchDev?(f?'Hold Up to fly over the whole gym. ':'')+(f?'Dodge':'Jump or Dodge')+' out of the orange ring!':(f?'Hold Space: fly up, over the whole gym. Q: down. ':'Space: jump. ')+'E: dodge. Click: attack.');}
 function bButtons(){if(!partner)return;const f=bUD(partner);$('bUp').querySelector('span').textContent=f?'Up':'Jump';$('bDown').hidden=!f;$('hintB').textContent='WASD: move · '+(f?'Space: up · Q: down':'Space: jump')+' · E: dodge · Click or F: attack · 1 2 3: pick attack · X: switch critter';}
 function battleInput(dt){let mf=0,mr=0;const xr=renderer.xr.isPresenting,free=$('dex').hidden&&$('netBox').hidden;if(xr)return;BT.up=BT.dn=false;
   if(free){if(keys.KeyW||keys.ArrowUp)mf++;if(keys.KeyS||keys.ArrowDown)mf--;if(keys.KeyD)mr++;if(keys.KeyA)mr--;if(keys.ArrowLeft)yaw+=dt*2;if(keys.ArrowRight)yaw-=dt*2;const J=window.__JOY,dz=v=>Math.abs(v)<.15?0:(v-Math.sign(v)*.15)/.85;if(J){mf-=dz(J.L.y);mr+=dz(J.L.x);}
@@ -5508,7 +5514,7 @@ function bQuit(){if(!GM)return;if(GM.pvp){netEmit('quit',{},GM.pvp);duelStop('Ba
 /* ---------- your critter ---------- */
 function battleCritter(P,dt){const p=P.g.position,m=P.mo,sc=P.g.scale.x,H=P.h*sc,F=bFoe(),fl=bFlies(P),fy=bFloor(P),sA=BW.h-(fy-GH)-bTall(P)*.45,sw=bSwim(P)&&sA>0,wt=sw&&BT.alt<=sA+.02&&!BT.leap;if(P!==BT.P)bNew(P);BT.rcd=Math.max(0,BT.rcd-dt);
   if(BT.enter>0){BT.enter-=dt;const k=1-Math.max(0,BT.enter)/.6;p.lerpVectors(BT.fr,BT.at,k);p.y=BT.fr.y+(fy+(P.fly?.8:0)-BT.fr.y)*k+Math.sin(k*Math.PI)*.9;BT.alt=Math.max(0,p.y-fy);faceTo(P.g,F?F.g.position:BT.c,dt*2);}
-  else{const xr=renderer.xr.isPresenting,sp=(xr?5:5.4)*clampN(TRAITS[P.key][2],.85,1.2)*(wt?xr?1.1:1.25:fl&&BT.alt>.5&&!xr?1.3:1);
+  else{const xr=renderer.xr.isPresenting,sp=(xr?5:5.4)*clampN(TRAITS[P.key][2],.85,1.2)*(wt?xr?1.1:1.25:fl&&BT.alt>.5&&!xr?1.3+.5*bBig(V3.size):1);
     if(BT.roll>0){BT.roll-=dt;const v=9.5*Math.min(1,.45+BT.roll/.3);m.vx=BT.rx*v;m.vz=BT.rz*v;}else{const k=ease(BT.mx||BT.mz?11:13,dt);m.vx+=(BT.mx*sp-m.vx)*k;m.vz+=(BT.mz*sp-m.vz)*k;}
     p.x+=m.vx*dt;p.z+=m.vz*dt;if(BT.pun>0&&F){BT.pun-=dt;const q=F.g.position,dx=q.x-p.x,dz=q.z-p.z,d=Math.hypot(dx,dz);if(d>1.6+.4*F.base){p.x+=dx/d*7*dt;p.z+=dz/d*7*dt;}}
     if(sw&&wt!==BT.wi){if(BT.enter<=0&&BW.k>.9)bSplash(p);BT.wi=wt;}
@@ -5520,7 +5526,7 @@ function battleCritter(P,dt){const p=P.g.position,m=P.mo,sc=P.g.scale.x,H=P.h*sc
     else{const Hj=1.7+.35*Math.min(H,4);if((BT.up||BT.jq>0)&&BT.alt<=.02&&BT.roll<=0){BT.vy=Math.sqrt(2*16*Hj);BT.jq=0;m.sq=.8;sfx('pop');}BT.vy-=16*dt;BT.alt+=BT.vy*dt;if(BT.alt<=0){if(BT.vy<-5){m.sq=.78;burst(V(p.x,GH+.1,p.z),0xcbb994,5,.8);}BT.alt=0;BT.vy=0;}}
     BT.jq=Math.max(0,BT.jq-dt);
     if(F){const q=F.g.position,dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz)||.01,r=.35*F.base+.35*sc+.35;if(d<r&&Math.abs(p.y-q.y)<.7*(H+F.h*F.base)*.6+.2){const k=Math.min(r-d,6*dt);p.x+=dx/d*k;p.z+=dz/d*k;}}
-    bClamp(p,Math.min(.6,sc*.2));p.y=fy+BT.alt;
+    if(fl)bRoam(p,dt);else{BT.R=B_IN;BT.out=false;}bClamp(p,Math.min(.6,sc*.2));p.y=fy+BT.alt;
     const go=Math.hypot(m.vx,m.vz)>.5;if(F&&(!go||P.faceT>1.3))faceTo(P.g,F.g.position,dt*1.7);else if(go&&BT.roll<=0)faceTo(P.g,tmpV.set(p.x+m.vx,0,p.z+m.vz),dt*1.8);}
   BT.at.copy(p);if(F){P.face=F;P.faceT=Math.max(P.faceT,.2);}
   P.swim=sw&&(wt||BT.leap)||!!SPECIES[P.key].swim;bPose(P,wt||BT.leap?.1:BT.alt,dt,Math.hypot(m.vx,m.vz)>2.5);bob(P,Math.hypot(m.vx,m.vz)>.25,dt);P.lastHurt+=dt;if(P.lastHurt>5)P.hp=Math.min(P.maxHp,P.hp+3*dt);animParts(P,P.t);wormTrail(P);}
@@ -5566,14 +5572,14 @@ function bFogged(c,draw){const f=scene.fog;let u=0;if(BT.on&&BW.h>.2){const p=c.
   const n=f.near,r=f.far;_bf.copy(f.color);f.color.lerp(_bc.set(0x2f9fd0).lerp(_bd,night),u*.92);f.near+=(3-n)*u;f.far+=(72-r)*u;draw();f.color.copy(_bf);f.near=n;f.far=r;}
 const _bv=V(),_bd=new THREE.Color(0x0f3a6a);
 /* ---------- the picture on a screen ---------- */
-const bFree=(x,y,z)=>gymD(x,z)<GR-1.4;
+const bFree=(x,y,z)=>gymD(x,z)<(y>GH+12?GR+8:GR-1.4)&&gymT(x,z)>11;
 function battleView(dt){V3.k=1;tpCam.fov=camera.fov;tpCam.aspect=camera.aspect;tpCam.updateProjectionMatrix();const P=partner,F=bFoe(),S=partnerSize(dt),tv=Math.tan(camera.fov*DEG/2),th=tv*camera.aspect;
   if(P){const p=P.g.position;tmpV.set(p.x,p.y+Math.min(S.h,5)*.62+.25,p.z);if(BT.cut){BT.pv.copy(tmpV);BT.cut=false;}BT.pv.x+=(tmpV.x-BT.pv.x)*ease(11,dt);BT.pv.z+=(tmpV.z-BT.pv.z)*ease(11,dt);BT.pv.y+=(tmpV.y-BT.pv.y)*ease(bUD(P)?7:3.5,dt);}
   // it turns toward the opponent by itself, unless you just looked around
   if(Math.abs(yaw-BT.ly)+Math.abs(pitch-BT.lp)>.002)BT.look=1.5;BT.look-=dt;const v=BT.pv;
   if(F&&BT.look<=0){const c=center(F),dx=c.x-v.x,dz=c.z-v.z,d=Math.hypot(dx,dz);if(d>.8)yaw+=wrapA(Math.atan2(-dx,-dz)-yaw)*ease(Math.min(3.2,d*.8),dt);const w=clampN(Math.atan2(c.y-v.y-1.3,d+BT.D)-.05,-.75,.3);pitch+=(w-pitch)*ease(3,dt);}
   pitch=clampN(pitch,-1.2,.5);BT.ly=yaw;BT.lp=pitch;
-  const D=clampN(Math.max(3.5,Math.max(S.w,S.l*.7)*1.75/Math.min(th,1)+S.l*.4,S.h*.95/tv+S.l*.5),3.5,15);BT.D+=(D-BT.D)*ease(2.5,dt);
+  const D=clampN(Math.max(3.5,Math.max(S.w,S.l*.7)*(1.75+.35*bBig(S))/Math.min(th,1)+S.l*.4,S.h*.95/tv+S.l*.5),3.5,15+5*bBig(S));BT.D+=(D-BT.D)*ease(2.5,dt);
   const cp=Math.cos(pitch),dir=V(-Math.sin(yaw)*cp,Math.sin(pitch),-Math.cos(yaw)*cp),o=dir.clone().multiplyScalar(-BT.D);o.y+=BT.D*tv*.3;const sh=BT.D*Math.min(th,.9)*.24,sx=Math.cos(yaw)*sh,sz=-Math.sin(yaw)*sh;o.x+=sx;o.z+=sz; // a little to the side, so your own critter never hides the other one
  
   let f=1;const n=Math.ceil(BT.D/.35);for(let i=2;i<=n;i++){const k=i/n;if(!bFree(v.x+o.x*k,v.y+o.y*k,v.z+o.z*k)){f=Math.max(.12,(i-1.3)/n);break;}}BT.f+=(f-BT.f)*ease(f<BT.f?14:2.5,dt);
@@ -5582,8 +5588,8 @@ function battleView(dt){V3.k=1;tpCam.fov=camera.fov;tpCam.aspect=camera.aspect;t
 function bInWay(){const c=tpCam.position,v=BT.pv,h=hero.position;return c.distanceTo(V(h.x,h.y+1.1,h.z))<1.9||segD(h.x,h.z,c.x,c.z,v.x,v.z)<.75;}
 /* ---------- the headset ----------
    The view hangs behind your critter. It only glides along (and up or down to your critter's height) while you push the left stick, never with a dodge, a jump or a flight, and never turns by itself */
-function battleVR(dt,cut){const S=partnerSize(dt),h=camera.getWorldPosition(V()),a=rig.rotation.y+V3.home,s=Math.sin(a),c=Math.cos(a),D=clampN(Math.max(3.8,S.w*1.9+S.l*.6,S.h*1.3+S.l*.5),3.8,10),P=partner,at=P?P.g.position:BT.at;
-  let x=at.x+s*D,z=at.z+c*D;const d=gymD(x,z),m=GR-1.8;if(d>m){x=GX+(x-GX)*m/d;z=GZ+(z-GZ)*m/d;}
+function battleVR(dt,cut){const S=partnerSize(dt),h=camera.getWorldPosition(V()),a=rig.rotation.y+V3.home,s=Math.sin(a),c=Math.cos(a),D=clampN(Math.max(3.8,S.w*1.9+S.l*.6,S.h*1.3+S.l*.5),3.8,10+4*bBig(S)),P=partner,at=P?P.g.position:BT.at;
+  let x=at.x+s*D,z=at.z+c*D;const d=gymD(x,z),m=GR-1.8;if(d>m){x=GX+(x-GX)*m/d;z=GZ+(z-GZ)*m/d;}if(BT.on){_bv.set(x,0,z);bGate(_bv,11);x=_bv.x;z=_bv.z;}
   const o=V(x-h.x,.7+D*.14+Math.max(0,BT.alt-(P&&bUD(P)?1:99))*.85,z-h.z);let sw=false;if(P!==BT.vp){if(BT.vp&&P&&Math.abs(D-BT.vD)>1.2)cut=sw=true;if(P){BT.vp=P;BT.vD=D;}if(cut)bBlink();}
   if(cut||BT.cut){if(!sw&&!BT.cut)o.y=V3.off.y;V3.off.copy(o);V3.jump=BT.cut=false;return;}
   if(BT.gl>0){const e=o.sub(V3.off);V3.off.y+=clampN(e.y*1.6,-2.4,2.4)*dt;e.y=0;const l=e.length(),v=Math.min(l*2.2,5.2);if(l>.02)V3.off.addScaledVector(e,Math.min(1,v*dt/l));}}
