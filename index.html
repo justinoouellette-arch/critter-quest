@@ -154,7 +154,7 @@ h2{font-size:22px;margin:0 0 10px}
   <div class="tr"><button id="waveBtn" hidden>Wave</button><button id="stopBtn">Stop battle</button><button id="nightBtn">Make it night</button><button id="dexBtn">Team &amp; Save <span id="dexCount"></span></button></div>
   <div id="toast"></div>
   <div id="cross"></div>
-  <div id="hint"><span>Drag to look · Click or Space: throw · Right-click or F: attack · 1 2 3: pick attack · V: view · N: night · M: music · C: team</span><span id="hintB"></span></div>
+  <div id="hint"><span>Drag to look · Click or Space: throw · Right-click or F: attack · 1 2 3: pick attack · V: view · N: night · M: music · C: menu</span><span id="hintB"></span></div>
   <div id="sigs" aria-label="Attacks"></div>
   <div id="touch" hidden><div class="joy" id="joyL" aria-label="Walk stick"><i></i><span>WALK</span></div><div class="tbtns"><button id="tAtk">Attack</button><button id="tThrow">Throw</button></div><div class="joy" id="joyR" aria-label="Look stick"><i></i><span>LOOK</span></div><div id="bt"><button id="bDown" hidden><span>Down</span></button><button id="bUp"><span>Jump</span></button><button id="bDodge"><span>Dodge</span><u></u></button></div></div>
 </div>
@@ -174,18 +174,24 @@ h2{font-size:22px;margin:0 0 10px}
 .save textarea{width:100%;min-height:64px;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid #b9d6d0;padding:8px;margin-top:8px}
 #saveNote{font-weight:700;color:#0f6b6b;font-size:15px;flex-basis:100%}#saveNote:empty{display:none}
 .opts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}.opts button{flex:1 1 auto;border:0;border-radius:99px;min-height:46px;padding:4px 14px;font-weight:800;font-size:16px;color:var(--ink);background:#e3ebef;box-shadow:0 4px 0 #b3c2cb}
+/* the Team & Save menu: four big buttons, each opens its own page */
+#dexMenu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}#dexMenu button{border:0;border-radius:22px;padding:14px 8px 12px;display:grid;justify-items:center;align-content:center;gap:2px;text-align:center;color:#fff;background:#0f6b6b;box-shadow:0 5px 0 #083f3f}
+#dexMenu svg{width:56px;height:56px}#dexMenu b{font-size:20px;line-height:1.1;font-weight:800;margin-top:4px}#dexMenu span{font-size:14px;line-height:1.2;font-weight:700}
+#dexMenu [data-p=badges]{background:#7a3fd0;box-shadow:0 5px 0 #4a2090}#dexMenu [data-p=types]{background:#1d4f9c;box-shadow:0 5px 0 #10305f}#dexMenu [data-p=dex]{background:#b82a5b;box-shadow:0 5px 0 #741537}
+.dp h2{font-size:26px}@media(max-width:700px){#dexMenu{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Save and Back stay in reach at the top while the page scrolls */
 .dtop{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;margin:0 -8px 12px;padding:8px 8px 12px;background:#fff;border-radius:18px}
 .dtop::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 18px);height:36px;border-radius:10px 10px 0 0;background:#fff;z-index:-1}.save summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:#0f6b6b}.save summary::before{content:"▸";margin-right:8px}.save[open] summary::before{content:"▾"}
 @media(max-width:600px){.dtop .big{flex:1 1 0;padding:4px 10px;font-size:17px}}
 </style>
-<div id="dex" hidden><div class="panel"><div class="dtop"><button class="big" id="dexClose">Back to the forest</button><button class="big alt" id="saveNow">Save now</button><div id="saveNote" role="status"></div></div>
+<div id="dex" hidden><div class="panel"><div class="dtop"><button class="big alt" id="dexHome" hidden>Menu</button><button class="big" id="dexClose">Back to the forest</button><button class="big alt" id="saveNow">Save now</button><div id="saveNote" role="status"></div></div>
+  <div class="dp" data-page="menu"><div id="dexMenu"><button data-p="team"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff"><ellipse cx="24" cy="32" rx="11" ry="9"/><ellipse cx="10" cy="22" rx="4.5" ry="6"/><ellipse cx="19" cy="13" rx="4.5" ry="6.5"/><ellipse cx="29" cy="13" rx="4.5" ry="6.5"/><ellipse cx="38" cy="22" rx="4.5" ry="6"/></g></svg><b>Your team</b><span id="mnTeam"></span></button><button data-p="badges"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 4h8l4 14h-8zM34 4h-8l-4 14h8z" fill="#fff"/><circle cx="24" cy="30" r="14" fill="#ffd23f" stroke="#fff" stroke-width="3"/><path d="M24 21l2.8 5.8 6.4.8-4.7 4.4 1.2 6.3-5.7-3.1-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z" fill="#fff"/></svg><b>Badges &amp; Gym</b><span id="mnBdg"></span></button><button data-p="types"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#fff" stroke-width="3"><circle cx="24" cy="14" r="10" fill="#ff7a3d"/><circle cx="14" cy="32" r="10" fill="#3aa0ff"/><circle cx="34" cy="32" r="10" fill="#3fc45a"/></g></svg><b>Type guide</b><span id="mnTyp"></span></button><button data-p="dex"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12C18 7 10 7 4 9v29c6-2 14-2 20 3 6-5 14-5 20-3V9c-6-2-14-2-20 3z" fill="#fff"/><path d="M24 12v29" stroke="#d6336c" stroke-width="3"/><path d="M9 17c4-1 7 0 10 2M9 24c4-1 7 0 10 2M39 17c-4-1-7 0-10 2M39 24c-4-1-7 0-10 2" stroke="#d6336c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><b>Critterdex</b><span id="mnDex"></span></button></div>
   <div class="opts"><button id="exBtn" aria-pressed="false">Explore as your critter: off</button><button id="friendsBtn">Friends</button><button id="musicBtn">Music on</button><button id="viewBtn"></button></div>
   <details class="save"><summary>Move your team to another device</summary><p>The game saves by itself after every catch, level-up and evolution. To play on another device, copy the save code here, then paste it there.</p>
     <div class="row"><button id="copyCode">Copy save code</button><button id="loadCode">Load from code</button></div>
-    <textarea id="codeBox" aria-label="Save code" placeholder="Paste a save code here, then press Load from code"></textarea></details>
-  <h2>Your team</h2><p style="margin:0">Pick who walks with you.</p><div class="grid" id="teamList"></div>
-  <h2>Rivals <span id="rvNum"></span></h2><p style="margin:0" id="rvInfo"></p><div class="bgrid" id="rvList"></div><h2>Secret badges <span id="bdgNum"></span></h2><div class="bgrid" id="bdgList"></div><h2>Critter Gym badges <span id="gymNum"></span></h2><p style="margin:0" id="gymInfo"></p><div class="bgrid" id="gymList"></div><h2>Type guide</h2><p style="margin:0">A super hit does much more damage. In a battle, the badge on a wild critter shows an <b>up arrow</b> when your partner is great against it, and a <b>down arrow</b> when it is weak.</p><div class="tg" id="typeList"></div><h2>Critterdex <span id="dexNum"></span></h2><div class="grid" id="dexList"></div></div></div>
+    <textarea id="codeBox" aria-label="Save code" placeholder="Paste a save code here, then press Load from code"></textarea></details></div>
+  <div class="dp" data-page="team" hidden><h2>Your team</h2><p style="margin:0">Pick who walks with you.</p><div class="grid" id="teamList"></div>
+  </div><div class="dp" data-page="badges" hidden><h2>Rivals <span id="rvNum"></span></h2><p style="margin:0" id="rvInfo"></p><div class="bgrid" id="rvList"></div><h2>Secret badges <span id="bdgNum"></span></h2><div class="bgrid" id="bdgList"></div><h2>Critter Gym badges <span id="gymNum"></span></h2><p style="margin:0" id="gymInfo"></p><div class="bgrid" id="gymList"></div></div><div class="dp" data-page="types" hidden><h2>Type guide</h2><p style="margin:0">A super hit does much more damage. In a battle, the badge on a wild critter shows an <b>up arrow</b> when your partner is great against it, and a <b>down arrow</b> when it is weak.</p><div class="tg" id="typeList"></div></div><div class="dp" data-page="dex" hidden><h2>Critterdex <span id="dexNum"></span></h2><div class="grid" id="dexList"></div></div></div></div>
 <style>
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin:8px 0 18px}
 .bc{background:#fff8dc;border:2px solid #e0b020;border-radius:18px;padding:8px 8px 10px;display:grid;gap:1px;text-align:center;align-content:start}.bc b{line-height:1.15;margin-top:6px}.bc span{font-size:14px;line-height:1.3}.bc small{font-size:13px;color:#7a5a10}
@@ -4043,8 +4049,13 @@ function renderDex(){if(tabMode==='dex')drawVRDex();else if(tabMode==='merge')dr
   if(!$('typeList').firstChild)$('typeList').innerHTML=Object.keys(STRONG).map(t=>`<div>${pill(t)}${mu(t)}</div>`).join('');
   const E=dexEntries(),hint=k=>SPECIES[k].boss?'<i class="god">GOD CRITTER</i> The Destroyer of Worlds crashed down in the forest! Find the crater.':dexHint(k);
   $('dexList').innerHTML=E.filter(k=>dex[k]).map(dexRow).join('')+E.filter(k=>!dex[k]).map(k=>`<div class="dc${SPECIES[k].boss?' godc':''}">${icon(k,true)}<b>???</b><span>${hint(k)}</span></div>`).join('');
-  $('dexNum').textContent=dexGot()+'/'+KEYS.length;}
-function toggleDex(open){closeMerge();if(open)pixLoad();if(open&&document.pointerLockElement)document.exitPointerLock();renderDex();$('dex').hidden=!open;if(open)$('dex').scrollTop=0;}
+  $('dexNum').textContent=dexGot()+'/'+KEYS.length;menuNums();}
+// Team & Save pages: 'menu', 'team', 'badges', 'types' and 'dex'
+let dexPg='menu';
+function dexGo(p){const was=dexPg;dexPg=p;for(const e of document.querySelectorAll('#dex .dp'))e.hidden=e.dataset.page!==p;$('dexHome').hidden=p==='menu';$('saveNow').hidden=p!=='menu';$('saveNote').textContent='';$('dex').scrollTop=0;
+  if(!$('dex').hidden){const f=p==='menu'?document.querySelector('#dexMenu [data-p="'+was+'"]'):$('dexHome');if(f)f.focus({preventScroll:true});}}
+function menuNums(){$('mnTeam').textContent=team.length+(team.length===1?' critter':' critters');$('mnBdg').textContent=['rvNum','bdgNum','gymNum'].map(i=>$(i).textContent.split('/').map(Number)).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]]).join('/')+' badges';$('mnTyp').textContent='Who beats who';$('mnDex').textContent=dexGot()+'/'+KEYS.length+' found';}
+function toggleDex(open){if(open)dexGo('menu');closeMerge();if(open)pixLoad();if(open&&document.pointerLockElement)document.exitPointerLock();renderDex();$('dex').hidden=!open;if(open)$('dex').scrollTop=0;}
 function startGame(cont){if(started)return;started=true;openAudio();
   $('start').hidden=true;if(!renderer.xr.isPresenting)$('hud').hidden=false;
   if(cont&&saved&&saved.team&&saved.team.length){team=saved.team;dex=saved.dex||{};dexTop=saved.dexTop||{};MODE=MODE_NAME[saved.mode]?saved.mode:'easy';ORBS=saved.orbs??100;orbClock=saved.oc||0;bossState=saved.boss==='arrived'||saved.boss==='caught'?saved.boss:null;({SEEN,BADGES,GYMW,RVW}=readB(saved));{fixHosp(team);let pi=Math.min(saved.pi||0,team.length-1);if(away(team[pi]))pi=firstFree();if(pi>=0)setPartner(pi);}if(saved.night){nightTarget=1;night=1;$('nightBtn').textContent='Make it day';}msg('Welcome back! Your team is ready.');}
@@ -4071,6 +4082,7 @@ setInterval(()=>{if(started)save();},30000);addEventListener('pagehide',()=>{if(
 function foldCard(on){$('pcard').classList.toggle('fold',on);$('lcol').classList.toggle('fold',on);$('pfold').setAttribute('aria-expanded',!on);$('pfold').setAttribute('aria-label',on?'Show your partner card':'Hide your partner card');}
 {let on=false;try{on=localStorage.getItem('critterQuestFold')==='1';}catch(e){}foldCard(on);}
 $('pfold').addEventListener('click',e=>{const on=!$('pcard').classList.contains('fold');foldCard(on);sfx('pop');if(e.detail)$('pfold').blur();try{localStorage.setItem('critterQuestFold',on?'1':'0');}catch(e){}});
+$('dexMenu').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(b)dexGo(b.dataset.p);});$('dexHome').addEventListener('click',()=>dexGo('menu'));
 $('dexBtn').addEventListener('click',()=>toggleDex(true));$('dexClose').addEventListener('click',()=>toggleDex(false));
 $('teamList').addEventListener('click',e=>{const g=e.target.closest('button[data-mg]');if(g){const p=mergePlan(team[+g.dataset.mg]);if(p&&p.ok&&!mergeBusy())openMerge(p);else renderDex();return;}const b=e.target.closest('button[data-i]');if(!b||(partner&&partner.evo)||away(team[+b.dataset.i]))return;setPartner(+b.dataset.i);msg('Go, '+cname(partner.key,partner.stage)+'!');renderDex();});
 $('mergeNo').addEventListener('click',closeMerge);
