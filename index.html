@@ -3325,8 +3325,10 @@ function gainXP(n){if(!partner||partner.evo)return;if(GM){GM.got.set(partner.mem
   if(up){const st=pStats(m);partner.maxHp=st.maxHp;partner.hp=st.maxHp;floatText('Level up! Lv '+m.lvl,center(partner).add(V(0,1,0)),'#3f8cff');sfx('win');
     if(!isMythic(m.key)&&m.stage<4&&m.lvl>=EVO_LV[m.stage-1])startEvolve();else msg(cname(m.key,m.stage)+' grew to level '+m.lvl+(m.lvl>=MAXLV?' — max level!':m.lvl>50?'! Its attacks hit harder.':'!'));if(tabMode==='merge')drawVRMerge();}
   updateHud();save();}
-function startEvolve(){exLeave();const P=partner;const glow=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
-  glow.position.y=P.h*.5;P.g.add(glow);P.evo={t:0,glow};msg('What? '+cname(P.key,P.stage)+' is evolving!');beginEvoScene(P);if(!EV.mus)sfx('charge');}
+function startEvolve(){const cr=EX.on,mv=EX.act,xr=renderer.xr.isPresenting,ey=mv&&xr?camera.getWorldPosition(V()).add(V3.off):null;exLeave();const P=partner;if(cr&&mv)P.g.position.set(rig.position.x,rig.position.y,rig.position.z);
+  if(ey){rig.updateMatrixWorld(true);V3.off.copy(ey).sub(camera.getWorldPosition(V()));V3.on3=true;} // headset: your eyes stay exactly where they were
+  const glow=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+  glow.position.y=P.h*.5;P.g.add(glow);P.evo={t:0,glow};msg('What? '+cname(P.key,P.stage)+' is evolving!');beginEvoScene(P,cr,!!ey);if(!EV.mus)sfx('charge');}
 function finishEvolve(){const m=partner.mem,oldN=cname(m.key,m.stage);if(partner.evo.use)mergeSpend(m,partner.evo.use,partner.evo.lvl);m.stage++;dexTop[m.key]=Math.max(dexTop[m.key]||1,m.stage);setPartner(partnerIdx);if(EV){partner.g.position.copy(EV.pos);partner.evo={post:true};evoReveal(partner);}
   const c=center(partner);burst(c,0xffffff,30,2.4);burst(c,TYPE_COLOR[SPECIES[m.key].type],30,2);floatText(cname(m.key,m.stage)+'!',c.clone().add(V(0,1.2,0)),'#e0a400',1.4);
   if(!EV||!EV.mus)sfx('evolve');msg(oldN+' evolved into '+cname(m.key,m.stage)+'!');if(knows(m.key,m.stage)>knows(m.key,m.stage-1)){m.atk=m.stage-1;sigNews={m,learnt:true};updateHud();save();}renderDex();}
@@ -4375,7 +4377,7 @@ function updatePartner(dt){sigTick(dt);const P=partner;if(!P)return;P.t+=dt;P.cd
   want.y=gy+(P.fly?.3+Math.sin(P.t*.7)*.3:P.swim&&!wet?.55+Math.sin(P.t*1.4)*.15:0);const gp=P.g.position,d=gp.distanceTo(want);
   if(P.evo){if(!EV){if(P.evo.post){P.evo=null;}else{P.evo.t+=dt;if(P.evo.t>=1.9)finishEvolve();animParts(P,P.t);return;}}
       else{const T=EV.t;P.g.position.copy(EV.pos);
-      if(P.evo.post){const sp=Math.max(0,1-(T-EVT.TF)/1.3);P.b.rotation.y+=dt*sp*16;if(sp<=0){let r=P.b.rotation.y%TAU;if(r>Math.PI)r-=TAU;if(r<-Math.PI)r+=TAU;P.b.rotation.y=r*(1-Math.min(1,dt*3));faceTo(P.g,EV.vr?EV.ply:cineCam.position,dt*2);}
+      if(P.evo.post){const sp=Math.max(0,1-(T-EVT.TF)/1.3);P.b.rotation.y+=dt*sp*16;if(sp<=0){let r=P.b.rotation.y%TAU;if(r>Math.PI)r-=TAU;if(r<-Math.PI)r+=TAU;P.b.rotation.y=r*(1-Math.min(1,dt*3));faceTo(P.g,EV.vr?EV.eye:cineCam.position,dt*2);}
         P.b.position.y=T>EVT.TF+1.4?Math.abs(Math.sin((T-EVT.TF)*5))*.12:0;}
       else{const k=Math.min(1,T/EVT.TF),spin=T<2.4?1.2:3+((T-2.4)/(EVT.TF-2.4))*24;P.b.rotation.y+=dt*spin;P.b.position.y=k*k*.25;
         P.evo.glow.scale.setScalar(.3+k*1.1);P.evo.glow.material.opacity=T>EVT.TF-.7?.45+(T-EVT.TF+.7)/.7*.5:Math.min(.38,Math.max(0,(T-1.2)/(EVT.TF-1.2))*.5);
@@ -4820,38 +4822,44 @@ function evoMusic(){if(!ac||!MUS.on)return false;initMusic();if(!MUS.gain)return
     v.gain.setValueAtTime(.22,tR);v.gain.exponentialRampToValueAtTime(.0001,tR+2.2);src.connect(hp).connect(v).connect(out);src.start(tR);src.stop(tR+2.4);}
   [[.15,81],[.4,85],[.65,88],[.9,93],[1.5,92],[1.75,88],[2.0,90],[2.5,93]].forEach(([dt,n],i)=>{const L=i===7?2.2:.55;voice('sine',mf(n),tR+dt,.13,L);voice('sine',mf(n)*3,tR+dt,.02,L*.4);voice('triangle',mf(n-12),tR+dt,.04,L);});
   MUS.bus.gain.setTargetAtTime(0,ac.currentTime,.15);return true;}
-function beginEvoScene(P){const sc=P.g.scale.x,ply=V(rig.position.x,rig.position.y,rig.position.z);const pp=camera.getWorldPosition(V());ply.x=pp.x;ply.z=pp.z;
-  EV={t:0,pos:P.g.position.clone(),ply,h:Math.max(.5,P.h*sc),h2:0,post:false,fr:0,cave:inCaveFloor(ply.x,ply.z)||tunIn(ply.x,ply.z),vr:renderer.xr.isPresenting,name0:cname(P.key,P.stage)};
-  const mid=EV.pos.clone().lerp(ply,.5);EV.a0=Math.atan2(ply.z-mid.z,ply.x-mid.x)+.55;
-  evAvatar.position.copy(ply);evAvatar.scale.setScalar(1);evAvatar.rotation.y=Math.atan2(EV.pos.x-ply.x,EV.pos.z-ply.z);avTick('ready',0,0,true);evoFace(P);
+function beginEvoScene(P,cr,hold){const sc=P.g.scale.x,ply=V(rig.position.x,rig.position.y,rig.position.z);const pp=camera.getWorldPosition(V());ply.x=pp.x;ply.z=pp.z;
+  EV={t:0,pos:P.g.position.clone(),ply,h:Math.max(.5,P.h*sc),h2:0,post:false,fr:0,cave:inCaveFloor(ply.x,ply.z)||tunIn(ply.x,ply.z),vr:renderer.xr.isPresenting,name0:cname(P.key,P.stage),cr:!!cr,hold,eye:ply};
+  if(cr)EV.ply=EV.pos.clone(); // exploring as your critter: it evolves on its own, without the explorer
+  const mid=EV.pos.clone().lerp(ply,.5);EV.a0=(cr?Math.PI/2-P.g.rotation.y:Math.atan2(ply.z-mid.z,ply.x-mid.x))+.55;
+  evAvatar.position.copy(ply);evAvatar.scale.setScalar(1);evAvatar.rotation.y=Math.atan2(EV.pos.x-ply.x,EV.pos.z-ply.z);avTick('ready',0,0,true);EV.fc=null;if(cr)evoSide(P);else evoFace(P);
   const col=TYPE_COLOR[SPECIES[P.key].type];
   EV.beam=new THREE.Mesh(CYL,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));EV.beam.position.copy(EV.pos).add(V(0,9,0));EV.beam.scale.set(EV.h*.45,18,EV.h*.45);scene.add(EV.beam);
   EV.ring=new THREE.Group();EV.ring.position.copy(EV.pos);scene.add(EV.ring);const rm=[new THREE.MeshBasicMaterial({color:0xffffff}),new THREE.MeshBasicMaterial({color:col})];
   for(let i=0;i<24;i++){const m=new THREE.Mesh(SPH,rm[i%2]);m.userData={a:i/24*TAU,y:(i%6)/6,r:.8+(i%3)*.25};m.scale.setScalar(.05*Math.max(1,EV.h*.6));EV.ring.add(m);}
   EV.mus=evoMusic();evCaption('What? '+EV.name0+' is evolving!');
   if(EV.vr){pp.add(V3.off);const f=fwdFlat(),hy=pp.y;evPanel.position.set(pp.x+f.x*2.1,hy+.3,pp.z+f.z*2.1);evPanel.lookAt(pp.x,hy+.3,pp.z);evPanel.scale.setScalar(.01);evPanel.visible=true;}
-  else{evDom.t.style.height=evDom.b.style.height='11vh';evDom.c.style.opacity=1;evAvatar.visible=true;$('hud').style.visibility='hidden';}}
+  else{evDom.t.style.height=evDom.b.style.height='11vh';evDom.c.style.opacity=1;evAvatar.visible=!cr;$('hud').style.visibility='hidden';}}
 // a clear spot in front of the player's face for the first moment of the scene (none if the critter or the scenery is in the way)
 function evoFace(P){const p=EV.ply,y0=Math.atan2(EV.pos.z-p.z,EV.pos.x-p.x),near=EV.cave?[]:badgeNear(p,2),rc=new THREE.Raycaster(),hits=[],o=V(p.x,p.y+1.33,p.z),d=V();EV.fc=null;
   for(const R of[1.75,1.4])for(const da of[-.6,-.85,-1.1,.6,.85,1.1,-1.4,1.4]){const x=p.x+Math.cos(y0+da)*R,z=p.z+Math.sin(y0+da)*R,y=p.y+1.42;if(Math.hypot(x-EV.pos.x,z-EV.pos.z)<EV.h*.65+.35)continue;
     if(EV.cave?!badgeRoom(p,x,z):surfaceAt(x,z)>y-.45||banBlock(x,z,p.y)||tunWall(x,z))continue;d.set(x,y,z).sub(o);rc.far=d.length()+.35;rc.set(o,d.normalize());hits.length=0;for(const q of near)if(rc.ray.distanceSqToPoint(q.c)<q.r*q.r)q.q.raycast(rc,hits);if(hits.length)continue;
     EV.fc=V(x,y,z);return;}}
+// the critter on its own: start the picture on the side where nothing stands in the way
+function evoSide(P){const h=EV.h,near=EV.cave?[]:badgeNear(EV.pos,7+h*2),rc=new THREE.Raycaster(),hits=[],o=V(EV.pos.x,EV.pos.y+h*.6,EV.pos.z),d=V(),a0=EV.a0,R=EV.cave?5.5:3.2+h*1.7;let bs=1e9;
+  for(const da of[0,.5,-.5,1,-1,1.6,-1.6,2.3,-2.3,3.1]){let s=Math.abs(da)*.15;for(const q of[0,.35,.7,1.05]){const a=a0+da+q,x=EV.pos.x+Math.cos(a)*R,z=EV.pos.z+Math.sin(a)*R,y=EV.pos.y+1.6+h;if(EV.cave){if(!badgeRoom(EV.pos,x,z))s++;continue;}
+      d.set(x,Math.max(y,heightAt(x,z)+.7),z).sub(o);rc.far=d.length()+.6;rc.set(o,d.normalize());hits.length=0;for(const n of near)if(rc.ray.distanceSqToPoint(n.c)<n.r*n.r){n.q.raycast(rc,hits);if(hits.length)break;}if(hits.length)s++;}
+    if(s<bs){bs=s;EV.a0=a0+da;}if(s<.5)break;}}
 function evoReveal(P){EV.post=true;EV.h2=Math.max(.5,P.h*P.g.scale.x);evCaption(EV.name0+' evolved into '+cname(P.key,P.stage)+'!');if(P.stage<4){const E0=EV;setTimeout(()=>{if(EV===E0)evCaption('It learned '+sigName(P.key,P.stage-1)+'!');},2300);}
   if(!EV.vr){evDom.f.style.transition='none';evDom.f.style.opacity=1;requestAnimationFrame(()=>{evDom.f.style.transition='opacity 1.1s';evDom.f.style.opacity=0;});}
   EV.flash=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:1,depthWrite:false,blending:THREE.AdditiveBlending}));EV.flash.position.copy(EV.pos).add(V(0,EV.h2*.5,0));scene.add(EV.flash);}
 function endEvoScene(){if(!EV)return;for(const k of['beam','ring','flash'])if(EV[k])scene.remove(EV[k]);evPanel.visible=false;evAvatar.visible=false;
   evDom.t.style.height=evDom.b.style.height='0';evDom.c.style.opacity=0;$('hud').style.visibility='';if(ac&&MUS.bus)MUS.bus.gain.setTargetAtTime(1,ac.currentTime,.5);
-  if(partner&&partner.evo)partner.evo=null;EV=null;updateHud();}
+  if(partner&&partner.evo)partner.evo=null;const cr=EV.cr;EV=null;updateHud();if(cr&&exCan())exEnter();}
 function evoTick(dt){EV.t+=dt;const t=EV.t,TF=EVT.TF,sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
   const h=EV.post?EV.h2:EV.h,tgt=EV.pos.clone();tgt.y+=h*.55;
-  const mid=EV.pos.clone().lerp(EV.ply,.5);mid.y=Math.max(EV.pos.y,EV.ply.y)+.9;
-  const dPP=Math.hypot(EV.pos.x-EV.ply.x,EV.pos.z-EV.ply.z),R1=EV.cave?5.5:dPP*.5+8+EV.h*1.2,H1=EV.cave?2.2:4.5+EV.h,Rc=1.7+h*1.3,Hc=h*.55+.35;
+  const mid=EV.pos.clone().lerp(EV.ply,.5);mid.y=Math.max(EV.pos.y,EV.ply.y)+(EV.cr?h*.55:.9);
+  const dPP=Math.hypot(EV.pos.x-EV.ply.x,EV.pos.z-EV.ply.z),R1=EV.cave?5.5:EV.cr?3.2+EV.h*1.7:dPP*.5+8+EV.h*1.2,H1=EV.cave?2.2:EV.cr?1.6+EV.h:4.5+EV.h,Rc=1.7+h*1.3,Hc=h*.55+.35;
   const a=EV.a0+(t<2.4?sm(t/2.4)*1.0:1.0+sm((t-2.4)/(TF-2.4))*2.4)+(t>TF?(t-TF)*.16:0);
   let ctr,rad,hh,look;
   if(t<2.4){ctr=mid;rad=R1;hh=H1-sm(t/2.4)*.6;look=mid;}
   else if(!EV.post){const k=sm((t-2.4)/(TF-2.4));ctr=mid.clone().lerp(EV.pos,k);rad=R1+(Rc-R1)*k;hh=H1-.6+(Hc-H1+.6)*k;look=mid.clone().lerp(tgt,k);}
   else{const k=sm((t-TF)/(EVT.END-TF));ctr=EV.pos;rad=Rc*(1+.35*k);hh=Hc+.3*k;look=tgt;}
-  let cx=ctr.x+Math.cos(a)*rad,cz=ctr.z+Math.sin(a)*rad;if(tunIn(EV.ply.x,EV.ply.z))for(let k=.95;k>.2&&(!tunIn(cx,cz)||tunWall(cx,cz));k-=.05){cx=ctr.x+Math.cos(a)*rad*k;cz=ctr.z+Math.sin(a)*rad*k;}let cy=EV.pos.y+hh;if(!EV.cave)cy=Math.max(cy,heightAt(cx,cz)+.7);
+  let cx=ctr.x+Math.cos(a)*rad,cz=ctr.z+Math.sin(a)*rad;if(tunIn(EV.ply.x,EV.ply.z))for(let k=.95;k>.2&&(!tunIn(cx,cz)||tunWall(cx,cz));k-=.05){cx=ctr.x+Math.cos(a)*rad*k;cz=ctr.z+Math.sin(a)*rad*k;}if(EV.cr&&EV.cave)for(let k=.96;k>.36&&!badgeRoom(EV.pos,cx,cz);k-=.04){cx=ctr.x+Math.cos(a)*rad*k;cz=ctr.z+Math.sin(a)*rad*k;}let cy=EV.pos.y+hh;if(!EV.cave)cy=Math.max(cy,heightAt(cx,cz)+.7);
   if(EV.fc&&t<2.4){const k=sm((t-1.05)/1.35);cx=EV.fc.x+(cx-EV.fc.x)*k;cz=EV.fc.z+(cz-EV.fc.z)*k;cy=EV.fc.y+(cy-EV.fc.y)*k;if(!EV.cave)cy=Math.max(cy,heightAt(cx,cz)+.5);const f=V(EV.ply.x,EV.ply.y+1.27,EV.ply.z);look=f.lerp(look,sm((t-.95)/1.3));}
   avTick(EV.post?'cheer':t<.45?'ready':'wow',t,dt,false,EV.post?.12:.04);evAvatar.position.y=EV.ply.y+(EV.post?Math.abs(Math.sin((t-TF)*5.5))*.1:0);
   cineCam.position.set(cx,cy,cz);cineCam.lookAt(look);
@@ -4861,7 +4869,7 @@ function evoTick(dt){EV.t+=dt;const t=EV.t,TF=EVT.TF,sm=x=>x<=0?0:x>=1?1:x*x*(3-
   for(const m of EV.ring.children){const u=m.userData,yy=((u.y+t*(.25+pre*.5))%1);m.position.set(Math.cos(u.a)*u.r*h*.9,yy*h*1.6,Math.sin(u.a)*u.r*h*.9);}
   if(EV.flash){const k=(t-TF)/1.2;EV.flash.scale.setScalar(h*(.6+k*2.2));EV.flash.material.opacity=Math.max(0,1-k);}
   if(EV.vr){const s=Math.min(sm(t/.6),sm((EVT.END-t)/.6));evPanel.scale.setScalar(Math.max(.01,s));
-    if((EV.fr++)%2===0){const xrOn=renderer.xr.enabled,old=renderer.getRenderTarget();cineCam.aspect=16/9;cineCam.updateProjectionMatrix();evPanel.visible=false;evAvatar.visible=true;
+    if((EV.fr++)%2===0){const xrOn=renderer.xr.enabled,old=renderer.getRenderTarget();cineCam.aspect=16/9;cineCam.updateProjectionMatrix();evPanel.visible=false;evAvatar.visible=!EV.cr;
       renderer.xr.enabled=false;renderer.setRenderTarget(EVRT);renderer.render(scene,cineCam);renderer.setRenderTarget(old);renderer.xr.enabled=xrOn;evAvatar.visible=false;evPanel.visible=true;}}
   else{cineCam.aspect=innerWidth/innerHeight;cineCam.updateProjectionMatrix();}
   if(t>=EVT.END)endEvoScene();}
@@ -5715,7 +5723,7 @@ const tpCam=new THREE.PerspectiveCamera(70,1,.05,600),heroLook=()=>makeExplorer(
 const vBlink=new THREE.Mesh(new THREE.SphereGeometry(.4,12,8),new THREE.MeshBasicMaterial({color:0x000000,side:THREE.BackSide,transparent:true,opacity:0,depthTest:false,depthWrite:false,fog:false,toneMapped:false}));vBlink.renderOrder=9999;vBlink.visible=false;vBlink.frustumCulled=false;camera.add(vBlink);
 const flat3=()=>V3.flat&&!renderer.xr.isPresenting;
 const inThird=()=>renderer.xr.isPresenting?V3.vr:V3.flat;
-const vr3=()=>renderer.xr.isPresenting&&(V3.vr||BT.on||EX.act)&&started&&!PT.on&&!isIntro();
+const vr3=()=>renderer.xr.isPresenting&&(V3.vr||BT.on||EX.act||EV&&EV.hold)&&started&&!PT.on&&!isIntro();
 const tpOn=()=>!renderer.xr.isPresenting&&V3.k>.02&&started;
 const viewCam=()=>tpOn()?tpCam:camera;
 const viewPos=v=>tpOn()?v.copy(tpCam.position):camera.getWorldPosition(v).add(V3.off);
@@ -5778,7 +5786,7 @@ function flatView(dt){const want=V3.flat&&started?1:0;V3.k+=(want-V3.k)*ease(7,d
 // VR: the view hangs back behind the explorer. It follows only while the player walks or turns with the sticks, and never drifts by itself
 function vrView(dt){const on=vr3();if(vBlink.visible){vBlink.material.opacity-=dt*3;if(vBlink.material.opacity<=0)vBlink.visible=false;}
   if(on!==V3.on3){V3.on3=on;if(started&&!PT.on){vBlink.visible=true;vBlink.material.opacity=1;}if(!on){V3.off.set(0,0,0);return;}const g=fwdFlat();V3.home=Math.atan2(-g.x,-g.z)-rig.rotation.y;V3.jump=true;}
-  if(!on)return;const p=rig.position,a=rig.rotation.y+V3.home,s=Math.sin(a),c=Math.cos(a);let cut=V3.jump||Math.abs(wrapA(a-V3.turn))>.05;V3.turn=a;if(BT.on){battleVR(dt,cut);return;}if(EX.act){exVR(dt,cut);return;}
+  if(!on||EV&&EV.hold)return;const p=rig.position,a=rig.rotation.y+V3.home,s=Math.sin(a),c=Math.cos(a);let cut=V3.jump||Math.abs(wrapA(a-V3.turn))>.05;V3.turn=a;if(BT.on){battleVR(dt,cut);return;}if(EX.act){exVR(dt,cut);return;}
   if(V3.lx!==p.x||V3.lz!==p.z||V3.ly===undefined||Math.abs(V3.ly-p.y)>.002)V3.slide=.5;V3.lx=p.x;V3.lz=p.z;V3.ly=p.y;V3.slide-=dt;
   // the player picked another partner: one quick fade to the spot that fits it, if that is a real difference
   if(partner!==V3.vp){V3.vp=partner;V3.vt=.7;}if(V3.vt>0&&!EV&&!CIN){V3.vt-=dt;const F=viewFit(dt,.95,.8,.5,3.3,13);if(V3.vt<=0&&!cut&&V3.vf&&Math.abs(F.d-V3.vf)>.6){V3.jump=cut=true;vBlink.visible=true;vBlink.material.opacity=1;}}
@@ -5814,7 +5822,7 @@ function heroTick(dt){if(heroCol!==NET.color){scene.remove(hero);heroCol=NET.col
   V3.hy+=(ty-V3.hy)*ease(5,dt);V3.hp+=(tp-V3.hp)*ease(5,dt);u.head.rotation.y+=V3.hy;u.head.rotation.x+=V3.hp;}
 function viewTick(dt){const xr=renderer.xr.isPresenting;if(!started){hero.visible=false;return;}if(xr)V3.k=0;else{V3.off.set(0,0,0);V3.on3=false;if(BT.on)battleView(dt);else if(EX.act)exView(dt);else flatView(dt);}if(xr)vrView(dt);
   const show=xr?V3.on3&&V3.off.lengthSq()>.8:V3.k>0&&tpCam.position.distanceTo(camera.getWorldPosition(V()))>.95&&!(BT.on&&bInWay());
-  if(!EV&&!CIN)heroTick(dt);else if(xr)hero.children[0].position.y=0;hero.visible=show&&(!EX.act||rvOn()&&viewPos(_rvv).distanceTo(hero.position)>2.2)&&!PT.on&&(xr||!EV&&!CIN);}
+  if(!EV&&!CIN)heroTick(dt);else if(xr)hero.children[0].position.y=0;hero.visible=show&&!(EV&&EV.cr)&&(!EX.act||rvOn()&&viewPos(_rvv).distanceTo(hero.position)>2.2)&&!PT.on&&(xr||!EV&&!CIN);}
 function drawGame(){const cut=((EV&&!EV.vr)||(CIN&&!CIN.vr))&&!renderer.xr.isPresenting;if(cut){renderer.render(scene,cineCam);return;}
   if(!V3.on3){const c=viewCam();bFogged(c,()=>renderer.render(scene,c));return;}
   rig.position.add(V3.off);rig.updateMatrixWorld(true);bFogged(camera,()=>renderer.render(scene,camera));rig.position.sub(V3.off);rig.updateMatrixWorld(true);}
