@@ -2666,6 +2666,8 @@ const SG=new Map();function sgAdd(x,z,hw,dep){const k=Math.floor(x/4)+','+Math.f
 {const pts=[];for(let x=-56;x<=56;x+=.8){const p=V(x,-12+.36,VCZ(x));p.w=Math.max(1.5,7.6*Math.min(1,VEND(x)*1.6));pts.push(p);sgAdd(p.x,p.z,p.w/2,.5);}ribbon(pts,0);}
 for(const raw of STREAMS)for(const p of raw)if(lkd(p.x,p.z)>28.5)sgAdd(p.x,p.z,(p.w||2.4)/2,.38);
 const SPATH=STREAMS[0].filter(q=>lkd(q.x,q.z)>28.5&&q.z<FALLZ-1);
+// the valley river as a path with even steps, for the crabs that live in it
+const VPATH=[];for(let x=-46;x<=46;){VPATH.push(V(x,0,VCZ(x)));x+=.7/Math.hypot(1,(VCZ(x+.1)-VCZ(x))/.1);}
 function nearStream(x,z,m){const cx=Math.floor(x/4),cz=Math.floor(z/4);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=SG.get((cx+i)+','+(cz+j));if(!a)continue;for(const[px,pz,hw]of a)if(Math.hypot(x-px,z-pz)<hw+m)return true;}return false;}
 function streamDip(x,z){const cx=Math.floor(x/4),cz=Math.floor(z/4);let dip=0;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=SG.get((cx+i)+','+(cz+j));if(!a)continue;
   for(const[px,pz,hw,dep]of a){const d=Math.hypot(x-px,z-pz);if(d<hw)dip=Math.max(dip,dep*smooth((hw-d)/.6));}}return dip;}
@@ -3250,11 +3252,13 @@ function spawnWild(noct,region='main',force){let A,ai=Math.floor(Math.random()*5
   else if(region==='lake'){const sw=SPECIES[key].swim||(canSwimKey(key)&&!SPECIES[key].kids),a=rnd(0,TAU),d=sw?rnd(9,20):rnd(21,30);x=LX+Math.cos(a)*d;z=LZ+Math.sin(a)*d*LKZ;home={x:LX,z:LZ,r:sw?24:31,ez:LKZ};lvl=20+Math.floor(rnd(0,16));}
   else{x=force?6:rnd(-44,44);z=force?VCZ(6)-10:VCZ(x)+(Math.random()<.5?1:-1)*rnd(5,Math.max(6,VHW(x)-6));home=force?{x:-2,z:VCZ(-2)-11,r:12}:{x:x*.5,z:VCZ(x*.5),r:Math.max(12,VHW(x*.5)-4)};lvl=24+Math.floor(rnd(0,16));}
   if(region==='valley'||region==='pond'){const q=pyrPush({x,z});x=q.x;z=q.z;}
+  // crabs of the valley live in its river, never on dry land
+  const vcrab=key==='shardling'&&(region==='valley'||region==='main');let vi=0;if(vcrab){for(let i=0;i<30;i++){vi=Math.floor(rnd(2,VPATH.length-3));if(Math.hypot(VPATH[vi].x-pp.x,VPATH[vi].z-pp.z)>10)break;}x=VPATH[vi].x;z=VPATH[vi].z;home={x,z,r:9999};}
   if(force)lvl=region==='secret'?70:55;
   const lakeAmph=region==='lake'&&!SPECIES[key].swim&&canSwimKey(key)&&!SPECIES[key].kids;
   const stage=isMythic(key)?1:sch?(sch.stage||(sch.stage=lvl>=28&&Math.random()<.5?3:lvl>=15&&Math.random()<.6?2:1)):lvl>=30&&Math.random()<.45?3:lvl>=15&&Math.random()<.55?2:1;
-  if(region==='main'||region==='valley'||region==='volcano'||region==='pond'){const q={x,z};trunkOut(q,1,99,-99);x=q.x;z=q.z;}
-  const c=makeCreature(key,stage);if(region==='cave'||region==='secret'){c.cave=true;c.secret=region==='secret';}if(region==='tundra'){c.tun=true;c.seal=key==='dapplet';}c.legend=!!SPECIES[key].legend;if(lakeAmph){c.swim=true;c.lakeSw=true;c.amph=false;}if(region==='stream'){c.stream=true;c.si=SPATH.findIndex(q=>q.x===x&&q.z===z);c.sd=Math.random()<.5?1:-1;}c.mythic=isMythic(key);c.region=region;c.home=home;c.alt=c.fly?rnd(6,c.fly):0;c.altT=c.alt;c.altTimer=rnd(3,8);c.g.position.set(x,groundFor(c,x,z)+c.alt,z);c.g.rotation.y=rnd(0,TAU);c.base=1.1*growOf(stage,c.size,key)*c.size;c.g.scale.setScalar(c.base);scene.add(c.g);
+  if(!vcrab&&(region==='main'||region==='valley'||region==='volcano'||region==='pond')){const q={x,z};trunkOut(q,1,99,-99);x=q.x;z=q.z;}
+  const c=makeCreature(key,stage);if(region==='cave'||region==='secret'){c.cave=true;c.secret=region==='secret';}if(region==='tundra'){c.tun=true;c.seal=key==='dapplet';}c.legend=!!SPECIES[key].legend;if(lakeAmph){c.swim=true;c.lakeSw=true;c.amph=false;}if(region==='stream'){c.stream=true;c.si=SPATH.findIndex(q=>q.x===x&&q.z===z);c.sd=Math.random()<.5?1:-1;}if(vcrab){c.stream=true;c.path=VPATH;c.lane=rnd(-2,2);c.si=vi;c.sd=Math.random()<.5?1:-1;}c.mythic=isMythic(key);c.region=region;c.home=home;c.alt=c.fly?rnd(6,c.fly):0;c.altT=c.alt;c.altTimer=rnd(3,8);c.g.position.set(x,groundFor(c,x,z)+c.alt,z);c.g.rotation.y=rnd(0,TAU);c.base=1.1*growOf(stage,c.size,key)*c.size;c.g.scale.setScalar(c.base);scene.add(c.g);
   const w=Object.assign(c,{lvl,maxHp:SPECIES[key].hp+Math.round(lvl*1.15)+(stage-1)*15,state:'roam',dest:c.tun?tunNear(Object.assign(c,{home})):wanderFrom(c.g.position,home),pause:rnd(0,2),angry:0,atkCd:rnd(1,2),tired:false,label:makeLabel()});
   if(key==='peaplume')w.fo=rnd(0,19);if(ktree){w.ktree=ktree;w.cs=3;w.kf=rnd(0,TAU);w.kh=w.cy=perchY(ktree);w.pt=rnd(30,95);}
   if(sch){w.sch=sch;w.R=sch.R;const i=sch.fish.length,new2=started;w.lag=[0,1.5,1.8,3.2,3.6][[0,1,2,3,4].find(j=>!sch.fish.some(f=>f.slot===j))??i%5];w.slot=[0,1.5,1.8,3.2,3.6].indexOf(w.lag);w.lane=[0,-.62,.6,-.2,.75][w.slot];w.rs=sch.s-w.lag-(new2?26:0);sch.fish.push(w);}
@@ -4465,12 +4469,14 @@ function updateWild(w,dt){if(w.gym){if(rvOn())rvFoe(w,dt);else gymFoe(w,dt);retu
         p.x=ax;p.z=az;p.y=heightAt(ax,az)+w.cy;w.b.position.y=0;
         for(const a of w.b.userData.arms)a.rotation.x=w.cs===3?-2.6+Math.sin(w.t*3)*.3:-2.2+Math.sin(w.t*8+a.userData.k*1.6)*.6;}
       if(w.flash>0)w.flash-=dt;return;}}
-  if(w.stream){const P=SPATH,p=w.g.position;
+  if(w.stream){const P=w.path||SPATH,p=w.g.position;
     if(w.angry>0&&partner&&partner.faint<=0&&!partner.evo&&p.distanceTo(partner.g.position)<20){w.angry-=dt;faceTo(w.g,partner.g.position,dt);
       if(!w.tired){w.atkCd-=dt;if(w.atkCd<=0){w.atkCd=rnd(2.4,3.4);const ty=SPECIES[w.key].type,e=eff(ty,SPECIES[partner.key].type);shoot(w,partner,ty,Math.round(WD(w)*(1+.2*(w.stage-1))*e*rnd(.8,1.2)),e,w.stage);}}}
     else{if(w.angry>0)w.angry-=dt;if(run){const A=P[Math.max(0,Math.floor(w.si)-3)],B=P[Math.min(P.length-1,Math.floor(w.si)+4)],q=o=>Math.hypot(o.x-camW.x,o.z-camW.z);w.fz=(w.fz||0)-dt;if(w.fz<=0){w.fz=2;w.sd=q(B)>q(A)?1:-1;}}w.si+=w.sd*(run?fleeSpeed(w):w.tired?.4:1.4)*dt/.7;if(w.si>=P.length-2){w.si=P.length-2;w.sd=-1;}if(w.si<=1){w.si=1;w.sd=1;}
       const nx=P[Math.min(P.length-1,Math.max(0,Math.round(w.si)+w.sd*2))];faceTo(w.g,nx,dt);}
-    const i=Math.floor(w.si),f=w.si-i,a=P[i],c2=P[i+1];p.x=a.x+(c2.x-a.x)*f;p.z=a.z+(c2.z-a.z)*f;p.y=heightAt(p.x,p.z)+.04+Math.sin(w.t*2.2)*.02;
+    const i=Math.floor(w.si),f=w.si-i,a=P[i],c2=P[i+1];p.x=a.x+(c2.x-a.x)*f;p.z=a.z+(c2.z-a.z)*f;if(w.lane){const X=c2.x-a.x,Z=c2.z-a.z,q=w.lane/(Math.hypot(X,Z)||1);p.x-=Z*q;p.z+=X*q;}
+    // the crab wades with its legs under the water; the little hop of an attack starts from the water every time, so it can't add up and lift it into the air
+    p.y=(w.key==='shardling'?(w.path?Math.max(-12+.36,heightAt(p.x,p.z)+.1):wetTop(p.x,p.z)??heightAt(p.x,p.z)+.1)-.28*w.h*w.base:heightAt(p.x,p.z)+.04)+Math.sin(w.t*2.2)*.02;w.b.position.y=0;
     w.b.rotation.z=w.tired?Math.sin(w.t*1.5)*.1:Math.sin(w.t*5)*.05;if(w.flash>0){w.flash-=dt;}return;}
   const p=w.g.position;let tgt=null,speed=w.tired?.35:w.tun&&w.under?2.6:w.tilt>.5?2:w.fly?2.6:w.swim?(w.size>1.5?.8:1.6):w.size>1.5?.6:w.key==='fluffizz'?1.4:w.key==='shellbert'?(w.stage<3?.55:.8):.9;const yaw0=w.g.rotation.y,px0=p.x,pz0=p.z;
   if(run){tgt=fleeGo(w,dt);speed=fleeSpeed(w);}
