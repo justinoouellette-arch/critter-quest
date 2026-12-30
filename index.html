@@ -2453,7 +2453,7 @@ function groundCol(x,z,h,out,n=Math.sin(x*.7)*Math.cos(z*.9)*.5+.5){const d=area
       sc=mix(sc,vec3(.03,.16,.26)*(.6+.8*n2.g),smoothstep(-1.,-2.6,vWp.y));diffuseColor.rgb=mix(diffuseColor.rgb,sc,snw);}`,
    `{float vn=smoothstep(.03,.0,abs(n1.r-.5))*(.35+.65*n2.r)*smoothstep(160.,60.,length(vWp.xz));totalEmissiveRadiance+=uN*(vn*mix(vec3(.0,.5,.52),vec3(.34,.04,.7),smoothstep(.35,.65,n1.g))*.34*smoothstep(9.,17.,length(vWp.xz))+diffuseColor.rgb*.16);
      roughnessFactor=mix(roughnessFactor,.22,icy);if(snw>.001){float sp=step(.9,texture2D(uNoise,vWp.xz*.83).g)*step(.6,fract(n2.g*7.+dot(normalize(vViewPosition),vec3(3.1,5.3,2.7))*2.));totalEmissiveRadiance+=snw*(sp*mix(vec3(.25),vec3(.12,.42,.55),uN)+uN*(smoothstep(.045,.0,abs(n1.r-.5))*(.3+.7*n2.r)*mix(vec3(.0,.42,.55),vec3(.28,.10,.62),smoothstep(.35,.65,n1.g))*.55+vec3(.015,.05,.11)+icy*vec3(.0,.10,.16)));}}`)));}
-const TREES=[],CLX=[],BANLEAF=[]; // CLX: more trees a critter can climb; BANLEAF: the leaves of the Great Banyan
+const TREES=[],CLX=[],POSTS=[],BANLEAF=[]; // CLX: more trees a critter can climb; BANLEAF: the leaves of the Great Banyan
 function leafB(p,s,q,c,L){inst(LOWS,LIT,p,s,q,c);const k=typeof s==='number'?[s,s,s]:s;(L||(TREES[TREES.length-1].leaf||(TREES[TREES.length-1].leaf=[]))).push([p[0],p[1]+(L?BAN0:IY),p[2],...k,c]);}
 let BAN0=0;
 function giantTree(x,z,H){if(hospOn(x,z,12.5))return;treeShade(x,z,6.5);TREES.push({x,z,y:IY,r:1.55,top:H*.42});
@@ -2525,7 +2525,7 @@ for(let i=0;i<6;i++){const a=i/6*TAU+.3;shrub(Math.cos(a)*9,Math.sin(a)*9,1.2);}
 
 // ===== Ember Peak volcano =====
 function pine(x,z){if(filmOn(x,z,1.5))return;IY=heightAt(x,z);const s=rnd(.8,1.3);CLX.push({x,z,y:IY,r:.35*s,H:5.9*s});inst(TAPER,LIT,[x,1.5*s,z],[.35*s,3*s,.35*s],null,0x5a3b2b);inst(CONE,LIT,[x,3.4*s,z],[1.6*s,3*s,1.6*s],null,pick([0x2f6a45,0x2a5a40,0x3a7a4a]));inst(CONE,LIT,[x,4.9*s,z],[1.1*s,2.2*s,1.1*s],null,0x357a4a);}
-function charred(x,z){if(filmOn(x,z,0.5))return;IY=heightAt(x,z);inst(TAPER,LIT,[x,2,z],[.3,4,.3],null,0x2a2220);
+function charred(x,z){if(filmOn(x,z,0.5))return;IY=heightAt(x,z);CLX.push({x,z,y:IY,r:.3,H:4,bare:true});inst(TAPER,LIT,[x,2,z],[.3,4,.3],null,0x2a2220);
   for(let i=0;i<4;i++){const a=rnd(0,TAU),bx=x+Math.cos(a)*.7,bz=z+Math.sin(a)*.7,y=rnd(2.6,3.8);inst(CYL,LIT,[bx,y,bz],[.06,1.6,.06],qUp(Math.cos(a),1.2,Math.sin(a)),0x2a2220);inst(LOWS,GLOW,[x+Math.cos(a)*1.3,y+.75,z+Math.sin(a)*1.3],.1,null,0xff7a1a);}}
 for(let i=0;i<200;i++){const a=rnd(0,TAU),d=Math.sqrt(rnd(80,44*44)),x=Math.cos(a)*d,z=VZ+Math.sin(a)*d;IY=heightAt(x,z);const s=rnd(.4,2.4);
   inst(ICO,LITF,[x,s*.25,z],[s,s*.7,s],[rnd(0,3),rnd(0,3),0],pick([0x4a4240,0x5a504a,0x3a3432,0x6a5a4a]));}
@@ -2968,6 +2968,58 @@ const rvClear=(x,z)=>RVS.some(S=>!S.cave&&(Math.hypot(x-S.P[0],z-S.P[1])<2.7||Ma
 // big mushrooms right at a paw print would cover the view when a battle starts, so those few don't grow
 const SHD=SHR.filter(t=>RVS.some(S=>!S.cave&&Math.hypot(t.x-S.P[0],t.z-S.P[1])<t.r+3.4)),rvShroom=(g,x,z)=>(g===STEMG||g===CAPG||g===DISC||g===LOWS)&&SHD.some(t=>Math.hypot(x-t.x,z-t.z)<t.r*1.03);
 for(const b of batches.values())b.list=b.list.filter(e=>{const m=e.m.elements;if(!e.k&&(gymOn(m[12],m[14],-1)||hotOn(m[12],m[14],b.geo===TUFT||b.geo===BLOOM?.1:0)))return false;if(SHD.length&&rvShroom(b.geo,m[12],m[14]))return false;if(!e.k&&b.geo!==TUFT&&b.geo!==SOFTG&&m[13]-heightAt(m[12],m[14])<2.2&&rvClear(m[12],m[14]))return false;if(e.k||m[13]>9&&!filmOn(m[12],m[14],1))return true;if(hospD(m[12],m[14])<=7.2)return false;const q=Math.hypot(m[0],m[1],m[2]),w=Math.hypot(m[8],m[9],m[10]);return b.geo===TUFT||b.geo===BLOOM||b.geo===SOFTG||b.geo===DISC||Math.max(q,w)<.14||Math.max(q,w)<.3&&Math.hypot(m[4],m[5],m[6])<.6||m[13]-heightAt(m[12],m[14])>(b.geo===LOWS?1.8:2.8+Math.abs(m[5])*.5)||!filmOn(m[12],m[14],Math.min(1.4,Math.max(q,w)));}); // loose rocks and logs
+/* ================= rocks are solid =================
+   ROCKS holds every boulder, ice block and fallen ruin stone, exactly as drawn: each is a set of flat faces, so the feet stand on the real surface.
+   rockHits(x,z,m,f) calls f(top, bottom, rock) for the rocks at a spot; m = how far past the edge still counts. A rock is tall when its peak is more than RK_UP above the ground:
+   the explorer walks around those and climbs over the others (rockWalk). Critters step onto or jump on them (exSol), wild ones and the partner walk around (trunksAt) */
+const ROCKS=[],RK_UP=1.15,RKC=4;let RKG=null;
+function rockAdd(geo,m,cap,cr){const e=m.elements,ext=i=>Math.hypot(e[i],e[i+4],e[i+8])*(geo===BOX?.87:1),x=e[12],z=e[14],q={x,z,m,geo,R:Math.max(ext(0),ext(2)),cap,cr};
+  {const p=geo.attributes.position,v=new THREE.Vector3();let hi=-1e9,rr=0;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);hi=Math.max(hi,v.y);rr=Math.max(rr,Math.hypot(v.x-x,v.z-z));}q.R=rr;q.top=cap?Math.max(hi,cap[0]+cap[2]):hi;}
+  q.y=heightAt(x,z);q.up=q.top-q.y;if(q.up<.06)return;q.tall=q.up>RK_UP;ROCKS.push(q);}
+// the flat faces of a rock, worked out the first time somebody comes near
+function rockFaces(q){const p=q.geo.attributes.position,ix=q.geo.index,n=ix?ix.count:p.count,g=i=>new THREE.Vector3().fromBufferAttribute(p,ix?ix.getX(i):i).applyMatrix4(q.m),L=[];
+  for(let i=0;i<n;i+=3){const a=g(i),u=g(i+1).sub(a),v=g(i+2).sub(a).cross(u).negate().normalize();if(v.lengthSq()<.5)continue;L.push([v.x,v.y,v.z,v.dot(a),Math.hypot(v.x,v.z)]);}return q.F=L;}
+function rocksAt(x,z){if(!RKG){RKG=new Map();for(const q of ROCKS){const R=q.R+.6;for(let i=Math.floor((q.x-R)/RKC);i<=Math.floor((q.x+R)/RKC);i++)for(let j=Math.floor((q.z-R)/RKC);j<=Math.floor((q.z+R)/RKC);j++){const k=i*4096+j,l=RKG.get(k);if(l)l.push(q);else RKG.set(k,[q]);}}}
+  return RKG.get(Math.floor(x/RKC)*4096+Math.floor(z/RKC))||NOCR0;}
+const NOCR0=[];
+function rockHits(x,z,m,f){for(const q of rocksAt(x,z)){const dx=x-q.x,dz=z-q.z,R=q.R+m;if(dx*dx+dz*dz>R*R)continue;let t=1e9,b=-1e9,ok=true;for(const c of q.F||rockFaces(q)){const h=c[3]+m*c[4]-c[0]*x-c[2]*z;if(c[1]>.001)t=Math.min(t,h/c[1]);else if(c[1]<-.001)b=Math.max(b,h/c[1]);else if(h<0){ok=false;break;}}
+    if(!ok||t<=b)continue;t=Math.min(t,q.top);if(q.cap){const c=q.cap,k=1-((x-q.x)/c[1])**2-((z-q.z)/c[3])**2;if(k>0)t=Math.max(t,c[0]+c[2]*Math.sqrt(k));}f(t,b,q);}}
+{const caps=new Map(),key=(x,z)=>x.toFixed(3)+','+z.toFixed(3),RUIN=[0xd9c08a,0xcbb07a,0xbfa070];
+ for(const b of batches.values())if(b.geo===DOME)for(const e of b.list){const m=e.m.elements;caps.set(key(m[12],m[14]),[m[13],m[0],m[5],m[10]]);}
+ for(const b of batches.values()){const ico=b.geo===ICO&&(b.mat===LITF||b.mat===ICEM),box=b.geo===BOX&&b.mat===LIT;if(!ico&&!box)continue;
+  for(const e of b.list){const m=e.m.elements,x=m[12],z=m[14];if(box&&(e.k||!RUIN.includes(e.c)||m[13]-heightAt(x,z)>1.5||Math.abs(x)>30||z<60))continue;if(ico&&PADS.some(p=>p.x===x&&p.z===z))continue;rockAdd(b.geo,e.m,ico?caps.get(key(x,z)):null);}}
+ // the old columns of the valley and any trunk that was cleared away
+ const post=new Set();for(const b of batches.values())if(b.geo===TAPER||b.geo===CYL)for(const e of b.list)post.add(Math.round(e.m.elements[12]*20)+','+Math.round(e.m.elements[14]*20));
+ const stands=t=>{const a=Math.round(t.x*20),c=Math.round(t.z*20);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)if(post.has((a+i)+','+(c+j)))return true;return t.H===4.75;};
+ for(const L of[TREES,CLX])for(let i=L.length-1;i>=0;i--)if(!stands(L[i]))L.splice(i,1);
+ for(const b of batches.values())if(b.geo===CYL||b.geo===OBEL)for(const e of b.list){const m=e.m.elements;if(b.geo===OBEL||m[0]===.45&&m[10]===.45&&e.c===0xd9c08a)POSTS.push({x:m[12],z:m[14],y:heightAt(m[12],m[14]),r:.45,H:m[13]+m[5]/2-heightAt(m[12],m[14])});}}
+/* ---------- the explorer and the rocks and trees ----------
+   rockWalk runs after every step of the explorer, from (x0,z0) to where it wants to be. Trunks and tall rocks stop it, and it slides along them. Pushing against a lower rock climbs it.
+   In the headset only a push of the stick is ever stopped, never the player's own head, and a climb up or down is a quick fade.
+   RK.f = the rock under the feet, or -99; RK.hold = climbing right now, so the ground doesn't pull */
+const RK={f:-99,hold:false,on:false,lx:1e9,lz:0,sd:1,tc:0};
+const _rk={b:null,c:-99,f:-99};
+// what is here for feet at height y: b = a rock in the way that can't be climbed, c = the top of one that can, f = the top of one to stand on. skip = rocks you are already inside
+function rockSee(x,z,y,up,skip){const o=_rk,hd=Math.max(y,standY(x,z))+1.75;o.b=null;o.c=o.f=-99;rockHits(x,z,.18,(t,b,q)=>{if(b>hd||skip&&skip.includes(q))return;if(t<=y+.3)o.f=Math.max(o.f,t);else if(q.tall||t>y+up)o.b=q;else o.c=Math.max(o.c,t);});return o;}
+const TRG=.3;
+function trunkIn(x,z,y){for(const t of trunksAt(x,z))if(!t.rock&&!t.ban&&y<exTop(t)-.2&&Math.hypot(x-t.x,z-t.z)<t.r+TRG-.02)return true;return false;}
+function rockWalk(x0,z0,dt){const xr=renderer.xr.isPresenting,p=rig.position,h=playerPos(),y=p.y,up=SW.on?1.9:RK_UP;RK.hold=false;RK.f=-99;RK.tc-=dt;const cave=inCaveFloor(h.x,h.z);
+  // put down inside a rock or a tree by the game: move to the closest clear spot
+  if(Math.hypot(x0-RK.lx,z0-RK.lz)>(xr?3:1.2)&&!cave){const bad=(x,z)=>{const o=rockSee(x,z,y,up);return!!o.b||o.c>-90||trunkIn(x,z,y);};
+    if(bad(h.x,h.z)){let ok=false;for(let r=.3;r<4&&!ok;r+=.3)for(let i=0;i<16&&!ok;i++){const X=h.x+Math.sin(i*.393)*r,Z=h.z+Math.cos(i*.393)*r;if(!bad(X,Z)&&meOK(X,Z)&&Math.abs(standY(X,Z)-standY(h.x,h.z))<1.2&&!inLakeWater(X,Z)&&!banBlock(X,Z,y)){ok=true;p.x+=X-h.x;p.z+=Z-h.z;h.x=X;h.z=Z;}}}
+    x0=h.x;z0=h.z;RK.on=false;}
+  let dx=h.x-x0,dz=h.z-z0;const d=Math.hypot(dx,dz),go=d>1e-5;let x=h.x,z=h.z;
+  if(go){const skip=[];rockHits(x0,z0,.18,(t,b,q)=>{if(t>y+.3&&b<y+1.75)skip.push(q);});
+    // a rock in the way: climb it, or slide along it
+    let o=rockSee(x,z,y,up,skip);
+    if(o.b||o.c>-90&&!xr){if(!o.b){RK.hold=true;p.y=Math.min(o.c,y+2.6*dt);x=x0;z=z0;}
+      else{const A=xr?[.35,.7,1.05,1.35]:[.35,.7,1.05,1.35,1.6,1.85],T=[];if(RK.tc>0)for(const s of[RK.sd,-RK.sd])for(const a of A)T.push([a,s]);else for(const a of A)T.push([a,RK.sd],[a,-RK.sd]);RK.tc=.5;x=x0;z=z0;
+        for(const[a,s]of T){const c=Math.cos(a),n=Math.sin(a)*s,k=xr?c:Math.max(.3,c),X=x0+(dx*c-dz*n)*k,Z=z0+(dz*c+dx*n)*k;o=rockSee(X,Z,y,up,skip);if(o.b||o.c>-90||!meOK(X,Z))continue;x=X;z=Z;RK.sd=s;break;}}}
+    // tree trunks and old columns
+    for(let k=0;k<2;k++)for(const t of trunksAt(x,z)){if(t.rock||t.ban||y>exTop(t)-.2)continue;const X=x-t.x,Z=z-t.z,q=Math.hypot(X,Z)||.01,R=Math.min(t.r+TRG,Math.max(q,Math.hypot(x0-t.x,z0-t.z)));if(q<R){let a=0;if(!xr&&!k){const c=(dx*Z-dz*X)/q;if(Math.abs(c)<d*.4){const s=RK.tc>0?RK.sd:c<0?-1:1;RK.sd=s;RK.tc=.5;a=s*d*.4/R;}}const c=Math.cos(a),n=Math.sin(a);x=t.x+(X*c+Z*n)/q*R;z=t.z+(Z*c-X*n)/q*R;}}
+    if(x!==h.x||z!==h.z){o=rockSee(x,z,y,up,skip);if((o.b||o.c>-90&&!xr)&&(x!==x0||z!==z0)||!meOK(x,z)){x=x0;z=z0;}p.x+=x-h.x;p.z+=z-h.z;}}
+  if(go||RK.on||!xr){const o=rockSee(x,z,p.y,up);RK.f=o.f;if(xr&&go&&o.c>-90)RK.f=Math.max(o.c,o.f);}
+  RK.was=RK.on;RK.on=RK.f>standY(x,z)+.02;RK.lx=x;RK.lz=z;}
 flush();
 // floating spores / fireflies
 const spores=(()=>{const n=600,p=new Float32Array(n*3),c=new Float32Array(n*3),col=new THREE.Color();
@@ -3194,7 +3246,7 @@ let CROWNS=null,WALKB=null;const NOCR=[];
 function crownGrid(L){const G=new Map();for(const c of L){const R=c.r+4;for(let i=Math.floor((c.x-R)/8);i<=Math.floor((c.x+R)/8);i++)for(let j=Math.floor((c.z-R)/8);j<=Math.floor((c.z+R)/8);j++){const k=i*4096+j,l=G.get(k);if(l)l.push(c);else G.set(k,[c]);}}return G;}
 function crownBuild(){const L=[],W=[],add=(x,z,r,low,top,tr)=>{L.push({x,z,r,low,top});const g=heightAt(x,z);if(low<g+4.8)W.push({x,z,r:r+.2,y:low,H:top-low});else if(tr)W.push({x,z,r:tr+.9,y:g,H:top-g});};
   for(const t of TREES){let R=t.r,lo=1e9,hi=-1e9;for(const l of t.leaf||[]){R=Math.max(R,Math.hypot(l[0]-t.x,l[2]-t.z)+Math.max(l[3],l[5]));lo=Math.min(lo,l[1]-l[4]);hi=Math.max(hi,l[1]+l[4]);}if(hi>-1e8)add(t.x,t.z,R,lo,hi,t.r);}
-  for(const t of CLX)add(t.x,t.z,t.H===4.75?2.4:1.65*t.H/5.9,t.y+(t.H===4.75?3.9:.3*t.H),t.y+t.H*1.06,t.r);
+  for(const t of CLX)if(!t.bare)add(t.x,t.z,t.H===4.75?2.4:1.65*t.H/5.9,t.y+(t.H===4.75?3.9:.3*t.H),t.y+t.H*1.06,t.r);
   for(const m of SHR)add(m.x,m.z,m.r,m.y+m.H-.2,m.y+m.H+m.r*.5,m.r*.2);
   for(const g of isles){const R=g.children[0].scale.x,y=g.userData.y;L.push({x:g.position.x,z:g.position.z,r:R*1.05,low:y-2.2*R-.6,top:y+3.2});}
   CROWNS=crownGrid(L);WALKB=crownGrid(W);}
@@ -3253,7 +3305,9 @@ const PEG={gallop:1.7,cruise:8.5,g:7,bank:.72,climb:4.5};
 /* Walking critters and your partner go around tree trunks. trunksAt gives the few trunks near a spot (from a grid, so it costs next to nothing),
    trunkAim bends the way to a goal around a trunk in front, and trunkOut keeps a critter (or its goal) out of the wood */
 let TRUNKS=null;const TCELL=8,_ta=V(),NOTR=[],trunkGap=o=>Math.min(1,.34*o.g.scale.x);
-function trunksAt(x,z){if(!TRUNKS){TRUNKS=new Map();for(const t of[...TREES,...CLX,...BAN.obst.map(o=>({x:o.x,z:o.z,y:BAN.G0,r:o.r,H:BAN.HD}))]){const R=t.r+4;for(let i=Math.floor((t.x-R)/TCELL);i<=Math.floor((t.x+R)/TCELL);i++)for(let j=Math.floor((t.z-R)/TCELL);j<=Math.floor((t.z+R)/TCELL);j++){const k=i*4096+j,l=TRUNKS.get(k);if(l)l.push(t);else TRUNKS.set(k,[t]);}}}
+// the bigger rocks as round posts for those who only walk around things. Rocks at the water, the lava and the springs stay out, their critters live there
+const rockRounds=()=>ROCKS.filter(q=>q.up>.5&&!q.cr&&q.R<3&&!inCaveFloor(q.x,q.z)&&lkd(q.x,q.z)>35&&!hotOn(q.x,q.z,3)&&!nearStream(q.x,q.z,1.2)&&wetTop(q.x,q.z,1.2)===null).map(q=>({x:q.x,z:q.z,y:q.y,r:q.R*.8,H:q.up,rock:true}));
+function trunksAt(x,z){if(!TRUNKS){TRUNKS=new Map();for(const t of[...TREES,...CLX,...POSTS,...rockRounds(),...BAN.obst.map(o=>({x:o.x,z:o.z,y:BAN.G0,r:o.r,H:BAN.HD,ban:true}))]){const R=t.r+4;for(let i=Math.floor((t.x-R)/TCELL);i<=Math.floor((t.x+R)/TCELL);i++)for(let j=Math.floor((t.z-R)/TCELL);j<=Math.floor((t.z+R)/TCELL);j++){const k=i*4096+j,l=TRUNKS.get(k);if(l)l.push(t);else TRUNKS.set(k,[t]);}}}
   return TRUNKS.get(Math.floor(x/TCELL)*4096+Math.floor(z/TCELL))||NOTR;}
 function trunkOut(p,gap,step,y,L=trunksAt(p.x,p.z)){let hit=false;for(const t of L){if(y>exTop(t))continue;let dx=p.x-t.x,dz=p.z-t.z,q=Math.hypot(dx,dz);const R=t.r+gap;if(q>=R)continue;if(q<.01){dx=1;dz=0;q=1;p.x+=.01;}const k=Math.min(R-q,step)/q;p.x+=dx*k;p.z+=dz*k;hit=true;}return hit;}
 function trunkAim(p,tgt,gap,y,L=trunksAt(p.x,p.z)){const X=tgt.x-p.x,Z=tgt.z-p.z,D=Math.hypot(X,Z);if(D<.3)return tgt;let b=null,bd=1e9,bs=0;for(const t of L){if(y>exTop(t))continue;const dx=t.x-p.x,dz=t.z-p.z,R=t.r+gap,al=(dx*X+dz*Z)/D,la=(dx*Z-dz*X)/D;if(al>0&&al<Math.min(D+t.r,R+2.4)&&Math.abs(la)<R+.05&&al<bd){b=t;bd=al;bs=la>0?-1:1;}}
@@ -4837,7 +4891,7 @@ function makeCrater(){if(CRATER)return CRATER;const c=craterSpot(),g=new THREE.G
   // clear trees, shrubs and plants around the impact
   scene.traverse(o=>{if(!o.isInstancedMesh)return;const m4=new THREE.Matrix4(),p=V(),z=new THREE.Matrix4().makeScale(0,0,0);let ch=false;for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);p.setFromMatrixPosition(m4);if(Math.hypot(p.x-c.x,p.z-c.z)<11.5){o.setMatrixAt(i,z);ch=true;}}if(ch)o.instanceMatrix.needsUpdate=true;});
   for(let i=TREES.length-1;i>=0;i--)if(Math.hypot(TREES[i].x-c.x,TREES[i].z-c.z)<11.5)TREES.splice(i,1);
-  for(const l of[CLX,exTrees])for(let i=l.length-1;i>=0;i--)if(Math.hypot(l[i].x-c.x,l[i].z-c.z)<11.5)l.splice(i,1);TRUNKS=CROWNS=WALKB=null;EX.nx=1e9;
+  for(const l of[CLX,exTrees])for(let i=l.length-1;i>=0;i--)if(Math.hypot(l[i].x-c.x,l[i].z-c.z)<11.5)l.splice(i,1);for(const l of[ROCKS,POSTS])for(let i=l.length-1;i>=0;i--)if(Math.hypot(l[i].x-c.x,l[i].z-c.z)<11.5)l.splice(i,1);RKG=TRUNKS=CROWNS=WALKB=null;EX.nx=1e9;
   // scorched ground that hugs the terrain
   const rg=new THREE.RingGeometry(0,13,48,10);rg.rotateX(-Math.PI/2);const pa=rg.attributes.position,col=new Float32Array(pa.count*4);
   for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i),d=Math.hypot(x,z);pa.setY(i,heightAt(c.x+x,c.z+z)-c.y+.07-(d<6?(6-d)*.12:0));
@@ -4846,6 +4900,7 @@ function makeCrater(){if(CRATER)return CRATER;const c=craterSpot(),g=new THREE.G
   const rock=[M(0x2a2420,0,{flatShading:true,roughness:1}),M(0x3a302a,0,{flatShading:true,roughness:1}),M(0x1a1614,0,{flatShading:true,roughness:1})],lava=G(0xff6a1a,1.4,2.6);
   for(let i=0;i<46;i++){const a=i/46*TAU+rnd(-.05,.05),r=rnd(5.6,7.6),x=Math.cos(a)*r,z=Math.sin(a)*r,s=rnd(.5,1.5);part(g,ICO,pick(rock),[x,heightAt(c.x+x,c.z+z)-c.y+s*.35,z],[s,s*rnd(.6,1.1),s],[rnd(0,3),rnd(0,3),rnd(0,3)]);}
   for(let i=0;i<18;i++){const a=rnd(0,TAU),r=rnd(8,12),x=Math.cos(a)*r,z=Math.sin(a)*r,s=rnd(.2,.55);part(g,ICO,pick(rock),[x,heightAt(c.x+x,c.z+z)-c.y+s*.3,z],s,[rnd(0,3),rnd(0,3),0]);}
+  g.updateMatrixWorld(true);for(const o of g.children)if(o.geometry===ICO)rockAdd(ICO,o.matrixWorld.clone(),null,true);RKG=null;
   const met=new THREE.Group();met.position.set(.8,-.2,-.6);g.add(met);part(met,ICO,rock[2],[0,0,0],[1.7,1.3,1.6],[.4,.8,.2]);
   for(let i=0;i<14;i++){const d=V(rnd(-1,1),rnd(-.2,1),rnd(-1,1)).normalize();part(met,SPH,lava,[d.x*1.55,d.y*1.2,d.z*1.5],[.18,.05,.18],qUp(d.x,d.y,d.z));}
   for(let i=0;i<22;i++){const a=rnd(0,TAU),r=rnd(.6,5.2);part(g,SPH,lava,[Math.cos(a)*r,.02-(r<6?(6-r)*.12:0)+.02,Math.sin(a)*r],[rnd(.15,.5),.03,rnd(.15,.5)]);}
@@ -5993,7 +6048,7 @@ const SW={on:false,up:false,wet:false,d:1.02,v:1,told:false,rt:0,rings:[]};V3.sw
 const meOK=(x,z)=>walkOK(x,z)||lkd(x,z)<34;
 const meY=(x,z,pad)=>pad!==null?Math.max(pad,standY(x,z)):onBridge(x,z)?standY(x,z):Math.max(standY(x,z)-streamDip(x,z),lkd(x,z)<31?WL-SW.d:-99);
 function swimStep(dt){const xr=renderer.xr.isPresenting,p=xr?playerPos():rig.position,x=p.x,z=p.z,y0=rig.position.y;if(!SW.wet)SW.d=xr?clampN(camera.getWorldPosition(V()).y-y0-.55,.15,1.02):1.02;
-  const pad=onBridge(x,z)?null:padAt(x,z,SW.up?.24:.02),ty=meY(x,z,pad),was=SW.on,wet=lakeW(x,z)&&pad===null&&ty<WL-.12;SW.up=pad!==null;SW.on=wet&&standY(x,z)<WL-SW.d-.02;
+  const pad=onBridge(x,z)?null:padAt(x,z,SW.up?.24:.02),ty=Math.max(meY(x,z,pad),RK.f),was=SW.on,wet=lakeW(x,z)&&pad===null&&ty<WL-.12;SW.up=pad!==null;SW.on=wet&&standY(x,z)<WL-SW.d-.02&&RK.f<WL-SW.d-.02;if(RK.hold)return;
   const gap=ty-y0;if(xr&&Math.abs(gap)>.4){rig.position.y=ty;bBlink();V3.jump=true;}else if(Math.abs(gap)>4)rig.position.y=ty;else rig.position.y+=gap*Math.min(1,dt*(gap<0&&wet?7:10));
   if(wet&&!SW.wet&&gap<-.5||was&&SW.up){burst(V(x,WL+.1,z),0xdff6ff,SW.up?6:12,SW.up?.8:1.2);tone(SW.up?300:520,SW.up?620:130,.22,'sine',0,.07);swimRing(x,z,1.3);}
   SW.wet=wet;if(SW.on&&!SW.told&&!EV&&!CIN){SW.told=true;msg('You are swimming! Swim to a stone, a lily pad or the shore to climb out.');}}
@@ -6229,7 +6284,8 @@ function exSol(x,z){const L=_xs;L.length=0;if(EX.cave)return L;const hd=hospD(x,
   const gt=gymT(x,z);if(gt<7.7){const a=Math.abs(gInv(x,z)[0]);L.push([a<2.6?GH+7:GH-2,GH+24]);}else{const d=gymD(x,z);if(d<GR+1&&gymWall(x,z))L.push([GH-2,GH+(d>GR-4.2||d<3?3.9:2.4)]);}
   if(tunD(x,z)<TR+12)for(const c of TCAVES){if(Math.hypot(x-c.x,z-c.z)>21)continue;const q=cvNear(c,x,z);if(q.out)continue;const w=cvW(q.s),h=cvH(q.s),t=cvT(q.s),W=w+t*.95;if(q.d>=W)continue;L.push([q.d<w-.25?c.F+h*Math.sqrt(1-(q.d/w)**2)-.2:c.F-3,c.F+(h+t*.75)*Math.sqrt(1-(q.d/W)**2)]);}
   if(Math.hypot(x-BX,z-BZ)<BCR+2)for(const o of BAN.obst)if(!o.up&&Math.hypot(x-o.x,z-o.z)<o.r)L.push([BAN.G0-2,BAN.G0+BAN.HD+10]);
-  for(const g of isles){const p=g.position,R=g.children[0].scale.x*1.05,d=Math.hypot(x-p.x,z-p.z);if(d<R)L.push([p.y-R*(2.1-1.5*d/R),p.y+R*.25*Math.sqrt(1-(d/R)**2)]);}return L;}
+  for(const g of isles){const p=g.position,R=g.children[0].scale.x*1.05,d=Math.hypot(x-p.x,z-p.z);if(d<R)L.push([p.y-R*(2.1-1.5*d/R),p.y+R*.25*Math.sqrt(1-(d/R)**2)]);}rockHits(x,z,0,(t,b)=>L.push([b,t,1]));return L;}
+const exStep=(s,H)=>s[2]?Math.max(.7,H*.35):.7;
 /* trees near you, with their leaves. CLX holds the ones the partners' climbing doesn't know yet (pines, palms, snowy pines) */
 function exTop(t){return t.y+(t.H||t.top/(t.r>1?.42:.82));}TRUNKS=CROWNS=WALKB=null;
 const exTrees=[...TREES,...CLX].filter(t=>!gymOn(t.x,t.z,-1)&&hospD(t.x,t.z)>8);
@@ -6242,10 +6298,10 @@ const trR=(t,y)=>t.ban?t.r:t.r*(1-.5*clampN((y-t.y)/(exTop(t)-t.y),0,1));
 // how high the leaves carry you here (only from above), or -99
 function exLeaf(x,z,y){let b=-99;for(const t of EX.near){if(Math.hypot(t.x-x,t.z-z)>t.R)continue;if(t.leaf)for(const l of t.leaf){const a=(x-l[0])/l[3],c=(z-l[2])/l[5],q=a*a+c*c;if(q>=.92)continue;const h=l[1]+l[4]*Math.sqrt(1-q)*.93;if(h<=y+.75&&h>b)b=h;}
     else if(!t.ban&&Math.hypot(t.x-x,t.z-z)<.7){const h=exTop(t);if(h<=y+.6&&h>b)b=h;}}return b;}
-function exFloor(x,z,y,leafy){let f=exTerr(x,z,y);EX.leaf=null;if(EX.cave)return f;for(const s of exSol(x,z))if(s[1]<=y+.75&&s[1]>f)f=s[1];const b=banY(x,z,y);if(b!==null&&b<=y+.75&&b>f)f=b;if(leafy){const l=exLeaf(x,z,y);if(l>f){f=l;EX.leaf=true;}}return f;}
-function exCeil(x,z,y,H){if(EX.cave)return caveY(x,z)+Math.max(3.5,H+.15);let c=95+H;for(const s of exSol(x,z))if(s[0]>=y+H*.4&&s[0]<c)c=s[0];if(EX.dive&&tunIce(x,z)&&y<TWL-.25)c=Math.min(c,TWL-.35);return c;}
+function exFloor(x,z,y,leafy){let f=exTerr(x,z,y);EX.leaf=null;if(EX.cave)return f;for(const s of exSol(x,z))if(s[1]<=y+.05+exStep(s,EX.H||0)&&s[1]>f)f=s[1];const b=banY(x,z,y);if(b!==null&&b<=y+.75&&b>f)f=b;if(leafy){const l=exLeaf(x,z,y);if(l>f){f=l;EX.leaf=true;}}return f;}
+function exCeil(x,z,y,H){if(EX.cave)return caveY(x,z)+Math.max(3.5,H+.15);let c=95+H;for(const s of exSol(x,z))if(!s[2]&&s[0]>=y+H*.4&&s[0]<c)c=s[0];if(EX.dive&&tunIce(x,z)&&y<TWL-.25)c=Math.min(c,TWL-.35);return c;}
 // may a critter with its feet at y be here? It can step .7 up; steeper ground than about 60 degrees stops it
-function exFree(x,z,y,H,d){if(outD(x,z)>-.8)return false;if(EX.cave)return caveOK(x,z,.35)||x>-78&&x<-70&&Math.abs(z)<2.4;const up=exTerr(x,z,y)-y;if(up>.7&&up>d*1.8&&!(EX.wet&&up<H*.6+.6))return false;for(const s of exSol(x,z))if(s[1]>y+.7&&s[0]<y+H*.85)return false;return true;}
+function exFree(x,z,y,H,d){if(outD(x,z)>-.8)return false;if(EX.cave)return caveOK(x,z,.35)||x>-78&&x<-70&&Math.abs(z)<2.4;const up=exTerr(x,z,y)-y;if(up>.7&&up>d*1.8&&!(EX.wet&&up<H*.6+.6))return false;for(const s of exSol(x,z))if(s[1]>y+exStep(s,H)&&s[0]<y+H*.85)return false;return true;}
 // the cave mouth starts a little before the cave floor does, otherwise the mountain's slope would stop you there
 function exCaveNow(p,dt){const low=p.y<caveY(p.x,p.z)+3.6,z=Math.abs(p.z);
   if(low&&p.x<-71.5&&p.x>-77&&z>1.9&&z<3.8&&BT.mx<-.3)p.z-=Math.sign(p.z)*Math.min(2.5*dt,z-1.9);
@@ -6261,7 +6317,7 @@ function exEnter(){const P=partner,p=P.g.position,pp=playerPos();EX.act=true;EX.
   if(renderer.xr.isPresenting){bBlink();if(tabMode!=='map')setTabMode('map');}else bGrab();$('hud').classList.add('battle','crit');for(const S of sticks)S.free();EX.bk='';exButtons();if(EX.told<2){EX.told=2;EX.tip=.6;}}
 function exReset(P){EX.P=P;EX.hv=false;EX.st='go';EX.gr=false;EX.wet=false;EX.leap=false;EX.T=null;EX.push=0;EX.ng=0;EX.nx=1e9;P.cs=0;P.mo.vx=P.mo.vz=0;P.mo.go=false;exVineFree();exCaveNow(P.g.position);}
 // the closest good spot for the explorer to stand
-function exLand(x,z){const okk=(x,z)=>outD(x,z)<-3&&walkOK(x,z)&&!inLakeWater(x,z)&&!tunWater(x,z)&&(EX.cave?inCaveFloor(x,z):Math.hypot(x-CC0,z-CC1)>51)&&!TREES.some(t=>Math.hypot(t.x-x,t.z-z)<t.r+.4);if(okk(x,z))return[x,z];for(let r=.6;r<70;r+=.6)for(let i=0;i<20;i++){const a=i/20*TAU+r,X=x+Math.cos(a)*r,Z=z+Math.sin(a)*r;if(okk(X,Z))return[X,Z];}return[0,3];}
+function exLand(x,z){const okk=(x,z)=>outD(x,z)<-3&&walkOK(x,z)&&!rocksAt(x,z).some(q=>q.up>.3&&Math.hypot(q.x-x,q.z-z)<q.R+.2)&&!inLakeWater(x,z)&&!tunWater(x,z)&&(EX.cave?inCaveFloor(x,z):Math.hypot(x-CC0,z-CC1)>51)&&!TREES.some(t=>Math.hypot(t.x-x,t.z-z)<t.r+.4);if(okk(x,z))return[x,z];for(let r=.6;r<70;r+=.6)for(let i=0;i<20;i++){const a=i/20*TAU+r,X=x+Math.cos(a)*r,Z=z+Math.sin(a)*r;if(okk(X,Z))return[X,Z];}return[0,3];}
 // land = go to the shore first (for the films), otherwise the explorer swims where the critter was
 function exLeave(land){if(!EX.act)return;EX.act=false;const P=partner,h=playerPos();exVineFree();const by=banY(h.x,h.z,rig.position.y),lw=!land&&!EX.cave&&lakeW(h.x,h.z),[x,z]=lw||by!==null&&EX.gr?[h.x,h.z]:exLand(h.x,h.z),y=lw?meY(x,z,padAt(x,z)):by!==null&&EX.gr?by:standY(x,z);if(!renderer.xr.isPresenting)bGrab();
   rig.position.x+=x-h.x;rig.position.z+=z-h.z;rig.position.y=y;EX.dive=EX.wet=false;V3.L=0;
@@ -6277,7 +6333,7 @@ function exTick(dt){const want=exCan();if(want!==EX.act){if(want)exEnter();else 
   if(EX.tip>0&&(EX.tip-=dt)<=0&&!rvOn())msg(exHow());const b=$('bDodge').lastElementChild,k=BT.rcd>0?BT.rcd/1.15:0;if(BT.bk!==k){BT.bk=k;b.style.transform='scaleY('+k.toFixed(2)+')';}exButtons();}
 /* ---------- your critter ---------- */
 function exCritter(P,dt){if(P.faint>0){rvDown(P,dt);return;}const p=P.g.position,m=P.mo,sc=P.g.scale.x,H=exSize(P),S=V3.size,xr=renderer.xr.isPresenting,fl=bFlies(P),sw=canSwimKey(P.key),ho=SPECIES[P.key].swim?.45:P.fly?.3:0,R=clampN(Math.min(S.w,S.l)*.45,.2,.9),x0=p.x,y0=p.y,z0=p.z;
-  if(P!==EX.P){exReset(P);EX.told=0;EX.tip=.8;EX.bk='';}BT.rcd=Math.max(0,BT.rcd-dt);BT.jq=Math.max(0,BT.jq-dt);EX.ng-=dt;exNear(p);P.cs=0;
+  if(P!==EX.P){exReset(P);EX.told=0;EX.tip=.8;EX.bk='';}EX.H=H;BT.rcd=Math.max(0,BT.rcd-dt);BT.jq=Math.max(0,BT.jq-dt);EX.ng-=dt;exNear(p);P.cs=0;
   if(EX.st==='climb')exClimb(P,dt,H);else if(EX.st==='swing')exSwing(P,dt,H);else if(EX.st==='hop')exHop(P,dt);else{
     // ---- on foot, in the air or in the water
     const W=exWater(p.x,p.z),sy=W===null?-1e9:W-H*(sw?.55:.5);EX.dive=sw&&W!==null&&p.y<W;let inW=W!==null&&p.y<=sy+.06&&!EX.leap&&(!fl||sw);
@@ -6611,13 +6667,13 @@ function rvSet(i){if(RV.i===i)return;for(const R of RV.tr)if(R)R.n.g.visible=R.f
   if(!RV.tr[i]){const n=makeTrainer('rv'+i,false,RIVALS[i]),f=makeTrainer('rv'+i,true,RIVALS[i]);for(const o of[n,f]){o.g.visible=false;RV.g.add(o.g);}RV.tr[i]={n,f};}}
 /* ---------- a match ---------- */
 function rvStart(i){const S=RVS[i],T=RIVALS[i],L=Math.max(5,partner.mem.lvl),pp=playerPos();if(renderer.xr.isPresenting&&tabMode!=='map')setTabMode('map');
-  GM={rv:i,T,tn:T.team.length,i:-1,L,n:0,foe:null,wait:1.7,next:0,away:0,out:new Set(),hp:new Map(),got:new Map(),end:0,first:partner.mem,max:1,home:rig.position.clone(),at:V(pp.x,rig.position.y,pp.z),was:EX.on,trees:[...TREES,...CLX].filter(t=>Math.hypot(t.x-S.x,t.z-S.z)<S.R+3),tip:2.2};
+  GM={rv:i,T,tn:T.team.length,i:-1,L,n:0,foe:null,wait:1.7,next:0,away:0,out:new Set(),hp:new Map(),got:new Map(),end:0,first:partner.mem,max:1,home:rig.position.clone(),at:V(pp.x,rig.position.y,pp.z),was:EX.on,trees:[...TREES,...CLX,...POSTS,...rockRounds()].filter(t=>Math.hypot(t.x-S.x,t.z-S.z)<S.R+3),tip:2.2};
   partner.hp=partner.maxHp;for(const w of wild)w.angry=0;RV.fill.visible=false;RV.armed=false;RV.pt=0;BT.stop=0;$('stopBtn').textContent='Stop battle';rvRing(S,T);rvPose('wind',.9);rvSay(i,'Go, '+cname(T.team[0],Math.min(3,gymStage(L)))+'!',4);msg('Battle with '+T.name+'! Beat all '+(GM.tn===2?'two':'three')+' critters before yours is too hurt.');sfx('evolve');gymScore();updateHud();if(!$('dex').hidden)renderDex();
   yaw=Math.atan2(-(S.x-pp.x),-(S.z-pp.z));pitch=-.12;EX.told=2;}
 // the glowing edge, laid over the ground and the water
 function rvRing(S,T){const a=RV.ring.geometry.attributes.position,h=(x,z)=>S.cave?caveOK(x,z,.1)?caveY(x,z)+.08:-99:surfaceAt(x,z)+.1;for(let i=0;i<=RV.N;i++){const t=i/RV.N*TAU,s=Math.sin(t),c=Math.cos(t);for(const k of[0,1]){const r=S.R+.12-k*.3,x=S.x+s*r,z=S.z+c*r;a.setXYZ(i*2+k,x,h(x,z),z);}}a.needsUpdate=true;RV.ring.material.color.set(T.col);}
 // may an opponent be here? Trunks, walls and, for critters that can't swim, water are in the way
-function rvOK(x,z,w){const S=RVS[GM.rv];if(Math.hypot(x-S.x,z-S.z)>S.R-.7)return false;if(S.cave)return caveOK(x,z,.3+.25*Math.min(2,w.base));if(outD(x,z)>-1)return false;for(const t of GM.trees)if(Math.hypot(x-t.x,z-t.z)<t.r+.35+.3*w.base)return false;
+function rvOK(x,z,w){const S=RVS[GM.rv];if(Math.hypot(x-S.x,z-S.z)>S.R-.7)return false;if(S.cave)return caveOK(x,z,.3+.25*Math.min(2,w.base));if(outD(x,z)>-1)return false;for(const t of GM.trees)if(!(t.rock&&w.fly)&&Math.hypot(x-t.x,z-t.z)<t.r+.35+.3*w.base)return false;
   const sw=canSwimKey(w.key);if(lkd(x,z)<34)return sw||w.fly||exWater(x,z)===null&&walkOK(x,z);if(tunWater(x,z))return sw||w.fly;return w.fly||walkOK(x,z);}
 function rvSpawn(w){const S=RVS[GM.rv],dx=S.B[0]-S.x,dz=S.B[1]-S.z,d=Math.hypot(dx,dz)||1;for(const r of[3,1,5,-2,7,-5]){const x=S.x+dx/d*r,z=S.z+dz/d*r;if(rvOK(x,z,w))return V(x,rvY(x,z),z);}for(let k=0;k<60;k++){const r=S.R*.8*Math.sqrt(k/60),x=S.x+Math.sin(k*2.4)*r,z=S.z+Math.cos(k*2.4)*r;if(rvOK(x,z,w))return V(x,rvY(x,z),z);}return V(S.x,rvY(S.x,S.z),S.z);}
 // a rival's critter: keeps around yours like in the gym, but on the real ground, and it swims in real water
@@ -6679,13 +6735,15 @@ function rvHow(){const f=bFlies(partner),s=canSwimKey(partner.key)&&GM.rv===5;re
 const clock=new THREE.Clock();let hudT=0;
 renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;updateArms();if(renderer.xr.isPresenting){updateHands(dt);if(!mapTab3d.parent){const lc=ctrls.find(c=>c.userData.hand==='left');if(lc){lc.add(wrist);lc.add(mapTab3d);drawWrist();}}}
   FXU.uT.value=t%3600;if((cullT-=dt)<=0){cullT=.25;cullWorld(isIntro()?cineCam.position:rig.position);}
-  const ox=rig.position.x,oz=rig.position.z;
+  const ox=rig.position.x,oz=rig.position.z,h0=started&&!EX.act?playerPos():null;
   if(!started){if(!CIN){yaw+=dt*.05;rig.rotation.y=yaw;}}else if(EV||CIN||PT.on){}else if(renderer.xr.isPresenting)vrInput(dt);else if(!BT.on&&!EX.act)desktopMove(dt);exTick(dt);if(started&&!EV&&!CIN&&!PT.on)battleTick(dt);
   if(EX.act)SW.on=false;else{if(!meOK(rig.position.x,rig.position.z)&&!inPyr(ox,oz,.5)){if(meOK(rig.position.x,oz))rig.position.z=oz;else if(meOK(ox,rig.position.z))rig.position.x=ox;else{rig.position.x=ox;rig.position.z=oz;}}
+  if(h0&&!EV&&!CIN&&!PT.on&&!BT.on)rockWalk(h0.x,h0.z,dt);else{RK.f=-99;RK.hold=RK.on=false;RK.lx=1e9;}
   if(started&&lkd(rig.position.x,rig.position.z)<35)swimStep(dt);else{SW.on=SW.up=SW.wet=false;let rx=rig.position.x,rz=rig.position.z;const oy=rig.position.y;if(banBlock(rx,rz,oy)){rig.position.x=rx=ox;rig.position.z=rz=oz;}
-    const gY=(x,z)=>standY(x,z)-(onBridge(x,z)?0:streamDip(x,z));let ty=gY(rx,rz);const e=banY(rx,rz,oy);
-    if(e!==null&&e>ty-.05)ty=e;else if(oy-ty>1.2){rig.position.x=rx=ox;rig.position.z=rz=oz;const e0=banY(ox,oz,oy);ty=e0!==null?e0:gY(ox,oz);}
-    rig.position.y+=(ty-rig.position.y)*Math.min(1,dt*10);if(Math.abs(ty-rig.position.y)>2&&Math.hypot(rx-BX,rz-BZ)>BCR+2)rig.position.y=ty;}}
+    const gY=(x,z)=>standY(x,z)-(onBridge(x,z)?0:streamDip(x,z));let ty=Math.max(gY(rx,rz),RK.f);const e=banY(rx,rz,oy);
+    if(e!==null&&e>ty-.05)ty=e;else if(oy-ty>1.2&&!RK.on&&!RK.was&&!RK.air){rig.position.x=rx=ox;rig.position.z=rz=oz;const e0=banY(ox,oz,oy);ty=e0!==null?e0:gY(ox,oz);}
+    RK.air=(RK.was||RK.air||RK.hold)&&oy-ty>.1;if(RK.hold)ty=rig.position.y;else if(renderer.xr.isPresenting&&(RK.on||RK.was)&&Math.abs(ty-rig.position.y)>.25){rig.position.y=ty;bBlink();V3.jump=true;}
+    rig.position.y+=RK.air&&!renderer.xr.isPresenting?-Math.min((oy-ty)*Math.min(1,dt*10),8*dt):(ty-rig.position.y)*Math.min(1,dt*10);if(!RK.air&&Math.abs(ty-rig.position.y)>2&&Math.hypot(rx-BX,rz-BZ)>BCR+2)rig.position.y=ty;}}
   swimFx(dt);
   if(PT.on)portalTick(dt,t);else portalClosingTick(dt);
   BAN.update(t,dt,isIntro()?cineCam.position:rig.position);if(started){updateCaches(dt);tickCrater(dt);if(bossState==='arrived'&&!CIN&&!dex.ivorath&&((tickCrater.k=(tickCrater.k||0)+dt)>6)){tickCrater.k=0;if(!wild.some(w=>w.key==='ivorath'))spawnBoss();}}
