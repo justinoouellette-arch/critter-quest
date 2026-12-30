@@ -60,16 +60,16 @@ h2{font-size:22px;margin:0 0 10px}
     <h2>Pick your first partner</h2>
     <div id="starters"></div>
     <h2>Pick a mode</h2>
-    <div id="modes"><button class="md on" data-m="easy"><b>Easy</b><small>Relaxed play. Wild critters hit gently.</small></button><button class="md" data-m="medium"><b>Medium</b><small>Wild critters hit harder as they level up, so visit Nurse Sandy often.</small></button><button class="md" data-m="hard"><b>Hard</b><small>Medium rules, plus only 100 Catch Orbs. Find more hidden around the map, and get 20 more every 5 days.</small></button></div>
+    <div id="modes"><button class="md on" data-m="easy"><b>Easy</b><small>Relaxed play. Wild critters hit gently.</small></button><button class="md" data-m="medium"><b>Medium</b><small>Wild critters hit harder as they level up, so visit Nurse Sandy often.</small></button><button class="md" data-m="hard"><b>Hard</b><small>Medium rules, plus only 30 Catch Orbs. Find more hidden around the map, and get 20 more every 5 days.</small></button></div>
     <style>#modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}.md{background:#f0f7fa;border:3px solid transparent;border-radius:20px;padding:12px 10px;display:grid;gap:4px;text-align:left;color:var(--ink)}.md b{font-size:20px}.md small{font-size:13px;line-height:1.35}.md.on{border-color:var(--sun);background:#fff7d6}.md[data-m=medium] b{color:#d9730d}.md[data-m=hard] b{color:#c0392b}@media(max-width:640px){#modes{grid-template-columns:1fr}}#orbInfo{font-size:14px;font-weight:800;color:#7a3fd0}#hospInfo{font-size:14px;font-weight:800;color:#d6336c}#hospInfo:empty{display:none}</style>
     <div class="btns"><button class="big" id="playBtn">Start a new adventure</button><button class="big alt" id="contBtn" hidden></button><button class="big alt" id="netStart">Play together online</button><button class="big alt" id="meetBtn">Meet the Professor</button><span id="vrSlot"></span></div>
     <details class="code"><summary>Have a save code from another device?</summary><textarea id="startCode" aria-label="Save code" placeholder="Paste your save code here"></textarea><button class="big alt" id="startLoad">Load and play</button> <span id="startNote" role="status"></span></details>
     <style>.code{margin:-6px 0 16px;font-size:15px}.code summary{cursor:pointer;font-weight:700;min-height:32px}.code textarea{width:100%;min-height:60px;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid #b9d6d0;padding:8px;margin:6px 0}#startNote{font-weight:700;color:#c0392b}</style>
     <div class="how">
-      <div><b>In VR (Meta Quest)</b><ul><li>Left stick: walk. Right stick: turn</li><li>Hold the trigger, swing, let go: throw a Catch Orb</li><li>Grip button: your partner attacks where you point</li><li>Right stick up or down: pick another attack</li><li>X or A: switch partner. B: day or night</li><li>Y: switch between 1st and 3rd person</li><li>In a gym or rival battle you are your critter. Left stick: move. A: jump, fly or swim up. Y: fly or swim down. B: dodge. Trigger or grip: attack. Hold the left stick pressed: stop the battle</li><li>Hold the left stick pressed while exploring: explore as your critter, and back</li><li>Left trigger: map, Critterdex, Combine or Badges on your tablet</li></ul></div>
-      <div><b>On a computer</b><ul><li>WASD or arrows: walk. Drag the mouse: look</li><li>Click or Space: throw. Right-click or F: attack</li><li>1, 2, 3 or the mouse wheel: pick another attack</li><li>V: switch between 1st and 3rd person</li><li>N: day or night. C: your team, badges, Critterdex and combining</li><li>H: wave at your friends when you play together</li><li>In a gym or rival battle you are your critter. WASD: move. Space: jump, fly or swim up. Q: fly or swim down. E: dodge. Click or F: attack</li><li>Team &amp; Save, then <b>Explore as your critter</b>: walk, run (Shift), swim, fly and climb trees as your partner. Same keys as in a gym battle</li></ul><b>On a phone or tablet</b><ul><li>Left stick: walk. Right stick: look around</li><li>Tap the screen or Throw: throw. Attack: your partner attacks. Once it knows more attacks, tap 1, 2 or 3</li><li>Team &amp; Save: play with friends, turn the music on or off, and switch between 1st and 3rd person</li><li>Tap the box at the top left to fold it away, and tap the small tab to open it again</li><li>In a gym or rival battle you are your critter: move with the stick, and tap Jump, Dodge or an attack. Critters with wings have Up and Down buttons to fly. Water critters use them to swim: the battle circle fills with water</li><li>Team &amp; Save, then <b>Explore as your critter</b>: walk, run, swim, fly and climb trees as your partner. Push the stick all the way to run, and drag the screen to look around</li></ul></div>
+      <div><b>In VR (Meta Quest)</b><ul><li>Left stick: walk, and swim in the lake. Right stick: turn</li><li>Hold the trigger, swing, let go: throw a Catch Orb</li><li>Grip button: your partner attacks where you point</li><li>Right stick up or down: pick another attack</li><li>X or A: switch partner. B: day or night</li><li>Y: switch between 1st and 3rd person</li><li>In a gym or rival battle you are your critter. Left stick: move. A: jump, fly or swim up. Y: fly or swim down. B: dodge. Trigger or grip: attack. Hold the left stick pressed: stop the battle</li><li>Hold the left stick pressed while exploring: explore as your critter, and back</li><li>Left trigger: map, Critterdex, Combine or Badges on your tablet</li></ul></div>
+      <div><b>On a computer</b><ul><li>WASD or arrows: walk, and swim in the lake. Drag the mouse: look</li><li>Click or Space: throw. Right-click or F: attack</li><li>1, 2, 3 or the mouse wheel: pick another attack</li><li>V: switch between 1st and 3rd person</li><li>N: day or night. C: your team, badges, Critterdex and combining</li><li>H: wave at your friends when you play together</li><li>In a gym or rival battle you are your critter. WASD: move. Space: jump, fly or swim up. Q: fly or swim down. E: dodge. Click or F: attack</li><li>Team &amp; Save, then <b>Explore as your critter</b>: walk, run (Shift), swim, fly and climb trees as your partner. Same keys as in a gym battle</li></ul><b>On a phone or tablet</b><ul><li>Left stick: walk, and swim in the lake. Right stick: look around</li><li>Tap the screen or Throw: throw. Attack: your partner attacks. Once it knows more attacks, tap 1, 2 or 3</li><li>Team &amp; Save: play with friends, turn the music on or off, and switch between 1st and 3rd person</li><li>Tap the box at the top left to fold it away, and tap the small tab to open it again</li><li>In a gym or rival battle you are your critter: move with the stick, and tap Jump, Dodge or an attack. Critters with wings have Up and Down buttons to fly. Water critters use them to swim: the battle circle fills with water</li><li>Team &amp; Save, then <b>Explore as your critter</b>: walk, run, swim, fly and climb trees as your partner. Push the walk stick all the way to run, and look around with the look stick or by dragging the screen</li></ul></div>
     </div>
-    <p class="tip">Every battle gives your partner XP. It evolves at <b>level 25</b>, <b>level 45</b> and <b>level 75</b> (its golden Elder form). It learns a <b>second attack</b> at its second form and a <b>third</b> at its third form: strong attacks hit harder but take longer to recharge. From 50 up to <b>level 100</b> its attacks keep getting stronger. You can also <b>combine</b> matching critters: 2 extras make the one you keep evolve, and each extra gives an Elder 2 more levels. Every type is great against some types and weak against others: water is great against fire! The Type guide in Team &amp; Save shows them all. Battle a critter until it says <b>Tired</b> to catch it easily, but be quick: after a moment it runs away, and if you don't catch it in time it gets its strength back. Stop attacking once it is tired: hitting a tired critter too many times hurts your partner too. Bring hurt critters to Nurse Sandy at the <b>Critter Hospital</b> (the pink heart on your map), and pick them up after 2 days and nights. Catch every regular critter to unlock the three mythic critters. Catch the mythics to unlock a legendary critter, which only mythic partners can hurt. <b>Ten rivals</b> are waiting around the map, one after another. Follow the light beam, stand on the paw print and battle them right there, in the forest, in the lake or on the volcano. Every rival you beat gives you a badge, and once you have beaten all ten, the top trainers in the <b>Critter Gym</b> will battle you for theirs. And keep your eyes open: the forest is full of <b>secret badges</b>!</p>
+    <p class="tip">Every battle gives your partner XP. It evolves at <b>level 25</b>, <b>level 55</b> and <b>level 75</b> (its golden Elder form). It learns a <b>second attack</b> at its second form and a <b>third</b> at its third form: strong attacks hit harder but take longer to recharge. From 50 up to <b>level 100</b> its attacks keep getting stronger. You can also <b>combine</b> matching critters: 2 extras make the one you keep evolve, and each extra gives an Elder 2 more levels. Every type is great against some types and weak against others: water is great against fire! The Type guide in Team &amp; Save shows them all. Battle a critter until it says <b>Tired</b> to catch it easily, but be quick: after a moment it runs away, and if you don't catch it in time it gets its strength back. Stop attacking once it is tired: hitting a tired critter too many times hurts your partner too. Bring hurt critters to Nurse Sandy at the <b>Critter Hospital</b> (the pink heart on your map), and pick them up after 2 days and nights. Catch every regular critter to unlock the three mythic critters. Catch the mythics to unlock a legendary critter, which only mythic partners can hurt. <b>Ten rivals</b> are waiting around the map, one after another. Follow the light beam, stand on the paw print and battle them right there, in the forest, in the lake or on the volcano. Every rival you beat gives you a badge, and once you have beaten all ten, the top trainers in the <b>Critter Gym</b> will battle you for theirs. And keep your eyes open: the forest is full of <b>secret badges</b>!</p>
   </div>
 </div>
 
@@ -165,6 +165,11 @@ h2{font-size:22px;margin:0 0 10px}
 #hud.battle #touch .tbtns{display:flex;left:auto;right:16px;bottom:102px;transform:none;--b:58px}#hud.battle #sigNm{left:auto;right:0;transform:none}
 @media(pointer:coarse){#hud.battle:not(.crit) #mapTab{display:none}}#hud.crit #cross,#hud.crit #nightBtn{display:block}#hud.crit .tr #stopBtn{display:none}#hud.rv .tr #stopBtn{display:block}#hud.rv #nightBtn{display:none}@media(pointer:coarse){#hud.rv #mapTab{display:none}}
 @media(max-width:600px){#hud.battle #bt,#hud.battle #touch .tbtns{right:10px}#touch #bt button{width:clamp(56px,16vw,66px);height:clamp(56px,16vw,66px);font-size:14px}#hud.battle #touch .tbtns{bottom:96px;--b:clamp(50px,14vw,58px)}#hud.battle #joyL{left:10px}}
+/* exploring as your critter: walk and look sticks as for the explorer. Jump and Dodge stand beside the look stick, or between the sticks on a narrow phone */
+#hud.battle.crit #joyR{display:block}#hud.battle.crit #bt{right:172px;bottom:22px}#hud.battle.crit #touch .tbtns{right:172px;bottom:104px}
+/* flying and swimming critters (.ud): Up right above Down */
+#hud.crit.ud #bt{display:grid;grid-template-columns:auto auto}#hud.crit.ud #bUp{grid-area:1/2}#hud.crit.ud #bDown{grid-area:2/2}#hud.crit.ud #bDodge{grid-area:2/1}#hud.battle.crit.ud #touch .tbtns{right:250px}
+@media(max-width:600px){#hud.battle.crit #bt{right:auto;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:auto auto;gap:6px}#hud.battle.crit #touch #bt button{width:clamp(44px,14.5vw,60px);height:clamp(44px,14.5vw,60px);font-size:13px}#hud.crit.ud #bUp{grid-area:1/1}#hud.crit.ud #bDown{grid-area:2/1}#hud.crit.ud #bDodge{grid-area:2/2}#hud.battle.crit #touch .tbtns,#hud.battle.crit.ud #touch .tbtns{right:10px;bottom:calc(clamp(100px,30vw,132px) + 56px)}}
 </style>
 <style>
 .save{background:#eaf6f3;border-radius:18px;padding:12px 14px;margin:0 0 18px}
@@ -2324,7 +2329,7 @@ function bedAt(x,z){let h=0;const dv=Math.hypot(x,z-VZ),dz=Math.abs(z-VCZ(x)),in
   if(r>120){const o=outD(x,z);if(o>-5)h+=(10+2.5*Math.sin(x*.09+z*.07))*smooth((o+5)/19);}const gd=Math.min(gymD(x,z),gymT(x,z)+GR-8);if(gd<GR+12)h+=(GH-h)*smooth((GR+12-gd)/9)*smooth((dl-33)/3);return h;}
 // the frozen lake: ice carries you, open water does not
 const heightAt=(x,z)=>{const h=bedAt(x,z);return h<TWL&&tunIce(x,z)?TWL:h;};
-const onBridge=(x,z)=>Math.abs(z-LZ)<1.5&&Math.abs(x-LX)<33;
+const onBridge=(x,z)=>Math.abs(z-LZ)<.95&&Math.abs(x-LX)<33;
 const standY=(x,z)=>inCaveFloor(x,z)?caveY(x,z):onBridge(x,z)?Math.max(heightAt(x,z),WL+.38):heightAt(x,z);
 const inLakeWater=(x,z)=>{const d=lkd(x,z);return d<27.6&&heightAt(x,z)<WL+.02;};
 const canSwimKey=k=>{const sp=SPECIES[k];return sp.type==='water'||!!sp.amph||!!sp.swim;};
@@ -2534,6 +2539,17 @@ IY=0;
 
 
 // ===== Mirror Lake =====
+/* things on the water you can stand on (the bridge is onBridge): flat rocks {sx,sz,c,s = size and turn}, round stones and lily pads {r = radius, y = height above the water}.
+   padAt gives the height of the top at a spot, or null. m = how far past the edge still counts */
+const PADS=[],ICOP=[];{const p=ICO.attributes.position,a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3(),n=new THREE.Vector3();for(let i=0;i<p.count;i+=3){a.fromBufferAttribute(p,i);b.fromBufferAttribute(p,i+1).sub(a);c.fromBufferAttribute(p,i+2).sub(a);n.crossVectors(b,c).normalize();if(n.y>.05)ICOP.push([n.x/n.y,n.z/n.y,n.dot(a)/n.y]);}}
+function padAt(x,z,m=0){if(lkd(x,z)>31)return null;let h=null;for(const p of PADS){const dx=x-p.x,dz=z-p.z,q=p.R+m;if(dx*dx+dz*dz>q*q)continue;let y;if(p.r)y=p.y;else{const u=(dx*p.c-dz*p.s)/(p.sx+m),v=(dx*p.s+dz*p.c)/(p.sz+m);y=1;for(const f of ICOP)y=Math.min(y,f[2]-f[0]*u-f[1]*v);if(y<=0)continue;y=.05+.25*y;}if(h===null||y>h)h=y;}return h===null?null:WL+h;}
+const padNear=(x,z,m)=>PADS.some(p=>{const q=p.R+m,dx=x-p.x,dz=z-p.z;return dx*dx+dz*dz<q*q;});
+// open lake water here (not the bridge)
+const lakeW=(x,z)=>lkd(x,z)<31&&!onBridge(x,z)&&heightAt(x,z)<WL+.02;
+// (three.js draws random numbers for every new shape; these two must not use up the world's own)
+const RNDW=Math.random;Math.random=RND0;
+// a big lily pad: flat, with a notch and a turned-up edge
+const LILYG=(()=>{const N=14,P=[],a0=.24,at=(i,r,y)=>{const a=a0+i/N*(TAU-2*a0);return[Math.cos(a)*r,y,Math.sin(a)*r];};for(let i=0;i<N;i++){const a=at(i,.9,0),b=at(i+1,.9,0),c=at(i,1,.07),d=at(i+1,1,.07);P.push(.12,0,0,...b,...a,...a,...b,...d,...a,...d,...c);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(P.length/3*2),2));g.computeVertexNormals();return g;})(),STONEG=new THREE.CylinderGeometry(.94,1.06,1,9);Math.random=RNDW;
 const lakeTex=waterTex();lakeTex.repeat.set(7,12);
 {const lg=new THREE.RingGeometry(.01,31,96,14),lp=lg.attributes.position,dep=new Float32Array(lp.count);for(let i=0;i<lp.count;i++)dep[i]=Math.max(-1,WL-heightAt(LX+lp.getX(i),LZ-lp.getY(i)*LKZ));lg.setAttribute('aDep',new THREE.BufferAttribute(dep,1));
  const lm=wet(waterMat(lakeTex,.6),1),f0=lm.onBeforeCompile;lm.onBeforeCompile=s=>{f0(s);s.vertexShader='attribute float aDep;varying float vDep;\n'+s.vertexShader;s.fragmentShader='varying float vDep;\n'+s.fragmentShader;};const w=new THREE.Mesh(lg,lm);w.scale.y=LKZ;w.rotation.x=-Math.PI/2;w.position.set(LX,WL,LZ);scene.add(w);}
@@ -2549,11 +2565,25 @@ for(let i=0;i<10;i++){const a=rnd(0,TAU),d=rnd(1,4.5);IY=heightAt(LX+Math.cos(a)
 for(let i=0;i<120;i++){const a=rnd(0,TAU),d=rnd(25.5,28.5),x=LX+Math.cos(a)*d,z=LZ+Math.sin(a)*d*LKZ;IY=heightAt(x,z);const L=rnd(.6,1.6);inst(CYL,LIT,[x,L/2,z],[.03,L,.03],qUp(rnd(-.2,.2),1,rnd(-.2,.2)),0x5a9a3a);}
 for(let i=0;i<70;i++){const a=rnd(0,TAU),d=rnd(8,24),x=LX+Math.cos(a)*d,z=LZ+Math.sin(a)*d*LKZ;IY=WL+.02;inst(DISC,LIT,[x,0,z],[rnd(.35,.7),.02,rnd(.35,.7)],null,0x3fae5a);
   if(Math.random()<.5)inst(LOWS,GLOW,[x,.08,z],[.13,.08,.13],null,pick([0xff7fe0,0xffffff,0x3df5ff,0xb18cff]));}
-for(let i=0;i<14;i++){const a=rnd(-1.3,-.2),d=rnd(12,24),x=LX+Math.cos(a)*d,z=LZ+Math.sin(a)*d*LKZ;IY=WL;inst(ICO,LITF,[x,.05,z],[rnd(1,2.6),.25,rnd(1,2)],[0,rnd(0,3),0],pick([0xeaf6ff,0xd8eef8]));}
+for(let i=0;i<14;i++){const a=rnd(-1.3,-.2),d=rnd(12,24),x=LX+Math.cos(a)*d,z=LZ+Math.sin(a)*d*LKZ;IY=WL;const s=[rnd(1,2.6),.25,rnd(1,2)],q=rnd(0,3);inst(ICO,LITF,[x,.05,z],s,[0,q,0],pick([0xeaf6ff,0xd8eef8]));PADS.push({x,z,sx:s[0],sz:s[2],c:Math.cos(q),s:Math.sin(q),R:Math.max(s[0],s[2])});}
 for(let i=0;i<30;i++){const a=rnd(-1.6,0),d=rnd(28,36),x=LX+Math.cos(a)*d,z=LZ+Math.sin(a)*d*LKZ;IY=heightAt(x,z);const s=rnd(.5,1.6);
   inst(ICO,LITF,[x,s*.25,z],[s,s*.7,s],[rnd(0,3),rnd(0,3),0],0x8a8a94);inst(DOME,LIT,[x,s*.55,z],[s*.8,s*.25,s*.8],null,0xffffff);}
 for(let i=0;i<40;i++){const a=rnd(0,TAU),d=rnd(27,34),x=LX+Math.cos(a)*d,z=LZ+Math.sin(a)*d*LKZ;IY=heightAt(x,z);inst(ICO,LITF,[x,.1,z],[rnd(.3,.8),rnd(.2,.5),rnd(.3,.8)],[rnd(0,3),rnd(0,3),0],pick([0x9a9484,0x8a8474]));}
 for(let i=0;i<26;i++){const a=rnd(.2,TAU-.2),d=rnd(33,39),x=LX+Math.cos(a)*d,z=LZ+Math.sin(a)*d*LKZ;if((Math.abs(z)<9&&x<LX)||Math.abs(z-LZ)<4)continue;IY=heightAt(x,z);if(i%3)colorTree(x,z);else shrub(x,z,1.3);}
+// ways across the north-east of the lake, from the bridge to the shore: round stones and big lily pads fill the gaps between the flat rocks.
+// They have their own random numbers, so nothing else in the world moves
+{let sd=7717;const rr=(a,b)=>{sd=(sd*16807)%2147483647;return a+(b-a)*sd/2147483647;},pk=l=>l[Math.floor(rr(0,l.length))];KEEP=true;let n=0;
+ for(const W of[[[132,-5],[132.3,-9.6],[134.4,-13.9],[134.8,-21.1],[132,-27.2],[134.1,-33],[130.3,-37.5],[128.2,-40.4],[129.6,-46],[128.6,-54]],
+   [[134.4,-13.9],[138,-16.6],[142,-18.6],[147.5,-22.5]],
+   [[132.3,-9.6],[129.2,-14.8],[130.1,-18.6],[130.2,-22.6],[125,-27.6],[124.5,-30.9],[126.8,-33.7],[130.3,-37.5]],
+   [[129.2,-14.8],[125.8,-10.4],[124.4,-5]],[[125,-27.6],[123,-24],[118.6,-24.8]]]){
+  for(let k=1;k<W.length;k++){const[ax,az]=W[k-1],[bx,bz]=W[k],L=Math.hypot(bx-ax,bz-az),ux=(bx-ax)/L,uz=(bz-az)/L;
+   for(let t=0;t<L;t+=.1){const x=ax+ux*t,z=az+uz*t;if(onBridge(x,z)||heightAt(x,z)>WL+.02||padAt(x,z,.06)!==null)continue;
+    const lily=n%5===1||n%5===3||n%5===4,r=lily?rr(.95,1.3):rr(.72,.98),e=rr(-.16,.16),d=t+r*.94+.06,X=ax+ux*d-uz*e,Z=az+uz*d+ux*e;n++;
+    if(lily){const c=pk([0x3fae5a,0x5ac04a,0x4aa84a,0x36a06a]),q=rr(0,TAU);IY=WL+.05;inst(LILYG,LIT,[X,0,Z],[r,1,r],[0,q,0],c);PADS.push({x:X,z:Z,r,R:r,y:.05});
+     if(n%3===0){const f=q+.9,fx=X+Math.cos(f)*r*.72,fz=Z-Math.sin(f)*r*.72,pc=pk([0xff8fd0,0xffffff,0xc9a0ff,0xffd0e8]);for(let i=0;i<6;i++){const g=i/6*TAU;inst(ICO,LIT,[fx+Math.cos(g)*.11,.07,fz-Math.sin(g)*.11],[.13,.035,.065],[0,g,.5],pc);}inst(LOWS,GLOW,[fx,.09,fz],[.065,.06,.065],null,0xffe14f);}}
+    else{const y=rr(.2,.3);IY=WL;inst(STONEG,LITF,[X,y-.35,Z],[r,.7,r*rr(.92,1)],[0,rr(0,3),0],pk([0x9aa0a4,0x8a8478,0xb0b4b4,0x9a9488]));PADS.push({x:X,z:Z,r,R:r,y});}}}}
+ IY=0;KEEP=false;}
 // stepping-stone bridge across the middle of the lake
 {let n=0;for(let x=LX-30;x<=LX+30;x+=1.12){if(heightAt(x,LZ)>WL+.15)continue;n++;const sx=x+rnd(-.12,.12),sz=LZ+rnd(-.3,.3),r=rnd(.6,.75);IY=0;
   inst(DISC,LITF,[sx,WL+.08,sz],[r,.6,r*rnd(.85,1)],[0,rnd(0,3),0],pick([0x8a8478,0x7a7468,0x9a9488]));
@@ -3057,7 +3087,7 @@ Math.random=RND0;
 const NET={role:null,code:'',me:'',name:'',color:5,gen:0,peer:null,hc:null,conns:new Map(),peers:new Map(),list:[],raw:{},cn:0,foe:null,foeT:0,quiet:0,seen:0,apply:false,busy:false}; // playing together, see 'playing together online'
 let started=false,chosen='embercub',partner=null,partnerIdx=0,lastMsg='',yaw=0,pitch=0,curArea=-2,nextArea=-2;
 let team=[],dex={},dexTop={},BADGES={},SEEN=new Set();const wild=[],orbs=[],blasts=[],captures=[];
-const MAXLV=100,need=l=>8+l*3,EVO_LV=[25,45,75];
+const MAXLV=100,need=l=>8+l*3,EVO_LV=[25,55,75];
 const pStats=m=>{const k=isMythic(m.key)?1.4:1,T=TRAITS[m.key];const L=Math.min(m.lvl,50);return{maxHp:Math.round((50+L*1.7+(Math.min(m.stage,3)-1)*12)*k*T[0]),dmg:(6+L*.46+Math.max(0,m.lvl-50)*.5)*(1+.25*(m.stage-1))*k*T[1],cd:(.9-.1*(m.stage-1))/T[2]};};
 // Skyray was replaced by the Antlowl: anyone who had one keeps it, as an Antlowl of the same form and level
 function swapOld(d){if(!d)return d;if(Array.isArray(d.team))for(const m of d.team)if(m&&m.key==='skyray')m.key='antlowl';
@@ -3069,7 +3099,7 @@ try{if(saved){if(Array.isArray(saved.team)){saved.team=saved.team.filter(m=>m&&S
 let GM=null,GYMW={},RVW={}; // the match that is being played, and how often each top trainer was beaten
 const away=m=>m.hosp>0||!!(GM&&GM.out.has(m)),firstFree=()=>team.findIndex(m=>!away(m));
 function fixHosp(T){for(const m of T){if(m.hosp!==1&&m.hosp!==2)delete m.hosp;if(!m.hosp&&m.timeout>0)m.hosp=2;m.timeout=m.hosp===2?Math.min(HEAL_T,Math.max(0,+m.timeout||0)):0;}}
-let MODE='easy',pickMode='easy',ORBS=100,orbClock=0,bossState=null;const CYCLE=300,ORB_BONUS_T=5*CYCLE,MODE_NAME={easy:'Easy',medium:'Medium',hard:'Hard'};
+let MODE='easy',pickMode='easy',ORBS=100,orbClock=0,bossState=null;const HARD_ORBS=30,CYCLE=300,ORB_BONUS_T=5*CYCLE,MODE_NAME={easy:'Easy',medium:'Medium',hard:'Hard'};
 const WD=(w,k=.17)=>MODE==='easy'?3+w.lvl*k:5+w.lvl*k*2.4;
 // secret badges in a save: areas visited, and when and where each badge was earned
 const packB=()=>({seen:[...SEEN],badges:BADGES,gym:GYMW,rv:RVW});
@@ -3367,7 +3397,7 @@ function gainXP(n){if(!partner||partner.evo)return;if(GM){GM.got.set(partner.mem
   if(up){const st=pStats(m);partner.maxHp=st.maxHp;partner.hp=st.maxHp;floatText('Level up! Lv '+m.lvl,center(partner).add(V(0,1,0)),'#3f8cff');sfx('win');
     if(!isMythic(m.key)&&m.stage<4&&m.lvl>=EVO_LV[m.stage-1])startEvolve();else msg(cname(m.key,m.stage)+' grew to level '+m.lvl+(m.lvl>=MAXLV?' — max level!':m.lvl>50?'! Its attacks hit harder.':'!'));if(tabMode==='merge')drawVRMerge();}
   updateHud();save();}
-function startEvolve(){const cr=EX.on,mv=EX.act,xr=renderer.xr.isPresenting,ey=mv&&xr?camera.getWorldPosition(V()).add(V3.off):null;exLeave();const P=partner;if(cr&&mv)P.g.position.set(rig.position.x,rig.position.y,rig.position.z);
+function startEvolve(){const cr=EX.on,mv=EX.act,xr=renderer.xr.isPresenting,ey=mv&&xr?camera.getWorldPosition(V()).add(V3.off):null;exLeave(true);const P=partner;if(cr&&mv)P.g.position.set(rig.position.x,rig.position.y,rig.position.z);
   if(ey){rig.updateMatrixWorld(true);V3.off.copy(ey).sub(camera.getWorldPosition(V()));V3.on3=true;} // headset: your eyes stay exactly where they were
   const glow=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
   glow.position.y=P.h*.5;P.g.add(glow);P.evo={t:0,glow};msg('What? '+cname(P.key,P.stage)+' is evolving!');beginEvoScene(P,cr,!!ey);if(!EV.mus)sfx('charge');}
@@ -4103,7 +4133,7 @@ function toggleDex(open){if(open)dexGo('menu');closeMerge();if(open)pixLoad();if
 function startGame(cont){if(started)return;started=true;openAudio();
   $('start').hidden=true;if(!renderer.xr.isPresenting)$('hud').hidden=false;
   if(cont&&saved&&saved.team&&saved.team.length){team=saved.team;dex=saved.dex||{};dexTop=saved.dexTop||{};MODE=MODE_NAME[saved.mode]?saved.mode:'easy';ORBS=saved.orbs??100;orbClock=saved.oc||0;bossState=saved.boss==='arrived'||saved.boss==='caught'?saved.boss:null;({SEEN,BADGES,GYMW,RVW}=readB(saved));{fixHosp(team);let pi=Math.min(saved.pi||0,team.length-1);if(away(team[pi]))pi=firstFree();if(pi>=0)setPartner(pi);}if(saved.night){nightTarget=1;night=1;$('nightBtn').textContent='Make it day';}msg('Welcome back! Your team is ready.');}
-  else{MODE=pickMode;ORBS=100;orbClock=0;bossState=null;SEEN=new Set();BADGES={};GYMW={};RVW={};team=[{key:chosen,stage:1,lvl:3,xp:0}];dex={[chosen]:1};dexTop={[chosen]:1};setPartner(0);msg(MODE==='hard'?'Hard mode: you have 100 Catch Orbs. Look for glowing orb caches!':'Explore the forest and find wild critters!');introWant=!introSeen;}
+  else{MODE=pickMode;ORBS=MODE==='hard'?HARD_ORBS:100;orbClock=0;bossState=null;SEEN=new Set();BADGES={};GYMW={};RVW={};team=[{key:chosen,stage:1,lvl:3,xp:0}];dex={[chosen]:1};dexTop={[chosen]:1};setPartner(0);msg(MODE==='hard'?'Hard mode: you have '+ORBS+' Catch Orbs. Look for glowing orb caches!':'Explore the forest and find wild critters!');introWant=!introSeen;}
   FILM=!!(cont&&saved&&saved.film);if(renderer.xr.isPresenting)introWant=!FILM&&Object.keys(dex).length<=1;if(introWant)loadVoice();
   spawnMythics();setupCaches();restoreBoss();renderDex();updateHud();netSpread();}
 
@@ -4388,7 +4418,7 @@ function vrInput(dt){const s=renderer.xr.getSession();if(!s)return;const bt=bOn(
       if(gp.buttons[3]&&gp.buttons[3].pressed){if(!BT.sh)msg(EX.act&&!GM?'Keep the stick pressed to be the explorer again.':'Keep the stick pressed to stop the battle.');BT.sh+=dt;if(BT.sh>(EX.act&&!GM?1.2:1.8)){const x=EX.act&&!GM;BT.sh=x?-99:0;if(x)exToggle();else bQuit();return;}}else BT.sh=0;}
     else if(hd==='left'&&tabMode==='map'&&started&&!GM&&gp.buttons[3]&&gp.buttons[3].pressed){if(!BT.sh)msg('Keep the stick pressed to explore as your critter.');BT.sh+=dt;if(BT.sh>1.2){BT.sh=-99;exToggle();return;}}
     else if(hd==='left'&&tabMode!=='map'){const v=Math.abs(ax)>Math.abs(ay)?ax:ay;if(Math.abs(v)>.6&&!pageLatch){pageLatch=true;if(tabMode==='dex'){dexPage+=v>0?1:-1;drawVRDex();}else if(tabMode==='badge'){bdgPage+=v>0?1:-1;drawVRBadges();}else mergeFlip(v>0?1:-1);sfx('pop');}if(Math.abs(ax)<.3&&Math.abs(ay)<.3)pageLatch=false;}
-    else if(hd==='left'&&(Math.abs(ax)>.15||Math.abs(ay)>.15)){const f=fwdFlat(),r=V(-f.z,0,f.x);rig.position.addScaledVector(f,-ay*2.8*dt).addScaledVector(r,ax*2.8*dt);}
+    else if(hd==='left'&&(Math.abs(ax)>.15||Math.abs(ay)>.15)){const f=fwdFlat(),r=V(-f.z,0,f.x);rig.position.addScaledVector(f,-ay*2.8*SW.v*dt).addScaledVector(r,ax*2.8*SW.v*dt);}
     if(hd==='left'&&!(gp.buttons[3]&&gp.buttons[3].pressed))BT.sh=0;
     if(hd==='right'){if(Math.abs(ay)>.7&&Math.abs(ay)>Math.abs(ax)*1.6&&!turnLock&&!sigLatch){sigLatch=true;if(nextSig(ay>0?1:-1))gp.hapticActuators?.[0]?.pulse?.(.35,45);}if(Math.abs(ay)<.3)sigLatch=false;
       if(Math.abs(ax)>.7&&!turnLock&&!sigLatch){turnLock=true;const head=camera.getWorldPosition(V()),loc=rig.worldToLocal(head.clone());rig.rotation.y-=Math.sign(ax)*Math.PI/6;rig.updateMatrixWorld(true);const after=rig.localToWorld(loc);rig.position.x+=head.x-after.x;rig.position.z+=head.z-after.z;}
@@ -4398,7 +4428,7 @@ function desktopMove(dt){const f=V(-Math.sin(yaw),0,-Math.cos(yaw)),r=V(Math.cos
   if(keys.KeyW||keys.ArrowUp||touchWalk)mf++;if(keys.KeyS||keys.ArrowDown)mf--;if(keys.KeyD)mr++;if(keys.KeyA)mr--;
   if(keys.ArrowLeft||keys.KeyQ)yaw+=dt*1.8;if(keys.ArrowRight||keys.KeyE)yaw-=dt*1.8;
   const J=window.__JOY;if(J){const dz=v=>Math.abs(v)<.15?0:(v-Math.sign(v)*.15)/.85;mf-=dz(J.L.y);mr+=dz(J.L.x);yaw-=dz(J.R.x)*dt*2.4;pitch=Math.max(-1.3,Math.min(1.3,pitch-dz(J.R.y)*dt*1.7));}
-  if(!$('dex').hidden||!$('netBox').hidden){mf=mr=0;}const ml=Math.hypot(mf,mr);if(ml>1){mf/=ml;mr/=ml;}const sp=keys.ShiftLeft?7:4.5,M=V3.mv,wx=(f.x*mf+r.x*mr)*sp,wz=(f.z*mf+r.z*mr)*sp,mk=V3.flat?ease(wx||wz?9:12,dt):1;M.x+=(wx-M.x)*mk;M.z+=(wz-M.z)*mk;if(!wx&&!wz&&M.x*M.x+M.z*M.z<.004)M.x=M.z=0;rig.position.x+=M.x*dt;rig.position.z+=M.z*dt;rig.rotation.y=yaw;camera.rotation.x=pitch;}
+  if(!$('dex').hidden||!$('netBox').hidden){mf=mr=0;}const ml=Math.hypot(mf,mr);if(ml>1){mf/=ml;mr/=ml;}const sp=(keys.ShiftLeft?7:4.5)*SW.v,M=V3.mv,wx=(f.x*mf+r.x*mr)*sp,wz=(f.z*mf+r.z*mr)*sp,mk=V3.flat?ease(wx||wz?9:12,dt):1;M.x+=(wx-M.x)*mk;M.z+=(wz-M.z)*mk;if(!wx&&!wz&&M.x*M.x+M.z*M.z<.004)M.x=M.z=0;rig.position.x+=M.x*dt;rig.position.z+=M.z*dt;rig.rotation.y=yaw;camera.rotation.x=pitch;}
 
 /* ================= per-frame ================= */
 function bob(o,moving,dt){if(o.dgl)dgOff(o);const m=o.mo,u=o.b.userData;
@@ -4409,8 +4439,8 @@ function bob(o,moving,dt){if(o.dgl)dgOff(o);const m=o.mo,u=o.b.userData;
 function hoverStep(P,dt){const p=P.g.position,m=P.mo,W=wetSoon(p,m.vx,m.vz),H=hoverH(P),g=Math.max(standY(p.x,p.z),W??-99),was=P.hv||0;P.hv=was+((W===null?0:1)-was)*ease(W===null?2.6:6,dt);if(P.hv<.03&&W===null)P.hv=0;
   const y=g+P.hv*(H+Math.sin(P.t*1.6)*.06);p.y+=(y-p.y)*ease(9,dt);if(W!==null&&p.y<W+.02)p.y=W+.02;if(P.hv)bPose(P,P.hv*H,dt,Math.hypot(m.vx,m.vz)>2.5,g);else if(was){P.alt=0;P.air=false;P.pg=null;if(P.b.userData.fold!==undefined)P.b.userData.fold=true;P.sh.position.y=.025;}}
 function updatePartner(dt){sigTick(dt);const P=partner;if(!P)return;P.t+=dt;P.cd=Math.max(0,P.cd-dt);P.faceT-=dt;if(bOn()&&!P.evo){battleCritter(P,dt);return;}if(EX.act&&!P.evo){exCritter(P,dt);return;}
-  const big=P.g.scale.x,wing=P.b.userData.dragon?1.7:P.b.userData.fan?.5*P.stage:0,f=fwdFlat(),want=playerPos().addScaledVector(V(-f.z,0,f.x),.7+big*.8+wing-(flat3()?V3.pr:0)).addScaledVector(f,inThird()?.35+big*.25+(flat3()?V3.pa:0):1+big*1.1+wing);if(inThird()&&V3.spd>.35)want.addScaledVector(V(Math.sin(V3.go),0,Math.cos(V3.go)),V3.spd*.42);let gy=standY(want.x,want.z),wet=!P.fly&&inLakeWater(want.x,want.z)&&!onBridge(want.x,want.z);
-  const hv=hovers(P);if(wet){if(hv){gy=WL;wet=false;}else if(canSwimKey(P.key))gy=WL-(P.swim?0:.3);else{const pp=playerPos();want.set(pp.x+(f.x>=0?-1:1)*(1.2+big*.6),0,LZ);gy=standY(want.x,want.z);wet=false;}}
+  const big=P.g.scale.x,wing=P.b.userData.dragon?1.7:P.b.userData.fan?.5*P.stage:0,f=fwdFlat(),want=playerPos().addScaledVector(V(-f.z,0,f.x),.7+big*.8+wing-(flat3()?V3.pr:0)).addScaledVector(f,inThird()?.35+big*.25+(flat3()?V3.pa:0):1+big*1.1+wing);if(inThird()&&V3.spd>.35)want.addScaledVector(V(Math.sin(V3.go),0,Math.cos(V3.go)),V3.spd*.42);let gy=standY(want.x,want.z),wet=!P.fly&&lakeW(want.x,want.z);const pad=wet?padAt(want.x,want.z):null;
+  const hv=hovers(P);if(wet){if(hv){gy=WL;wet=false;}else if(canSwimKey(P.key)&&(pad===null||P.swim||big>1.6))gy=WL-(P.swim?0:.3);else if(pad!==null){gy=pad;wet=false;}else if(!onBridge(playerPos().x,playerPos().z)){gy=WL+.1;wet=false;}else{const pp=playerPos();want.set(pp.x+(f.x>=0?-1:1)*(1.2+big*.6),0,LZ);gy=standY(want.x,want.z);wet=false;}}
   {const pp=playerPos();if(inCaveFloor(pp.x,pp.z)&&!caveOK(want.x,want.z,.3)){want.set(pp.x-f.x*(1.3+big*.6),0,pp.z-f.z*(1.3+big*.6));gy=standY(want.x,want.z);}}
   if(tunD(want.x,want.z)<TR&&!P.fly){if(tunWater(want.x,want.z)&&canSwimKey(P.key)){gy=TWL-(P.swim?0:.3);wet=true;}
     else if(!tunOK(want.x,want.z)&&!(hv&&!tunWall(want.x,want.z))){const pp=playerPos();for(const a of[2.4,-2.4,Math.PI,1.5,-1.5,0]){const c=Math.cos(a),s=Math.sin(a),k=1.2+big*.45;want.set(pp.x+(f.x*c-f.z*s)*k,0,pp.z+(f.z*c+f.x*s)*k);if(tunOK(want.x,want.z))break;}gy=standY(want.x,want.z);}}
@@ -4428,7 +4458,7 @@ function updatePartner(dt){sigTick(dt);const P=partner;if(!P)return;P.t+=dt;P.cd
   // your partner strolls after you like a friendly dog: it waits until you have really moved, then speeds up and slows down smoothly
   const m=P.mo,dh=Math.hypot(want.x-gp.x,want.z-gp.z),pa=pt?trunkAim(gp,want,pg,gp.y):want,pq=pa===want?dh:3,dx=(pa.x-gp.x)*dh/(pq||1),dz=(pa.z-gp.z)*dh/(pq||1);if(d>14){gp.copy(want);m.vx=m.vz=0;m.go=false;}
   else{if(dh>1.15+big*.35)m.go=true;else if(dh<.22)m.go=false;const sp=m.go?Math.min(9,dh*2.1+.25):0,k=ease(m.go?5:7,dt);m.vx+=((dh>.01?dx/dh*sp:0)-m.vx)*k;m.vz+=((dh>.01?dz/dh*sp:0)-m.vz)*k;gp.x+=m.vx*dt;gp.z+=m.vz*dt;if(pt)trunkOut(gp,pg,10*dt,gp.y);
-    const walks=!P.fly&&!P.swim&&!wet&&!inLakeWater(gp.x,gp.z)&&!tunWater(gp.x,gp.z);if(!hv)gp.y+=((walks?standY(gp.x,gp.z):want.y)-gp.y)*ease(walks?9:3,dt);}
+    const walks=!P.fly&&!P.swim&&!wet&&!inLakeWater(gp.x,gp.z)&&!tunWater(gp.x,gp.z);const lw=!hv&&!P.fly&&!P.swim&&lakeW(gp.x,gp.z);if(lw){const q=big>1.6&&canSwimKey(P.key)?null:padAt(gp.x,gp.z,.1);gp.y+=(Math.max(standY(gp.x,gp.z),q??(canSwimKey(P.key)?WL-.3:raftY()))-gp.y)*ease(7,dt);}else if(!hv)gp.y+=((walks?standY(gp.x,gp.z):want.y)-gp.y)*ease(walks?9:3,dt);}
   if(hv)hoverStep(P,dt);
   const moving=Math.hypot(m.vx,m.vz)>.25;
   if(P.face&&P.faceT>0&&P.face.state==='roam')faceTo(P.g,P.face.g.position,dt);else if(moving)faceTo(P.g,tmpV.set(gp.x+m.vx,0,gp.z+m.vz),dt);
@@ -4525,14 +4555,15 @@ function updateWild(w,dt){if(w.gym){if(rvOn())rvFoe(w,dt);else gymFoe(w,dt);retu
   const wood=!w.cave&&!w.swim&&!w.under&&!inLakeWater(p.x,p.z),tg=wood?trunkGap(w):0;if(wood&&tgt){if(tgt===w.dest)trunkOut(tgt,tg+.25,99,p.y);tgt=trunkAim(p,tgt,tg,p.y);}
   const moving=steer(w,tgt,speed,dt);
   if(run&&fleeFree(w)){if(!fleeOK(w,p.x,p.z)&&fleeOK(w,px0,pz0)){p.x=px0;p.z=pz0;w.mo.vx=w.mo.vz=0;w.fd=null;}}else homeClamp(p,{x:w.home.x,z:w.home.z,r:w.home.r+(w.angry>0?8:1)});if(!w.fly&&!w.cave&&!w.tun)pyrPush(p);if(wood)trunkOut(p,tg,6*dt,p.y);if(w.cave&&!caveOK(p.x,p.z,.4)){p.x=px0;p.z=pz0;const m=w.mo;m.vx=m.vz=0;if(!(m.blk>0)){m.blk=1.6;w.dest=caveNear(p,w.secret);}}if(w.tun)tunKeep(w,px0,pz0);else if(w.swim){const dx=p.x-LX,dz=(p.z-LZ)/LKZ,d=Math.hypot(dx,dz)||1;if(d<8){p.x=LX+dx/d*8;p.z=LZ+dz/d*8*LKZ;const m=w.mo;if(!(m.blk>0)){m.blk=2;const a=Math.atan2(dz,dx)+rnd(-.7,.7),R=rnd(13,20);w.dest=V(LX+Math.cos(a)*R,0,LZ+Math.sin(a)*R*LKZ);}}
-    if(w.jumper){w.jt=(w.jt??rnd(3,8))-dt;if(w.jt<=0&&!w.jp&&!(w.angry>0)&&(w.dep||0)<.2){w.jp=.001;burst(V(p.x,WL+.1,p.z),0xdff6ff,10,1.2);}
+    if(w.jumper){w.jt=(w.jt??rnd(3,8))-dt;if(w.jt<=0&&!w.jp&&!(w.angry>0)&&(w.dep||0)<.2&&!(w.pdp>.1)){w.jp=.001;burst(V(p.x,WL+.1,p.z),0xdff6ff,10,1.2);}
       if(w.jp){w.jp+=dt/1.1;const k=Math.min(1,w.jp);w.jumpY=1.5*Math.sin(Math.PI*k);w.b.rotation.x=-Math.cos(Math.PI*k)*.9;if(k>=1){w.jp=0;w.jumpY=0;w.jt=rnd(4,10);w.b.rotation.x=0;burst(V(p.x,WL+.1,p.z),0xdff6ff,12,1.2);}}}}
   if(!w.fly&&!w.swim&&(w.kids||!canSwimKey(w.key))&&inLakeWater(p.x,p.z)){const dx=p.x-LX,dz=(p.z-LZ)/LKZ,d=Math.hypot(dx,dz)||1,r=d<14?5.4:27.8;p.x=LX+dx/d*r;p.z=LZ+dz/d*r*LKZ;}
   if(w.tun)tunBody(w,dt,moving);else if(w.swim){const sc=w.g.scale.y,maxD=Math.max(0,WL-heightAt(p.x,p.z)-w.h*sc*.55-.35);w.dt2=(w.dt2??rnd(2,6))-dt;
       if(w.dt2<=0){w.dt2=rnd(4,10);w.depT=SPECIES[w.key].deep?rnd(.8,1):Math.random()<.25?0:rnd(.35,1);}
       const surf=w.tired||w.angry>0||w.state!=='roam'||w.jp||(w.jumper&&w.jt<1.8);const want=surf?0:(w.depT||0)*maxD;
       w.dep=(w.dep||0)+(Math.min(want,maxD)-(w.dep||0))*Math.min(1,dt*.7);if(!w.jp)w.b.rotation.x+=(clampN(Math.atan2((Math.min(want,maxD)-w.dep)*.7,Math.max(.8,w.mo.spd)),-.7,.7)*(w.b.userData.bell?.6:1)-w.b.rotation.x)*Math.min(1,dt*3);w.tl=-w.b.rotation.x;}
-    if(!w.fly)p.y=(w.seal?w.gy:groundFor(w,p.x,p.z))+(w.jumpY||0)-(w.swim?(w.dep||0)+(w.lakeSw?w.h*w.g.scale.y*.45:0):0)-(w.swim&&Math.abs(p.z-LZ)<2.6&&Math.abs(p.x-LX)<33?.75:0);bob(w,moving,dt);
+    if(w.swim&&w.region==='lake'){const k=w.g.scale.x;w.pdp=(w.pdp||0)+((p.z<LZ&&padNear(p.x,p.z,.5+k*.55)?.45+.4*k:0)-(w.pdp||0))*ease(2.6,dt);}
+    if(!w.fly)p.y=(w.seal?w.gy:groundFor(w,p.x,p.z))-(w.pdp||0)+(w.jumpY||0)-(w.swim?(w.dep||0)+(w.lakeSw?w.h*w.g.scale.y*.45:0):0)-(w.swim&&Math.abs(p.z-LZ)<2.6&&Math.abs(p.x-LX)<33?.75:0);bob(w,moving,dt);
   if(w.fly){w.altTimer-=dt;if(w.altTimer<=0){w.altTimer=rnd(4,10);w.altT=rnd(5,w.fly);}
     const goal=run?2.4:w.tired?1.6:w.angry>0?3.2:w.altT;const prev=w.alt;w.alt+=(goal-w.alt)*Math.min(1,dt*.5);p.y=airGround(p.x,p.z)+w.alt;
     let dy=w.g.rotation.y-yaw0;dy=((dy+Math.PI)%TAU+TAU)%TAU-Math.PI;w.bank=(w.bank||0)+(Math.max(-.6,Math.min(.6,-dy/dt*.5))-(w.bank||0))*Math.min(1,dt*3);
@@ -4565,7 +4596,7 @@ function updateFx(dt,t){FX.begin();for(let i=blasts.length-1;i>=0;i--){const b=b
   for(let i=holes.length-1;i>=0;i--){const h=holes[i];h.life-=dt;const k=Math.min(1,h.life/6);h.mats[0].opacity=k;h.mats[1].opacity=k;h.mats[1].color.setHSL(.045,.92,.5+.1*Math.sin(h.life*3));h.mats[2].opacity=.75*k;h.g.children.forEach(c=>{if(c.geometry===ICO)c.scale.setScalar(c.scale.x);});if(h.life<=0){scene.remove(h.g);h.mats.forEach(m=>m.dispose());holes.splice(i,1);}}
   SNOW.update(dt);
   spores.rotation.y+=dt*.012;spores.position.y=Math.sin(t*.4)*.35;
-  const pp=playerPos();if(night>.35&&started&&pp.distanceTo(lastStep)>.75){const s=steps[stepI++%steps.length];s.m.position.set(pp.x,standY(pp.x,pp.z)+.04,pp.z);s.life=5;s.m.material.color.set(pick(GLOWC));lastStep.copy(pp);}
+  const pp=playerPos();if(night>.35&&started&&!SW.on&&pp.distanceTo(lastStep)>.75){const s=steps[stepI++%steps.length];s.m.position.set(pp.x,Math.max(standY(pp.x,pp.z),padAt(pp.x,pp.z,.2)??-99)+.04,pp.z);s.life=5;s.m.material.color.set(pick(GLOWC));lastStep.copy(pp);}
   for(const s of steps){if(s.life>0){s.life-=dt;s.m.material.opacity=Math.max(0,s.life/5)*.8*night;}}}
 
 for(let i=0;i<24;i++)spawnWild();for(let i=0;i<CAP.volcano;i++)spawnWild(false,'volcano');for(let i=0;i<CAP.valley;i++)spawnWild(false,'valley');for(let i=0;i<CAP.lake;i++)spawnWild(false,'lake');for(let i=0;i<CAP.stream;i++)spawnWild(false,'stream');for(let i=0;i<CAP.pond;i++)spawnWild(false,'pond');for(let i=0;i<CAP.cave;i++)spawnWild(false,'cave');for(let i=0;i<CAP.hang;i++)spawnWild(false,'hang');for(let i=0;i<CAP.tundra;i++)spawnWild(false,'tundra');for(let i=0;i<CAP.tree;i++)spawnWild(false,'tree');for(let i=0;i<CAP.cham;i++)spawnWild(false,'cham');for(let i=0;i<5;i++){const S=makeSchool(i);SCHOOLS.push(S);for(let j=0;j<S.n;j++)spawnWild(false,'river');}
@@ -4977,7 +5008,7 @@ function drawVRBadges(){const x=vdexCv.getContext('2d'),PER=3,pages=BPAGES.lengt
   x.textAlign='left';x.fillStyle='#7fb8d6';F(700,20);x.fillText('◀ ▶  Left stick: flip pages',18,622);x.textAlign='right';x.fillStyle='#ffffff';x.fillText('Page '+(bdgPage+1)+'/'+pages,494,622);x.textAlign='left';vdexTex.needsUpdate=true;}
 /* earning: looked at a few times a second. The badge is saved at once; its panorama waits for a calm moment */
 let bdgWait=4;
-function badgeTick(dt){if(!started||CIN||EV||GM||exHigh()||PT.on||PT.state!=='idle'||introWant)return;
+function badgeTick(dt){if(!started||CIN||EV||GM||exHigh()||SW.on||PT.on||PT.state!=='idle'||introWant)return;
   if(curArea>=0&&curArea===nextArea&&!SEEN.has(curArea)){SEEN.add(curArea);save();}
   let fresh=false;for(const b of ALLB)if(!BADGES[b.id]&&b.ok()){BADGES[b.id]={t:Date.now(),a:curArea};bdgWait=Math.max(bdgWait,b.grp?1.6:b.id==='wonderer'?1.5:6.5);fresh=true;}
   if(fresh){save();if(!$('dex').hidden)renderBadges();if(tabMode==='badge')drawVRBadges();}
@@ -5008,7 +5039,7 @@ function badgeAngle(P,R,hh,cave){const f=fwdFlat(),a0=Math.atan2(f.z,f.x),near=c
   for(let i=0;i<16;i++){const a=a0+i/16*TAU,ca=Math.cos(a),sa=Math.sin(a),w=j=>S[(i+j+16)%16];let s=S[i]*3+w(1)+w(-1)+(w(2)+w(-2))*.5+ca*Math.cos(a0)*.6+sa*Math.sin(a0)*.6;
     if(!cave){s+=(ca*.83+sa*.55)*2;for(const D of[7,15,28])s-=clampN((heightAt(P.x-ca*D,P.z-sa*D)-P.y-1)/3,0,1.4)*1.6;}if(s>bs){bs=s;best=a;badgeAngle.dir=w(-2)+w(-3)+w(-4)+w(-5)>=w(2)+w(3)+w(4)+w(5)?1:-1;}}return best;}
 const badgeRoom=(P,x,z)=>inCaveFloor(P.x,P.z)?caveOK(x,z,.35):tunIn(x,z)&&!tunWall(x,z);
-function startBadges(list){exLeave();const S=badgeStage(),pp=camera.getWorldPosition(V()),P=V(pp.x,rig.position.y,pp.z),cave=inCaveFloor(P.x,P.z)||tunIn(P.x,P.z),H=partner?partner.h*partner.g.scale.x:1,R=cave?2.8:3+Math.min(H,6)*.5,hh=1.4+Math.min(H,6)*.14,vr=renderer.xr.isPresenting;
+function startBadges(list){exLeave(true);const S=badgeStage(),pp=camera.getWorldPosition(V()),P=V(pp.x,rig.position.y,pp.z),cave=inCaveFloor(P.x,P.z)||tunIn(P.x,P.z),H=partner?partner.h*partner.g.scale.x:1,R=cave?2.8:3+Math.min(H,6)*.5,hh=1.4+Math.min(H,6)*.14,vr=renderer.xr.isPresenting;
   const C=CIN={bdg:true,list,i:-1,t:0,D:list.length>3?3:6.6,TP:list.length>3?1.5:3.9,P,cave,R,hh,H,vr,fr:0,shot:false,fast:false,btn:true,pos:null};C.a0=badgeAngle(P,R,hh,cave);
   evAvatar.scale.setScalar(1);avTick('hold',0,0,true); // both arms up, holding the badge
   if(vr){pp.add(V3.off);const p=badgePanel(S),f=fwdFlat();p.position.set(pp.x+f.x*2.3,pp.y+.25,pp.z+f.z*2.3);p.lookAt(pp.x,pp.y+.25,pp.z);p.scale.setScalar(.01);p.visible=true;}
@@ -5165,7 +5196,7 @@ function introActor(C,a){let o=C.act.get(a);if(!o){o=makeCreature(a.k,a.st);o.g.
 function endIntro(cut){const C=CIN;if(!isIntro())return;if(C.src)try{C.src.stop();}catch(e){}for(const[q,v]of C.hid)q.visible=v;scene.remove(C.root);cineCam.remove(C.badge.m);evAvatar.visible=false;HOSP.sandy.g.position.set(0,0,.55);
   C.root.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='LatheGeometry')o.geometry.dispose();});C.page.cv.t.dispose();C.badge.cv.t.dispose();if(C.th)C.th.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map&&o.material.map!==EVRT.texture)o.material.map.dispose();o.material.dispose();}});
   [night,nightTarget,autoT,SNOW.k]=C.keep;cineCam.fov=55;cineCam.updateProjectionMatrix();cullT=0;$('hud').style.visibility='';introDom.hidden=true;$('introCap').textContent='';if(ac&&MUS.bus)MUS.bus.gain.setTargetAtTime(1,ac.currentTime,.6);
-  CIN=null;if(C.vr&&!cut){FILM=true;save();}if(C.menu){$('start').hidden=false;$('playBtn').focus();}else msg(MODE==='hard'?'Hard mode: you have 100 Catch Orbs. Look for glowing orb caches!':'Explore the forest and find wild critters!');}
+  CIN=null;if(C.vr&&!cut){FILM=true;save();}if(C.menu){$('start').hidden=false;$('playBtn').focus();}else msg(MODE==='hard'?'Hard mode: you have '+ORBS+' Catch Orbs. Look for glowing orb caches!':'Explore the forest and find wild critters!');}
 function introOnce(C,k,f){if(!C.ph[k]){C.ph[k]=1;f();}}
 function introTick(dt){const C=CIN;
   const run=!!ac&&ac.state==='running';if(C.src&&!run){try{C.src.stop();}catch(e){}C.src=null;}
@@ -5536,8 +5567,8 @@ function gymHit(b){const w=b.to;if(!GM||w.state!=='roam')return;w.hp=Math.max(0,
   w.state='gone';w.born=0;w.label.s.visible=false;burst(center(w),TYPE_COLOR[SPECIES[w.key].type],26,2);burst(center(w),0xffffff,12,1.5);floatText('Good fight!',center(w).add(V(0,.9*w.h*w.base+.3,0)),'#1f7a3a',1.3);sfx('win');GM.wait=1.7;gymScore();
   const rv=rvOn(),T=rv?GM.T:GYMT[GM.i];if(GM.n<T.team.length-1){const k=T.team[GM.n+1];if(rv)rvPose('wow',1.2);else gymPose(GM.i,'wow',1.2);(rv?rvSay:gymSay)(rv?GM.rv:GM.i,(GM.n===T.team.length-2?'Last one! Give it your best, ':'Not bad! Now meet ')+cname(k,Math.min(GM.n===1?4:3,gymStage(GM.L+GM.n)))+'!',4);}}
 // your partner is worn out: it sits out, and the next one takes over
-function gymKO(){const P=partner,m=P.mem;GM.out.add(m);floatText('Needs a rest!',center(P).add(V(0,1,0)),'#d9730d',1.2);burst(center(P),0x9aa4ad,24);scene.remove(P.g);dropKids(P);dropSegs(P);partner=null;sfx('fail');const rv=rvOn(),at=P.g.position.clone();
-  const ok=GM.out.size<GM.max&&firstFree()>=0;msg(cname(m.key,m.stage)+' needs a rest and sits out until the match is over.'+(ok?' Who is next?':''));if(ok&&rv){gymNext();if(partner)partner.g.position.copy(at);}else if(ok)GM.next=1.8;else gymEnd(false);gymScore();updateHud();if(!$('dex').hidden)renderDex();}
+function gymKO(){if(rvOn()){rvKO();return;}const P=partner,m=P.mem;GM.out.add(m);floatText('Needs a rest!',center(P).add(V(0,1,0)),'#d9730d',1.2);burst(center(P),0x9aa4ad,24);scene.remove(P.g);dropKids(P);dropSegs(P);partner=null;sfx('fail');
+  const ok=GM.out.size<GM.max&&firstFree()>=0;msg(cname(m.key,m.stage)+' needs a rest and sits out until the match is over.'+(ok?' Who is next?':''));if(ok)GM.next=1.8;else gymEnd(false);gymScore();updateHud();if(!$('dex').hidden)renderDex();}
 // next critter: one that is great against this type if you have it, otherwise your strongest
 function gymNext(){const F=GM.pvp&&(NET.peers.get(GM.pvp)||{}).gm,t=GM.pvp?SPECIES[F?F.key:'pebblo'].type:rvOn()?SPECIES[GM.foe?GM.foe.key:GM.T.team[0]].type:GYMT[GM.i].type,L=team.filter(m=>!away(m)).sort((a,b)=>(b.lvl+(eff(SPECIES[b.key].type,t)-1)*12)-(a.lvl+(eff(SPECIES[a.key].type,t)-1)*12));if(!L.length)return gymEnd(false);setPartner(team.indexOf(L[0]));msg('Go, '+cname(L[0].key,L[0].stage)+'!');}
 function gymEnd(won){if(GM&&GM.pvp){duelEnd(won);return;}if(!GM||GM.end)return;if(rvOn()){rvEnd(won);return;}GM.end=won?3.4:3;GM.won=won;const i=GM.i,T=GYMT[i];
@@ -5545,7 +5576,7 @@ function gymEnd(won){if(GM&&GM.pvp){duelEnd(won);return;}if(!GM||GM.end)return;i
     if(!all&&GYMT.every(q=>GYMW[gymId(q)]>0)){GYM.party=14;setTimeout(()=>msg('You beat all eight top trainers! You are the CRITTER GYM CHAMPION!'),3600);}msg('You beat '+T.name+', the top '+T.type+' trainer!');for(let k=0;k<4;k++)burst(gArena(i,(k-1.5)*2,1).add(V(0,1.5,0)),pick(GLOWC),16,2.2);}
   else{if(GM.foe)GM.foe.angry=0;gymPose(i,'idle',1);gymSay(i,pick(GYM_LOSE),10);msg(T.name+' wins this time. You can try again whenever you like!');}}
 // back to normal: everyone is rested, and what your critters learned is paid out
-function gymOver(){const g=GM,rv=rvOn();if(rv)rvBack(g);else battleEnd();gymDrop();GM=null;GYM.score.visible=false;gymPlace();blasts.length=0;let keep=partner&&partner.mem;if(!keep){const i=team.includes(g.first)&&!away(g.first)?team.indexOf(g.first):firstFree();if(i>=0){setPartner(i);keep=team[i];}}if(partner)partner.hp=partner.maxHp;
+function gymOver(){const g=GM,rv=rvOn();if(g.hurt&&partner&&partner.mem===g.hurt){const P=partner;scene.remove(P.g);dropKids(P);dropSegs(P);partner=null;}if(rv)rvBack(g);else battleEnd();gymDrop();GM=null;GYM.score.visible=false;gymPlace();blasts.length=0;let keep=partner&&partner.mem;if(!keep){const i=team.includes(g.first)&&!away(g.first)?team.indexOf(g.first):firstFree();if(i>=0){setPartner(i);keep=team[i];}}if(partner)partner.hp=partner.maxHp;if(g.hurt){const n=cname(g.hurt.key,g.hurt.stage);msg(partner?'Bring '+n+' to Nurse Sandy: follow the pink heart on your map. Then try again with '+cname(partner.key,partner.stage)+'!':'Your whole team needs Nurse Sandy! You can still throw Catch Orbs to find a new partner.');}
   if(g.won)g.got.set(keep,(g.got.get(keep)||0)+Math.round(60*(1+g.L/15)));for(const[m,n]of g.got)if(m!==keep){m.xp+=n;while(m.lvl<MAXLV&&m.xp>=need(m.lvl)){m.xp-=need(m.lvl);m.lvl++;}if(m.lvl>=MAXLV)m.xp=0;}
   if(g.got.get(keep))gainXP(g.got.get(keep));updateHud();save();if(!$('dex').hidden)renderDex();}
 // a trainer's or rival's small movements: pose, breathing, looking at you (l), blinking and talking
@@ -5682,7 +5713,7 @@ function netTick(dt){const show=started&&!isIntro()&&!PT.on;NET.foeT-=dt;NET.wav
     const v=jump||dt<=0?0:Math.hypot(A.x-x0,A.z-z0)/dt;A.sp+=(v-A.sp)*ease(8,dt);A.hp=(A.hp||0)+dt*(3+A.sp*2.6);const wk=clampN(A.sp/2.2,0,1),dist=Math.hypot(A.x-camW.x,A.z-camW.z),see=!s.c&&dist<scene.fog.far+8&&peerSeen(A),near=dist<11;
     A.n.visible=see&&near;A.f.visible=see&&!near;A.tag.s.visible=!s.c&&dist<70&&dist>.8;const ts=1.15*(dist>7?dist/7:1);A.tag.s.scale.set(1.05*ts,.236*ts,1);A.tag.s.position.set(A.x,A.y+1.86+.14*ts,A.z);
     const g=near?A.n:A.f,hop=near?0:Math.abs(Math.sin(A.hp))*.035*wk;g.position.set(A.x,A.y+hop,A.z);g.rotation.y=A.r;
-    if(near&&see){const u=A.n.userData.u;avTick(A.wave>0?'wave':s.gm?'ready':'idle',A.t,dt,false,0,A.n);u.head.rotation.x=-A.l*.7;walkPose(A.n,A,A.sp,dt,A.wave>0||s.h?0:1);if(s.h&&A.wave<=0){for(const[i,sh,el]of[[0,u.ls,u.le],[3,u.rs,u.re]]){const c=el===u.le?1:-1;netReach(sh,el,s.h[i]*.86-c*.185,s.h[i+1]*.86+.38,s.h[i+2]*.86);}}
+    if(near&&see){const u=A.n.userData.u;avTick(A.wave>0?'wave':s.gm?'ready':'idle',A.t,dt,false,0,A.n);u.head.rotation.x=-A.l*.7;walkPose(A.n,A,A.sp,dt,A.wave>0||s.h?0:1);swimPose(A.n,A.sw=A.sw||{},A.sp,dt,A.y<WL-.35&&lakeW(A.x,A.z)&&heightAt(A.x,A.z)<A.y-.08,A.wave>0||s.h?0:1,WL-A.y);if(s.h&&A.wave<=0){for(const[i,sh,el]of[[0,u.ls,u.le],[3,u.rs,u.re]]){const c=el===u.le?1:-1;netReach(sh,el,s.h[i]*.86-c*.185,s.h[i+1]*.86+.38,s.h[i+2]*.86);}}
       else if(A.wave>0)u.re.rotation.z+=Math.sin(A.t*11)*.45;}
     critTick(p,'gm',s.m,dt,false);critTick(p,'gf',s.f,dt,true);}
   duelPads(dt,show);}
@@ -5848,6 +5879,37 @@ function walkPose(who,W,spd,dt,arms){const u=who.userData.u,go=spd>.3?1:0;W.w=(W
     z*=w;y*=w;t*=w;const ty=.6+y0-(.08+y+(t>0?t*t/(t+.25)*.16:0)),e0=Math.hypot(z,ty),d=e0<.46?e0:.46+.054*(1-Math.exp((.46-e0)/.054)),k=2*Math.acos(d/.52),h=Math.atan2(-z,ty)-k/2;u.lg[i].rotation.x=h;u.kn[i].rotation.x=k;u.an[i].rotation.x=t-h-k;}
   who.children[0].position.y=y0;const s=Math.cos(P2),tw=.1*w*s,B=u.body;B.rotation.x=(.035+.12*run)*w;B.position.z=-.6*Math.sin(B.rotation.x);B.rotation.y=tw;B.rotation.z+=Math.sin(P2)*.022*w;u.head.rotation.y-=tw*.8;u.head.rotation.x-=B.rotation.x*.6;
   const a=arms*w,sw=s*(.42+.38*run),el=-.32-1.0*run,mx=(o,x)=>{o.rotation.x+=(x-o.rotation.x)*a;};mx(u.rs,sw-.08);mx(u.ls,-sw-.08);mx(u.re,el+s*.16);mx(u.le,el-s*.16);}
+/* ---------- the explorer swims in Mirror Lake ----------
+   swimStep replaces the normal ground step near the lake: you wade in, float with your head above the water where it is deep, and climb onto stones and lily pads by walking into them.
+   SW: on = floating, up = on a stone or pad, wet = feet in the water, d = how deep the feet hang, v = speed (1 on land). In VR d follows the player's own height when they step in, so the eyes always stay above the water,
+   and a step off or onto a stone is a quick fade, never a ride */
+const SW={on:false,up:false,wet:false,d:1.02,v:1,told:false,rt:0,rings:[]};V3.sw={};
+// where the explorer may be: everywhere you can walk, plus the whole lake
+const meOK=(x,z)=>walkOK(x,z)||lkd(x,z)<34;
+const meY=(x,z,pad)=>pad!==null?Math.max(pad,standY(x,z)):onBridge(x,z)?standY(x,z):Math.max(standY(x,z)-streamDip(x,z),lkd(x,z)<31?WL-SW.d:-99);
+function swimStep(dt){const xr=renderer.xr.isPresenting,p=xr?playerPos():rig.position,x=p.x,z=p.z,y0=rig.position.y;if(!SW.wet)SW.d=xr?clampN(camera.getWorldPosition(V()).y-y0-.55,.15,1.02):1.02;
+  const pad=onBridge(x,z)?null:padAt(x,z,SW.up?.24:.02),ty=meY(x,z,pad),was=SW.on,wet=lakeW(x,z)&&pad===null&&ty<WL-.12;SW.up=pad!==null;SW.on=wet&&standY(x,z)<WL-SW.d-.02;
+  const gap=ty-y0;if(xr&&Math.abs(gap)>.4){rig.position.y=ty;bBlink();V3.jump=true;}else if(Math.abs(gap)>4)rig.position.y=ty;else rig.position.y+=gap*Math.min(1,dt*(gap<0&&wet?7:10));
+  if(wet&&!SW.wet&&gap<-.5||was&&SW.up){burst(V(x,WL+.1,z),0xdff6ff,SW.up?6:12,SW.up?.8:1.2);tone(SW.up?300:520,SW.up?620:130,.22,'sine',0,.07);swimRing(x,z,1.3);}
+  SW.wet=wet;if(SW.on&&!SW.told&&!EV&&!CIN){SW.told=true;msg('You are swimming! Swim to a stone, a lily pad or the shore to climb out.');}}
+// ripples around you, and the lily pad that carries a partner who can't swim
+const raftY=()=>WL+.1+Math.sin(V3.t*1.7)*.02;
+const RAFT=new THREE.Mesh(LILYG,new THREE.MeshStandardMaterial({color:0x4fb85a,roughness:.8,side:THREE.DoubleSide}));RAFT.visible=false;RAFT.userData.k=0;scene.add(RAFT);
+for(let i=0;i<6;i++){const m=new THREE.Mesh(i?SW.rings[0].m.geometry:new THREE.RingGeometry(.86,1,28).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xe6fbff,transparent:true,opacity:0,depthWrite:false}));m.visible=false;scene.add(m);SW.rings.push({m,t:9,s:1});}
+function swimRing(x,z,s){const r=SW.rings.reduce((a,b)=>b.t>a.t?b:a);r.t=0;r.s=s;r.m.position.set(x,WL+.03,z);r.m.visible=true;}
+function swimFx(dt){SW.v+=((SW.on?.7:SW.wet?.85:1)-SW.v)*ease(5,dt);const go=V3.spd>.4;if(SW.on&&(SW.rt-=dt)<=0){SW.rt=go?.42:1.3;const p=playerPos();swimRing(p.x,p.z,go?1.1:.8);if(go&&!renderer.xr.isPresenting)burst(V(p.x+Math.sin(V3.yaw)*.5,WL+.06,p.z+Math.cos(V3.yaw)*.5),0xdff6ff,2,.55);}
+  for(const r of SW.rings){if(!r.m.visible)continue;r.t+=dt;const k=r.t/1.5;if(k>=1){r.m.visible=false;continue;}r.m.scale.setScalar(r.s*(.35+1.1*k));r.m.material.opacity=.42*(1-k);}
+  const P=partner,q=P&&P.g.position,on=started&&P&&!EX.act&&!BT.on&&!P.fly&&!canSwimKey(P.key)&&!hovers(P)&&q.y<WL+.5&&lakeW(q.x,q.z)&&heightAt(q.x,q.z)<WL-.05&&padAt(q.x,q.z,.1)===null,u=RAFT.userData;u.k+=((on?1:0)-u.k)*ease(on?8:12,dt);RAFT.visible=u.k>.03;
+  if(RAFT.visible){const S=V3.size,r=clampN(Math.min(S.w,S.l)*1.15+.35,.75,5)*u.k;if(on)RAFT.position.set(q.x,raftY()-.03,q.z);RAFT.scale.set(r,1,r);RAFT.rotation.y=on?P.g.rotation.y+2.2:RAFT.rotation.y;}}
+/* the swimming of the explorers, yours and your friends': front crawl while moving, treading water while not. Call it after walkPose. dep = how far the feet are below the water */
+function swimPose(who,W,spd,dt,on,arms,dep){W.w=(W.w||0)+((on?1:0)-(W.w||0))*ease(on?6:9,dt);const b=who.children[0],u=who.userData.u;who.userData.sh.visible=W.w<.3;if(W.w<.004){W.w=0;b.rotation.x=b.position.z=0;return;}
+  const w=W.w*W.w*(3-2*W.w);W.g=(W.g||0)+(smooth((spd-.25)/1.1)-(W.g||0))*ease(5,dt);W.p=((W.p||0)+dt*(2.2+1.4*W.g+.5*Math.min(spd,5)*W.g))%(TAU*2);const g=W.g,t=W.p,th=(.1+1.22*g)*w,h=.6+.38*g;
+  b.rotation.x=th;b.position.z=-.6*Math.sin(th)*w;b.position.y+=(h-.6*Math.cos(th)+(dep-1.02)+Math.sin(t)*.025*(1-g)-b.position.y)*w;
+  const mx=(o,k,v,a)=>{o.rotation[k]+=(v-o.rotation[k])*a;},L=(a,c)=>a+(c-a)*g;
+  for(let i=0;i<2;i++){const s=i?-1:1;mx(u.lg[i],'x',L(-.35+.3*Math.sin(t*1.5)*s,.24*Math.sin(t*3)*s),w);mx(u.kn[i],'x',L(.6+.35*Math.cos(t*1.5)*s,.2+.16*Math.sin(t*3-1)*s),w);mx(u.an[i],'x',L(.3,.75),w);}
+  // each arm turns once per stroke: over the water to the front, then down and back through it
+  const A=w*arms,arm=(S,E,k,f)=>{const c=((f+Math.PI)%TAU+TAU)%TAU-Math.PI,up=Math.max(0,Math.sin(c));if(g>.5){S.rotation.x+=(c-S.rotation.x)*A;}else mx(S,'x',-.75+.25*Math.sin(t*1.6),A);mx(S,'z',k*L(.95+.3*Math.sin(t*1.6),.2+.25*up),A);mx(E,'x',L(-.55,-.12-1.1*up),A);mx(E,'z',0,A);};
+  arm(u.rs,u.re,-1,t);arm(u.ls,u.le,1,t+Math.PI);const roll=Math.sin(t)*.28*g*w;u.body.rotation.y+=(roll-u.body.rotation.y)*w;u.body.rotation.x*=1-w;u.body.position.z*=1-w;u.head.rotation.y-=roll*.9;u.head.rotation.x-=th*.8;}
 // the explorer you see: walks, runs, looks around, throws and points
 function heroTick(dt){if(heroCol!==NET.color){scene.remove(hero);heroCol=NET.color;hero=heroLook();}
   V3.t+=dt;const u=hero.userData.u,L=V3.last,xr=renderer.xr.isPresenting,rv=rvOn()&&EX.act,h=rv?GM.at:playerPos(),y=rv?GM.at.y:rig.position.y,dx=h.x-L.x,dz=h.z-L.z,dd=Math.hypot(dx,dz);
@@ -5859,6 +5921,7 @@ function heroTick(dt){if(heroCol!==NET.color){scene.remove(hero);heroCol=NET.col
   {const da=to===null?0:wrapA(to-V3.yaw);V3.yv=(V3.yv||0)+(clampN(da*(act?14:9),-11,11)-(V3.yv||0))*ease(18,dt);V3.yaw=wrapA(V3.yaw+V3.yv*dt);}hero.rotation.y=V3.yaw;
   avTick(act||(foe||GM?'ready':'idle'),V3.t,dt,false,0,hero);
   V3.aw=(V3.aw??1)+((act?0:1)-(V3.aw??1))*ease(9,dt);walkPose(hero,V3.gait,V3.spd,dt,V3.aw);
+  swimPose(hero,V3.sw,V3.spd,dt,!rv&&SW.on,V3.aw,WL-y);
   if(act==='wave')u.re.rotation.z+=Math.sin(V3.t*11)*.45;
   // eyes and head follow the nearest critter, or your partner while you stand still
   if((V3.lk=(V3.lk||0)-dt)<=0){V3.lk=.5;let b=null,bd=9;for(const q of wild){if(q.state!=='roam'||q.hidden||!q.g.visible)continue;const e=Math.hypot(q.g.position.x-L.x,q.g.position.z-L.z);if(e<bd){bd=e;b=q;}}V3.lo=b||(V3.t%14<7?partner:null);}
@@ -5866,7 +5929,7 @@ function heroTick(dt){if(heroCol!==NET.color){scene.remove(hero);heroCol=NET.col
   V3.hy+=(ty-V3.hy)*ease(5,dt);V3.hp+=(tp-V3.hp)*ease(5,dt);u.head.rotation.y+=V3.hy;u.head.rotation.x+=V3.hp;}
 function viewTick(dt){const xr=renderer.xr.isPresenting;if(!started){hero.visible=false;return;}if(xr)V3.k=0;else{V3.off.set(0,0,0);V3.on3=false;if(BT.on)battleView(dt);else if(EX.act)exView(dt);else flatView(dt);}if(xr)vrView(dt);
   const show=xr?V3.on3&&V3.off.lengthSq()>.8:V3.k>0&&tpCam.position.distanceTo(camera.getWorldPosition(V()))>.95&&!(BT.on&&bInWay());
-  if(!EV&&!CIN)heroTick(dt);else if(xr)hero.children[0].position.y=0;hero.visible=show&&!(EV&&EV.cr)&&(!EX.act||rvOn()&&viewPos(_rvv).distanceTo(hero.position)>2.2)&&!PT.on&&(xr||!EV&&!CIN);}
+  if(!EV&&!CIN)heroTick(dt);else if(xr)hero.children[0].position.y=0;hero.visible=!!show&&!(EV&&EV.cr)&&(!EX.act||rvOn()&&viewPos(_rvv).distanceTo(hero.position)>2.2)&&!PT.on&&(xr||!EV&&!CIN);}
 function drawGame(){const cut=((EV&&!EV.vr)||(CIN&&!CIN.vr))&&!renderer.xr.isPresenting;if(cut){renderer.render(scene,cineCam);return;}
   if(!V3.on3){const c=viewCam();bFogged(c,()=>renderer.render(scene,c));return;}
   rig.position.add(V3.off);rig.updateMatrixWorld(true);bFogged(camera,()=>renderer.render(scene,camera));rig.position.sub(V3.off);rig.updateMatrixWorld(true);}
@@ -5910,7 +5973,7 @@ const bName=()=>partner?cname(partner.key,partner.stage):'your critter';
 function bHow(){const sw=BW.on&&bSwim(partner);if(sw)return'You are '+bName()+'! '+(renderer.xr.isPresenting?'Left stick: swim. A: up, and leap out of the water. Y: dive. B: dodge. Trigger: attack.':isTouchDev?'Swim up and down, and hold Up to leap out!':'Space: swim up and leap out. Q: dive. E: dodge. Click: attack.');const f=partner&&bFlies(partner);return'You are '+bName()+'! '+(renderer.xr.isPresenting?'Left stick: move. '+(f?'Hold A: fly up. Y: fly down. Fly over the whole gym! ':'A: jump. ')+'B: dodge. Trigger: attack.':isTouchDev?(f?'Hold Up to fly over the whole gym. ':'')+(f?'Dodge':'Jump or Dodge')+' out of the orange ring!':(f?'Hold Space: fly up, over the whole gym. Q: down. ':'Space: jump. ')+'E: dodge. Click: attack.');}
 function bButtons(){if(!partner)return;const f=bUD(partner);$('bUp').querySelector('span').textContent=f?'Up':'Jump';$('bDown').hidden=!f;$('hintB').textContent='WASD: move · '+(f?'Space: up · Q: down':'Space: jump')+' · E: dodge · Click or F: attack · 1 2 3: pick attack · X: switch critter';}
 function battleInput(dt){let mf=0,mr=0;const xr=renderer.xr.isPresenting,free=$('dex').hidden&&$('netBox').hidden;if(xr)return;BT.up=BT.dn=false;
-  if(free){if(keys.KeyW||keys.ArrowUp)mf++;if(keys.KeyS||keys.ArrowDown)mf--;if(keys.KeyD)mr++;if(keys.KeyA)mr--;if(keys.ArrowLeft)yaw+=dt*2;if(keys.ArrowRight)yaw-=dt*2;const J=window.__JOY,dz=v=>Math.abs(v)<.15?0:(v-Math.sign(v)*.15)/.85;if(J){mf-=dz(J.L.y);mr+=dz(J.L.x);}
+  if(free){if(keys.KeyW||keys.ArrowUp)mf++;if(keys.KeyS||keys.ArrowDown)mf--;if(keys.KeyD)mr++;if(keys.KeyA)mr--;if(keys.ArrowLeft)yaw+=dt*2;if(keys.ArrowRight)yaw-=dt*2;const J=window.__JOY,dz=v=>Math.abs(v)<.15?0:(v-Math.sign(v)*.15)/.85;if(J){mf-=dz(J.L.y);mr+=dz(J.L.x);if(EX.act){yaw-=dz(J.R.x)*dt*2.4;pitch=clampN(pitch-dz(J.R.y)*dt*1.7,-1.25,.95);}}
     BT.up=!!keys.Space||BT.tu||BT.mu==='bUp';BT.dn=!!keys.KeyQ||BT.td||BT.mu==='bDown';}
   const l=Math.hypot(mf,mr);if(l>1){mf/=l;mr/=l;}BT.mf=mf;BT.mr=mr;const s=Math.sin(yaw),c=Math.cos(yaw);BT.mx=-s*mf+c*mr;BT.mz=-c*mf-s*mr;}
 // a quick roll the way you are moving; standing still, it is a step to the side
@@ -6051,7 +6114,7 @@ function exNoOrb(){if(EX.nt&&performance.now()-EX.nt<2500)return;EX.nt=performan
 /* ---------- the shape of the world for a critter ---------- */
 const exMt=(x,z)=>{const d=Math.hypot(x-CC0,z-CC1);return d<CR?-15+40*Math.sqrt(1-(d/CR)**4):-99;};
 // ground under a critter at height y. Under the ice of the frozen lake that is the lake bed
-function exTerr(x,z,y){if(EX.cave)return caveY(x,z);let h=y<TWL-.25&&tunIce(x,z)&&EX.dive?bedAt(x,z):heightAt(x,z);if(onBridge(x,z)&&y>WL-.4)h=Math.max(h,WL+.38);h=Math.max(h,exMt(x,z));
+function exTerr(x,z,y){if(EX.cave)return caveY(x,z);let h=y<TWL-.25&&tunIce(x,z)&&EX.dive?bedAt(x,z):heightAt(x,z);if(onBridge(x,z)&&y>WL-.4)h=Math.max(h,WL+.38);else if(y>WL-.4)h=Math.max(h,padAt(x,z)??-99);h=Math.max(h,exMt(x,z));
   for(const p of PYRS){const dx=x-p.x,dz=z-p.z;if(Math.abs(dx)<p.R&&Math.abs(dz)<p.R)h=Math.max(h,p.top-Math.abs(dx*p.c-dz*p.s)-Math.abs(dx*p.s+dz*p.c));}return h;}
 // height of the water here, or null
 const exWater=(x,z)=>EX.cave?null:lkd(x,z)<31&&bedAt(x,z)<WL-.15?WL:tunD(x,z)<TR&&tlD(x,z)<1.05&&bedAt(x,z)<TWL-.15?TWL:null;
@@ -6094,12 +6157,13 @@ function exEnter(){const P=partner,p=P.g.position,pp=playerPos();EX.act=true;EX.
 function exReset(P){EX.P=P;EX.hv=false;EX.st='go';EX.gr=false;EX.wet=false;EX.leap=false;EX.T=null;EX.push=0;EX.ng=0;EX.nx=1e9;P.cs=0;P.mo.vx=P.mo.vz=0;P.mo.go=false;exVineFree();exCaveNow(P.g.position);}
 // the closest good spot for the explorer to stand
 function exLand(x,z){const okk=(x,z)=>outD(x,z)<-3&&walkOK(x,z)&&!inLakeWater(x,z)&&!tunWater(x,z)&&(EX.cave?inCaveFloor(x,z):Math.hypot(x-CC0,z-CC1)>51)&&!TREES.some(t=>Math.hypot(t.x-x,t.z-z)<t.r+.4);if(okk(x,z))return[x,z];for(let r=.6;r<70;r+=.6)for(let i=0;i<20;i++){const a=i/20*TAU+r,X=x+Math.cos(a)*r,Z=z+Math.sin(a)*r;if(okk(X,Z))return[X,Z];}return[0,3];}
-function exLeave(){if(!EX.act)return;EX.act=false;const P=partner,h=playerPos();exVineFree();const by=banY(h.x,h.z,rig.position.y),[x,z]=by!==null&&EX.gr?[h.x,h.z]:exLand(h.x,h.z),y=by!==null&&EX.gr?by:standY(x,z);if(!renderer.xr.isPresenting)bGrab();
+// land = go to the shore first (for the films), otherwise the explorer swims where the critter was
+function exLeave(land){if(!EX.act)return;EX.act=false;const P=partner,h=playerPos();exVineFree();const by=banY(h.x,h.z,rig.position.y),lw=!land&&!EX.cave&&lakeW(h.x,h.z),[x,z]=lw||by!==null&&EX.gr?[h.x,h.z]:exLand(h.x,h.z),y=lw?meY(x,z,padAt(x,z)):by!==null&&EX.gr?by:standY(x,z);if(!renderer.xr.isPresenting)bGrab();
   rig.position.x+=x-h.x;rig.position.z+=z-h.z;rig.position.y=y;EX.dive=EX.wet=false;V3.L=0;
-  if(P&&P===EX.P){P.cs=0;bRest(P);P.tl=0;if(P.b)P.b.rotation.set(0,0,0);P.b.position.x=0;if(P.b.userData.arms)for(const a of P.b.userData.arms){a.rotation.x*=.2;a.rotation.y*=.2;a.rotation.z*=.2;}const f=fwdFlat(),k=.9+P.g.scale.x*.6;let X=x-f.z*k+f.x*.6,Z=z+f.x*k+f.z*.6;if(!walkOK(X,Z)||EX.cave&&!inCaveFloor(X,Z)){X=x;Z=z;}P.g.position.set(X,by!==null&&EX.gr?by:standY(X,Z),Z);if(P.kids)for(const q of P.kids)q.g.position.copy(P.g.position);if(P.segs){dropSegs(P);makeSegs(P);}P.mo.px=null;P.mo.vx=P.mo.vz=0;P.mo.go=false;}
+  if(P&&P===EX.P){P.cs=0;bRest(P);P.tl=0;if(P.b)P.b.rotation.set(0,0,0);P.b.position.x=0;if(P.b.userData.arms)for(const a of P.b.userData.arms){a.rotation.x*=.2;a.rotation.y*=.2;a.rotation.z*=.2;}const f=fwdFlat(),k=.9+P.g.scale.x*.6;let X=x-f.z*k+f.x*.6,Z=z+f.x*k+f.z*.6;if(!walkOK(X,Z)||EX.cave&&!inCaveFloor(X,Z)){X=x;Z=z;}P.g.position.set(X,lw?Math.max(standY(X,Z),WL-.3):by!==null&&EX.gr?by:standY(X,Z),Z);if(P.kids)for(const q of P.kids)q.g.position.copy(P.g.position);if(P.segs){dropSegs(P);makeSegs(P);}P.mo.px=null;P.mo.vx=P.mo.vz=0;P.mo.go=false;}
   EX.cave=false;EX.P=null;EX.cut=0;tpCam.near=.05;V3.mv.set(0,0,0);V3.last.set(1e9,0,0);if(renderer.xr.isPresenting){V3.jump=true;V3.on3=!V3.vr;bBlink();}for(const r of BT.rings)r.visible=false;BT.roll=0;BT.leap=false;BT.alt=0;$('hud').classList.remove('battle','crit','rv');RV.cls=false;$('stopBtn').textContent='Stop battle';for(const S of sticks)S.free();}
 function exHow(){const P=partner,xr=renderer.xr.isPresenting,t=isTouchDev,f=bFlies(P),w=canSwimKey(P.key),m=exMonkey(P),c=exClimbs(P);return'You are '+bName()+'! '+(xr?'Left stick: move. ':t?'':'WASD: move. Shift: run. ')+(f?(xr?'Hold A: fly up. Y: down.':t?'Hold Up to soar into the sky!':'Hold Space: soar into the sky! Q: down.'):m?'Walk into a tree to climb it, then jump to swing on the vines!':c?(P.key==='tintoe'?'You change color wherever you go! ':'')+'Walk into a tree to climb it!'+(w?' Go into the lake to swim!':''):w?'Go into the lake to swim!':'');}
-function exButtons(){if(!partner)return;const P=partner,ud=exUD(P),hang=EX.st==='climb'||EX.st==='swing',k=ud+','+hang;if(k===EX.bk)return;EX.bk=k;$('bUp').querySelector('span').textContent=ud?'Up':hang?EX.st==='swing'?'Let go':'Leap':'Jump';$('bDown').hidden=!ud;
+function exButtons(){if(!partner)return;const P=partner,ud=exUD(P),hang=EX.st==='climb'||EX.st==='swing',k=ud+','+hang;if(k===EX.bk)return;EX.bk=k;$('bUp').querySelector('span').textContent=ud?'Up':hang?EX.st==='swing'?'Let go':'Leap':'Jump';$('bDown').hidden=!ud;$('hud').classList.toggle('ud',!!ud);
   $('hintB').textContent='WASD: move · Shift: run · '+(ud?'Space: up · Q: down':hang?'Space: leap off':'Space: jump')+' · E: dodge · Click: attack · X: switch · C: team';}
 /* ---------- every frame, before anything moves ---------- */
 function exTick(dt){const want=exCan();if(want!==EX.act){if(want)exEnter();else exLeave();}
@@ -6107,7 +6171,7 @@ function exTick(dt){const want=exCan();if(want!==EX.act){if(want)exEnter();else 
   if(!EX.act)return;battleInput(dt);if(!renderer.xr.isPresenting){BT.fast=!!(keys.ShiftLeft||keys.ShiftRight)||isTouchDev&&Math.hypot(BT.mf,BT.mr)>.94;}else BT.fast=Math.hypot(BT.mx,BT.mz)>.94;
   if(EX.tip>0&&(EX.tip-=dt)<=0&&!rvOn())msg(exHow());const b=$('bDodge').lastElementChild,k=BT.rcd>0?BT.rcd/1.15:0;if(BT.bk!==k){BT.bk=k;b.style.transform='scaleY('+k.toFixed(2)+')';}exButtons();}
 /* ---------- your critter ---------- */
-function exCritter(P,dt){const p=P.g.position,m=P.mo,sc=P.g.scale.x,H=exSize(P),S=V3.size,xr=renderer.xr.isPresenting,fl=bFlies(P),sw=canSwimKey(P.key),ho=SPECIES[P.key].swim?.45:P.fly?.3:0,R=clampN(Math.min(S.w,S.l)*.45,.2,.9),x0=p.x,y0=p.y,z0=p.z;
+function exCritter(P,dt){if(P.faint>0){rvDown(P,dt);return;}const p=P.g.position,m=P.mo,sc=P.g.scale.x,H=exSize(P),S=V3.size,xr=renderer.xr.isPresenting,fl=bFlies(P),sw=canSwimKey(P.key),ho=SPECIES[P.key].swim?.45:P.fly?.3:0,R=clampN(Math.min(S.w,S.l)*.45,.2,.9),x0=p.x,y0=p.y,z0=p.z;
   if(P!==EX.P){exReset(P);EX.told=0;EX.tip=.8;EX.bk='';}BT.rcd=Math.max(0,BT.rcd-dt);BT.jq=Math.max(0,BT.jq-dt);EX.ng-=dt;exNear(p);P.cs=0;
   if(EX.st==='climb')exClimb(P,dt,H);else if(EX.st==='swing')exSwing(P,dt,H);else if(EX.st==='hop')exHop(P,dt);else{
     // ---- on foot, in the air or in the water
@@ -6442,8 +6506,8 @@ function rvSet(i){if(RV.i===i)return;for(const R of RV.tr)if(R)R.n.g.visible=R.f
   if(!RV.tr[i]){const n=makeTrainer('rv'+i,false,RIVALS[i]),f=makeTrainer('rv'+i,true,RIVALS[i]);for(const o of[n,f]){o.g.visible=false;RV.g.add(o.g);}RV.tr[i]={n,f};}}
 /* ---------- a match ---------- */
 function rvStart(i){const S=RVS[i],T=RIVALS[i],L=Math.max(5,partner.mem.lvl),pp=playerPos();if(renderer.xr.isPresenting&&tabMode!=='map')setTabMode('map');
-  GM={rv:i,T,tn:T.team.length,i:-1,L,n:0,foe:null,wait:1.7,next:0,away:0,out:new Set(),hp:new Map(),got:new Map(),end:0,first:partner.mem,max:Math.min(3,team.filter(m=>!away(m)).length),home:rig.position.clone(),at:V(pp.x,rig.position.y,pp.z),was:EX.on,trees:[...TREES,...CLX].filter(t=>Math.hypot(t.x-S.x,t.z-S.z)<S.R+3),tip:2.2};
-  partner.hp=partner.maxHp;for(const w of wild)w.angry=0;RV.fill.visible=false;RV.armed=false;RV.pt=0;BT.stop=0;$('stopBtn').textContent='Stop battle';rvRing(S,T);rvPose('wind',.9);rvSay(i,'Go, '+cname(T.team[0],Math.min(3,gymStage(L)))+'!',4);msg('Battle with '+T.name+'! Beat all '+(GM.tn===2?'two':'three')+' critters.');sfx('evolve');gymScore();updateHud();if(!$('dex').hidden)renderDex();
+  GM={rv:i,T,tn:T.team.length,i:-1,L,n:0,foe:null,wait:1.7,next:0,away:0,out:new Set(),hp:new Map(),got:new Map(),end:0,first:partner.mem,max:1,home:rig.position.clone(),at:V(pp.x,rig.position.y,pp.z),was:EX.on,trees:[...TREES,...CLX].filter(t=>Math.hypot(t.x-S.x,t.z-S.z)<S.R+3),tip:2.2};
+  partner.hp=partner.maxHp;for(const w of wild)w.angry=0;RV.fill.visible=false;RV.armed=false;RV.pt=0;BT.stop=0;$('stopBtn').textContent='Stop battle';rvRing(S,T);rvPose('wind',.9);rvSay(i,'Go, '+cname(T.team[0],Math.min(3,gymStage(L)))+'!',4);msg('Battle with '+T.name+'! Beat all '+(GM.tn===2?'two':'three')+' critters before yours is too hurt.');sfx('evolve');gymScore();updateHud();if(!$('dex').hidden)renderDex();
   yaw=Math.atan2(-(S.x-pp.x),-(S.z-pp.z));pitch=-.12;EX.told=2;}
 // the glowing edge, laid over the ground and the water
 function rvRing(S,T){const a=RV.ring.geometry.attributes.position,h=(x,z)=>S.cave?caveOK(x,z,.1)?caveY(x,z)+.08:-99:surfaceAt(x,z)+.1;for(let i=0;i<=RV.N;i++){const t=i/RV.N*TAU,s=Math.sin(t),c=Math.cos(t);for(const k of[0,1]){const r=S.R+.12-k*.3,x=S.x+s*r,z=S.z+c*r;a.setXYZ(i*2+k,x,h(x,z),z);}}a.needsUpdate=true;RV.ring.material.color.set(T.col);}
@@ -6468,11 +6532,14 @@ function rvFoePose(w,dt){const v=Math.hypot(w.mo.vx,w.mo.vz);nose(w,w.wet?noseT(
 function rvClamp(P){const S=RVS[GM.rv],p=P.g.position,dx=p.x-S.x,dz=p.z-S.z,d=Math.hypot(dx,dz),R=S.R-.35;if(EX.st==='go'){if(d>R){p.x=S.x+dx/d*R;p.z=S.z+dz/d*R;}}else if(d>S.R+1.5&&EX.st!=='hop'){exVineFree();EX.st='go';EX.gr=false;EX.ng=.6;P.mo.vx=-dx/d*4;P.mo.vz=-dz/d*4;}
   const hi=Math.max(exTerr(S.x,S.z,p.y),exTerr(p.x,p.z,p.y))+17;if(p.y>hi){p.y=hi;BT.vy=Math.min(0,BT.vy);}}
 function rvBoard(){const x=GM.T;boardDraw(RV.ss,x.name,hex(x.col));}
+// your critter is too hurt to go on: the battle is lost, and it has to stay with Nurse Sandy for two days and nights like after a wild battle
+function rvKO(){const P=partner,m=P.mem;if(GM.end)return;m.hosp=1;m.timeout=0;GM.out.add(m);GM.hurt=m;floatText('Hurt!',center(P).add(V(0,1,0)),'#d9730d',1.2);burst(center(P),0x9aa4ad,24);P.hp=0;P.faint=99;BT.roll=0;sfx('fail');rvEnd(false);gymScore();updateHud();save();if(!$('dex').hidden)renderDex();}
+function rvDown(P,dt){const p=P.g.position,m=P.mo,W=exWater(p.x,p.z),y=Math.max(exTerr(p.x,p.z,p.y),W!==null&&!EX.wet?W:-99);m.vx=m.vz=0;m.spd=0;BT.vy=EX.wet?0:Math.max(-12,BT.vy-14*dt);p.y=EX.wet?p.y:Math.max(y,p.y+Math.min(0,BT.vy)*dt);P.b.rotation.x*=1-ease(6,dt);P.b.rotation.z+=(1.2-P.b.rotation.z)*ease(6,dt);P.b.position.y=0;P.face=null;animParts(P,P.t);}
 function rvEnd(won){GM.end=won?3.4:3;GM.won=won;const i=GM.rv,T=GM.T,S=RVS[i];if(won){const was=RVW[T.id]|0;RVW[T.id]=was+1;RV.keep=i;save();rvPose('cheer',6);rvSay(i,T.win,11);floatText('You win!',V(S.x,rvY(S.x,S.z)+3,S.z),'#e0a400',1.8);sfx('evolve');for(let k=0;k<4;k++)burst(V(S.B[0],rvY(...S.B)+1.5+k*.3,S.B[1]),pick(GLOWC),14,2.2);
       if(!was&&rvAll())RV.party=14;msg('You beat '+T.name+'!'+(was?'':' The '+RBINFO[T.id][0]+' is yours!'));if(!$('dex').hidden)renderDex();}
-  else{if(GM.foe)GM.foe.angry=0;rvPose('idle',1);rvSay(i,pick(GYM_LOSE),10);msg(T.name+' wins this time. You can try again whenever you like!');}}
+  else{if(GM.foe)GM.foe.angry=0;rvPose('idle',1);rvSay(i,pick(GYM_LOSE),10);msg(GM.hurt?cname(GM.hurt.key,GM.hurt.stage)+' is too hurt to go on! '+T.name+' wins this time.':T.name+' wins this time. You can try again whenever you like!');}}
 // the explorer is back on the paw print, with the partner beside
-function rvBack(g){BT.stop=0;$('stopBtn').textContent='Stop battle';RV.ring.visible=RV.score.visible=false;if(EX.on)return;if(EX.act)exLeave();rig.position.copy(g.home);rig.updateMatrixWorld(true);V3.jump=true;V3.last.set(1e9,0,0);const P=partner,S=RVS[g.rv];if(P){const p=playerPos(),d=Math.hypot(S.x-p.x,S.z-p.z)||1,k=1.5+P.h*P.g.scale.x*.5;bShift(p.x+(S.x-p.x)/d*k-P.g.position.x,p.z+(S.z-p.z)/d*k-P.g.position.z);P.g.position.y=rvY(P.g.position.x,P.g.position.z);}}
+function rvBack(g){BT.stop=0;$('stopBtn').textContent='Stop battle';RV.ring.visible=RV.score.visible=false;if(EX.on&&!g.hurt)return;if(EX.act)exLeave();rig.position.copy(g.home);rig.updateMatrixWorld(true);V3.jump=true;V3.last.set(1e9,0,0);const P=partner,S=RVS[g.rv];if(P){const p=playerPos(),d=Math.hypot(S.x-p.x,S.z-p.z)||1,k=1.5+P.h*P.g.scale.x*.5;bShift(p.x+(S.x-p.x)/d*k-P.g.position.x,p.z+(S.z-p.z)/d*k-P.g.position.z);P.g.position.y=rvY(P.g.position.x,P.g.position.z);}}
 /* ---------- every frame ---------- */
 const _rve=V(),_rvv=V(),RVH=[];
 function rvTick(dt){const live=started&&!EV&&!CIN&&!PT.on&&!isIntro()&&!introWant,on=rvOn(),cur=rvNow(),eye=isIntro()?cineCam.position:camera.getWorldPosition(_rve),t=FXU.uT.value;
@@ -6509,11 +6576,12 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
   FXU.uT.value=t%3600;if((cullT-=dt)<=0){cullT=.25;cullWorld(isIntro()?cineCam.position:rig.position);}
   const ox=rig.position.x,oz=rig.position.z;
   if(!started){if(!CIN){yaw+=dt*.05;rig.rotation.y=yaw;}}else if(EV||CIN||PT.on){}else if(renderer.xr.isPresenting)vrInput(dt);else if(!BT.on&&!EX.act)desktopMove(dt);exTick(dt);if(started&&!EV&&!CIN&&!PT.on)battleTick(dt);
-  if(!EX.act){if(!walkOK(rig.position.x,rig.position.z)&&!inPyr(ox,oz,.5)){if(walkOK(rig.position.x,oz))rig.position.z=oz;else if(walkOK(ox,rig.position.z))rig.position.x=ox;else{rig.position.x=ox;rig.position.z=oz;}}
-  {let rx=rig.position.x,rz=rig.position.z;const oy=rig.position.y;if(banBlock(rx,rz,oy)){rig.position.x=rx=ox;rig.position.z=rz=oz;}
+  if(EX.act)SW.on=false;else{if(!meOK(rig.position.x,rig.position.z)&&!inPyr(ox,oz,.5)){if(meOK(rig.position.x,oz))rig.position.z=oz;else if(meOK(ox,rig.position.z))rig.position.x=ox;else{rig.position.x=ox;rig.position.z=oz;}}
+  if(started&&lkd(rig.position.x,rig.position.z)<35)swimStep(dt);else{SW.on=SW.up=SW.wet=false;let rx=rig.position.x,rz=rig.position.z;const oy=rig.position.y;if(banBlock(rx,rz,oy)){rig.position.x=rx=ox;rig.position.z=rz=oz;}
     const gY=(x,z)=>standY(x,z)-(onBridge(x,z)?0:streamDip(x,z));let ty=gY(rx,rz);const e=banY(rx,rz,oy);
     if(e!==null&&e>ty-.05)ty=e;else if(oy-ty>1.2){rig.position.x=rx=ox;rig.position.z=rz=oz;const e0=banY(ox,oz,oy);ty=e0!==null?e0:gY(ox,oz);}
     rig.position.y+=(ty-rig.position.y)*Math.min(1,dt*10);if(Math.abs(ty-rig.position.y)>2&&Math.hypot(rx-BX,rz-BZ)>BCR+2)rig.position.y=ty;}}
+  swimFx(dt);
   if(PT.on)portalTick(dt,t);else portalClosingTick(dt);
   BAN.update(t,dt,isIntro()?cineCam.position:rig.position);if(started){updateCaches(dt);tickCrater(dt);if(bossState==='arrived'&&!CIN&&!dex.ivorath&&((tickCrater.k=(tickCrater.k||0)+dt)>6)){tickCrater.k=0;if(!wild.some(w=>w.key==='ivorath'))spawnBoss();}}
   hospTick(dt);gymTick(dt);rvTick(dt);
