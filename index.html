@@ -2510,7 +2510,7 @@ const SHRUBC=[0xff4fa0,0x3fd6ff,0xa66bff,0xff9a3f,0xffe14f,0x5ddf5a,0xff5f5f,0x4
 const shade=c=>new THREE.Color(c).offsetHSL(rnd(-.03,.03),rnd(-.08,.05),rnd(-.06,.06)).getHex();
 const batches=new Map(),o3=new THREE.Object3D();
 let IY=0,KEEP=false;
-function inst(geo,mat,p,s,r,c){const k=geo.uuid+mat.uuid;let b=batches.get(k);if(!b)batches.set(k,b={geo,mat,list:[]});
+function inst(geo,mat,p,s,r,c){if(DRY)return;const k=geo.uuid+mat.uuid;let b=batches.get(k);if(!b)batches.set(k,b={geo,mat,list:[]});
   o3.position.set(p[0],p[1]+IY,p[2]);typeof s==='number'?o3.scale.setScalar(s):o3.scale.set(...s);o3.quaternion.identity();o3.rotation.set(0,0,0);if(r)r.isQuaternion?o3.quaternion.copy(r):o3.rotation.set(...r);
   o3.updateMatrix();b.list.push({m:o3.matrix.clone(),c,k:KEEP});}
 /* painted materials for plants, bark, stone, grass and soft light pools */
@@ -2518,7 +2518,7 @@ const SOFTG=new THREE.PlaneGeometry(2,2).rotateX(-Math.PI/2),SHADM=new THREE.Mes
 const WIND='float wg=sin(uT*1.1+mvPosition.x*.35+mvPosition.z*.27)+.5*sin(uT*2.3+mvPosition.x*.9);';
 const LEAFM=paint(new THREE.MeshStandardMaterial({color:0xffffff,roughness:.85}),'leaf',WIND+'mvPosition.xz+=vec2(.045,.03)*wg*clamp(mvPosition.y*.3,.0,1.6);',
   `vec2 lw=vec2(vWp.x+vWp.z,vWp.y*1.35);float l1=texture2D(uNoise,vWp.xz*.34).a,l2=texture2D(uNoise,lw*.3).a,lf=mix(l2,l1,smoothstep(.45,.85,abs(vLp.y)));
-   diffuseColor.rgb*=mix(.5,1.12,smoothstep(-.9,.95,vLp.y))*(.42+1.05*lf);diffuseColor.rgb+=diffuseColor.rgb*vec3(.5,.45,.05)*smoothstep(.62,.85,lf);`,RIM);
+   diffuseColor.rgb*=mix(.5,1.12,smoothstep(-.9,.95,vLp.y))*(.42+1.05*lf);diffuseColor.rgb+=diffuseColor.rgb*vec3(.5,.45,.05)*smoothstep(.62,.85,lf);`,'totalEmissiveRadiance+=diffuseColor.rgb*(.10+.34*lf)*uN*smoothstep(11.5,13.,vWp.y)*smoothstep(.1,.75,vLp.y);'+RIM);
 const LITM=paint(new THREE.MeshStandardMaterial({color:0xffffff,roughness:.85}),'lit','',GRAIN+'diffuseColor.rgb*=.84+.32*nz.g;',RIM);
 const LITFM=paint(new THREE.MeshStandardMaterial({color:0xffffff,roughness:.92,flatShading:true}),'stone','',GRAIN+'diffuseColor.rgb*=.76+.48*nz.g;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.24,.08),smoothstep(.56,.72,nz.r)*smoothstep(-.1,.6,vLp.y)*.55);');
 const BARKM=paint(new THREE.MeshStandardMaterial({color:0xffffff,roughness:.95}),'bark','',
@@ -2584,10 +2584,21 @@ function groundCol(x,z,h,out,n=Math.sin(x*.7)*Math.cos(z*.9)*.5+.5){const d=area
 const TREES=[],CLX=[],POSTS=[],BANLEAF=[]; // CLX: more trees a critter can climb; BANLEAF: the leaves of the Great Banyan
 function leafB(p,s,q,c,L){inst(LOWS,LIT,p,s,q,c);const k=typeof s==='number'?[s,s,s]:s;(L||(TREES[TREES.length-1].leaf||(TREES[TREES.length-1].leaf=[]))).push([p[0],p[1]+(L?BAN0:IY),p[2],...k,c]);}
 let BAN0=0;
-function giantTree(x,z,H){if(hospOn(x,z,12.5))return;treeShade(x,z,6.5);TREES.push({x,z,y:IY,r:1.55,top:H*.42});
+/* The Towering Canopy has three layers with about 9 m of open air between them, so you can look and battle across each one:
+   0 the low terrace near the Sunny Glade, 1 the middle one, 2 the high one. canLay says which layer grows at a spot */
+const LAYH=[15,25.5,36],LAYC=[0x2a9a8c,0x4aa548,0xa8b43c],RAMPS=[],CANSEED=24;
+const canLay=(x,z)=>Math.hypot(x,z)<32?0:((Math.atan2(z,x)+TAU)%TAU)/SEC<.5?1:2;
+// own dice, so that everything else on the map stays exactly where it was. DRY: throws the old dice without planting
+let DRY=false;const ownDice=(s,fn)=>{const R0=Math.random;Math.random=()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};try{return fn();}finally{Math.random=R0;}};
+function dryTree(x,z,H){const n=TREES.length;DRY=true;giantTree(x,z,H);DRY=false;TREES.length=n;}
+function giantTree(x,z,H,lay){if(hospOn(x,z,12.5))return;treeShade(x,z,6.5);TREES.push({x,z,y:IY,r:1.55,top:H*.42});
   inst(TAPER,LIT,[x,H/2,z],[1.5,H,1.5],null,0x5a3b2b);
   for(let i=0;i<5;i++){const a=i/5*TAU+rnd(0,.5);inst(CONE,LIT,[x+Math.cos(a)*1.3,1.1,z+Math.sin(a)*1.3],[.55,2.8,.9],qUp(-Math.cos(a)*.5,1,-Math.sin(a)*.5),0x4e3324);}
   for(const f of[.18,.42,.66]){const r=1.5-.75*f+.06;inst(TOR,GLOW,[x,H*f,z],[r,r,1.4],[Math.PI/2,0,0],pick(GLOWC));}
+  if(lay!==undefined){const T=TREES[TREES.length-1],a0=rnd(0,TAU);T.lay=lay;leafB([x,H,z],[6.2,1.15,6.2],null,shade(LAYC[lay]));
+    for(let i=0;i<5;i++){const a=a0+i/5*TAU+rnd(-.12,.12),r=rnd(4.4,5);leafB([x+Math.cos(a)*r,H+rnd(-.2,.05),z+Math.sin(a)*r],[rnd(4.4,5.2),rnd(.95,1.1),rnd(4.4,5.2)],null,shade(LAYC[lay]));}
+    for(let i=0;i<6;i++){const a=a0+(i+.5)/6*TAU,r=rnd(6.8,8),X=x+Math.cos(a)*r,Z=z+Math.sin(a)*r,c=pick(GLOWC);if(i%2){const y=exLeafAt(T,X,Z);if(y>0)inst(LOWS,GLOW,[X,y-IY+.05,Z],[.28,.2,.28],null,c);}else{const L=rnd(2,4.5);inst(CYL,LIT,[X,H-.8-L/2,Z],[.04,L,.04],null,0x2f6f3f);inst(LOWS,GLOW,[X,H-.8-L,Z],.16,null,c);}}
+    return;}
   const cc=pick(LEAFC);for(let i=0;i<6;i++)leafB([x+rnd(-5,5),H+rnd(-1.5,2.5),z+rnd(-5,5)],[rnd(3,5.5),rnd(2,3.5),rnd(3,5.5)],null,shade(cc));
   for(let i=0;i<6;i++){const vx=x+rnd(-4.5,4.5),vz=z+rnd(-4.5,4.5),L=rnd(3,9);inst(CYL,LIT,[vx,H-1-L/2,vz],[.04,L,.04],null,0x2f6f3f);inst(LOWS,GLOW,[vx,H-1-L,vz],.16,null,pick(GLOWC));}
   for(let i=0;i<6;i++)inst(LOWS,GLOW,[x+rnd(-3.5,3.5),H-1.4,z+rnd(-3.5,3.5)],rnd(.25,.5),null,pick(GLOWC));}
@@ -2611,7 +2622,9 @@ function moss(x,z){inst(DISC,GLOWA,[x,.03,z],[rnd(.7,1.7),1,rnd(.7,1.7)],[0,rnd(
 function crystal(x,z){if(filmOn(x,z,0.5))return;const c=pick([0x6ff0ff,0xb07fff,0xff7fe0]);for(let i=0;i<4;i++)inst(CONE,GLOW,[x+rnd(-.4,.4),.4,z+rnd(-.4,.4)],[.12,rnd(.6,1.4),.12],qUp(rnd(-.4,.4),1,rnd(-.4,.4)),c);}
 function rand2(r0,r1){const a=rnd(0,TAU),r=Math.sqrt(rnd(r0*r0,r1*r1));return[Math.cos(a)*r,Math.sin(a)*r];}
 // Towering Canopy (area 0)
-for(let i=0;i<16;i++){const[x,z]=inArea(0,16,56);giantTree(x,z,rnd(20,40));}
+for(let i=0;i<16;i++){const[x,z]=inArea(0,16,56);dryTree(x,z,rnd(20,40));}
+// each tree takes the roomiest of 40 spots in its layer, so the crowns of a layer make one floor
+ownDice(CANSEED,()=>[0,1,2,1,2,0,1,2,1,2,0,1,2,1,2,0,1].forEach(k=>{let b=null,bd=0;for(let i=0;i<40;i++){const[x,z]=inArea(0,16,57,-.02);if(canLay(x,z)!==k||hospOn(x,z,12.5))continue;let d=Math.min(12,...TREES.filter(t=>t.r>1).map(t=>Math.hypot(t.x-x,t.z-z)));if(d>7.5&&d<11&&TREES.some(t=>t.lay===k))d+=2;if(d>bd){bd=d;b=[x,z];}}if(b&&bd>7)giantTree(b[0],b[1],LAYH[k]+rnd(-.6,.6),k);}));
 for(let i=0;i<60;i++){const[x,z]=inArea(0,12,58);fern(x,z);}
 for(let i=0;i<40;i++){const[x,z]=inArea(0,12,58);shrub(x,z);}
 // Glowshroom Grove (area 1)
@@ -2941,7 +2954,7 @@ function streamDip(x,z){const cx=Math.floor(x/4),cz=Math.floor(z/4);let dip=0;fo
 {const RK=(x,z,c,s=rnd(.3,1.1))=>inst(ICO,LITF,[x,s*.2,z],[s,s*.65,s],[rnd(0,3),rnd(0,3),0],pick(c));
  const stone=[0x8a8474,0x7a7464],lava=[0x4a4240,0x5a504a,0x3a3432],sand=[0xd9c08a,0xcbb07a,0xa89878],cave=[0x6a6478,0x5a5468,0x7a7488];
  const GROW=[
-  (x,z,r)=>r<.05?giantTree(x,z,rnd(18,32)):r<.4?fern(x,z):r<.75?shrub(x,z):r<.85?colorTree(x,z):RK(x,z,stone),
+  (x,z,r)=>r<.05?(dryTree(x,z,rnd(18,32)),ownDice(Math.round(x*97+z*31),()=>giantTree(x,z,LAYH[canLay(x,z)],canLay(x,z)))):r<.4?fern(x,z):r<.75?shrub(x,z):r<.85?colorTree(x,z):RK(x,z,stone),
   (x,z,r)=>r<.2?mushroom(x,z,rnd(1.6,6),rnd(1,3)):r<.75?tinyShroom(x,z):r<.9?moss(x,z):RK(x,z,stone),
   (x,z,r)=>r<.25?colorTree(x,z):r<.4?spiralPlant(x,z):r<.7?glowFlower(x,z):r<.85?fern(x,z):shrub(x,z),
   (x,z,r)=>r<.45?shrub(x,z,rnd(1,1.7)):r<.55?spiralPlant(x,z):r<.83?glowFlower(x,z):r<.93?colorTree(x,z):RK(x,z,stone),
@@ -3148,6 +3161,21 @@ function rockWalk(x0,z0,dt){const xr=renderer.xr.isPresenting,p=rig.position,h=p
     if(x!==h.x||z!==h.z){o=rockSee(x,z,y,up,skip);if((o.b||o.c>-90&&!xr)&&(x!==x0||z!==z0)||!meOK(x,z)){x=x0;z=z0;}p.x+=x-h.x;p.z+=z-h.z;}}
   if(go||RK.on||!xr){const o=rockSee(x,z,p.y,up);RK.f=o.f;if(xr&&go&&o.c>-90)RK.f=Math.max(o.c,o.f);}
   RK.was=RK.on;RK.on=RK.f>standY(x,z)+.02;RK.lx=x;RK.lz=z;}
+/* Two broad branches wind up around a crown from one canopy layer to the next. {c: the tree it leads to, a0, dir, n: angle, y0, y1} ; rampAt gives the floor */
+const rampR=(q,t)=>q.R-3.2*smooth((t-.8)/.2),rampY=(q,t)=>q.y0+(q.y1-q.y0)*t;
+function rampAt(x,z,y){let b=-99;for(const q of RAMPS){const dx=x-q.c.x,dz=z-q.c.z,d=Math.hypot(dx,dz);if(d>q.R+2)continue;const t=((((Math.atan2(dz,dx)-q.a0)*q.dir)%TAU+TAU)%TAU)/q.n;if(t>1||Math.abs(d-rampR(q,t))>1.45)continue;const h=rampY(q,t);if(h<=y+.75&&h>b)b=h;}return b;}
+{const G=TREES.filter(t=>t.lay!==undefined&&Math.hypot(t.x,t.z)<62),fl=(k,x,z)=>Math.max(-99,...G.filter(t=>t.lay===k&&Math.hypot(t.x-x,t.z-z)<11).map(t=>exLeafAt(t,x,z)));
+ for(const[lo,hi]of[[0,1],[1,2]]){let b=null;for(const c of G)if(c.lay===hi){const R=Math.max(...c.leaf.map(l=>Math.hypot(l[0]-c.x,l[2]-c.z)+Math.min(l[3],l[5])))+.4,n=20/R;
+   for(let i=0;i<36;i++)for(const dir of[1,-1]){const q={c,R,a0:i/36*TAU,dir,n,y0:0,y1:0},P=t=>{const a=q.a0+dir*n*t,r=rampR(q,t);return[c.x+Math.cos(a)*r,c.z+Math.sin(a)*r];};q.y0=fl(lo,...P(0));if(q.y0<0||fl(lo,...P(.06))<0)continue;q.y1=exLeafAt(c,...P(1));if(q.y1<0)continue;
+     let s=0;for(let k=0;k<=20;k++){const t=k/20,[x,z]=P(t),y=rampY(q,t);if(hospD(x,z)<12)s+=9;for(const o of G){const d=Math.hypot(o.x-x,o.z-z);if(o!==c&&d<3.4&&exTop(o)>y-.5)s+=8;if(o!==c&&t<.93&&d<11.5&&y+2.2>LAYH[o.lay]-1.6&&y<LAYH[o.lay]-.2&&(o.lay===hi||t>.12))s+=exLeafAt(o,x,z)>0?1:0;}}
+     if(!b||s<b.s)b={s,q};}}
+  if(!b||b.s>7)continue;const q=b.q;RAMPS.push(q);KEEP=true;
+  // the branch itself: mossy on top, bark below, and little lights along both edges
+  const N=26,top=[],und=[],ti=[],ui=[];for(let i=0;i<=N;i++){const t=i/N,a=q.a0+q.dir*q.n*t,r=rampR(q,t),y=rampY(q,t),w=1.3+.12*Math.sin(i*1.9),X=k=>[q.c.x+Math.cos(a)*(r+k),q.c.z+Math.sin(a)*(r+k)],e=(A,k,h)=>{const[x,z]=X(k);A.push(x,y+h,z);};
+   e(top,-w,-.1);e(top,0,.04);e(top,w,-.1);e(und,-w,-.1);e(und,0,-.75);e(und,w,-.1);if(i){const u=(i-1)*3,v=i*3;for(let k=0;k<2;k++){ti.push(u+k,v+k,u+k+1,u+k+1,v+k,v+k+1);ui.push(u+k,v+k,u+k+1,u+k+1,v+k,v+k+1);}}
+   if(i%3===1)for(const k of[-1,1]){const[x,z]=X(k*(w-.05));inst(LOWS,GLOW,[x,y+.02,z],.13,null,GLOWC[(i+k+1)%6]);}}
+  q.m=[[top,ti,0x6fae4a],[und,ui,0x8a6040]].map(([P,I,c])=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();if(g.attributes.normal.getY(1)*(c===0x6fae4a?1:-1)<0){for(let i=0;i<I.length;i+=3){const s=I[i];I[i]=I[i+1];I[i+1]=s;}g.setIndex(I);g.computeVertexNormals();}
+    const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:.95,emissive:c,emissiveIntensity:0,side:THREE.DoubleSide}));if(c===0x6fae4a){m.material.userData.gl=[.04,.34];}else m.material.userData.gl=[.22,.12];glowMats.push(m.material);scene.add(m);return m;});KEEP=false;}}
 flush();
 // floating spores / fireflies
 const spores=(()=>{const n=600,p=new Float32Array(n*3),c=new Float32Array(n*3),col=new THREE.Color();
@@ -3588,7 +3616,7 @@ function spawnWild(noct,region='main',force){let A,ai=Math.floor(Math.random()*5
   else if(region==='stream'){const P=SPATH,i0=Math.floor(rnd(2,P.length-3));x=P[i0].x;z=P[i0].z;home={x,z,r:9999};lvl=16+Math.floor(rnd(0,15));}
   else if(region==='river'){const q=runAt(sch.R,sch.s);x=q.x;z=q.z;home={x,z,r:9999};lvl=sch.lvl+Math.floor(rnd(0,4));}
   else if(region==='cham'){let b=-1;x=z=0;const n=wild.filter(w=>w.region==='cham').length;for(let i=0;i<60;i++){let q;if(!started&&!n){const e=rnd(0,TAU),d=rnd(20,46);q=V(Math.cos(e)*d,0,Math.sin(e)*d);}else q=TOUR[Math.floor(Math.random()*TOUR.length)]();if(!giantRoom(q.x,q.z)||!chamOK(q.x,q.z)||Math.hypot(q.x-pp.x,q.z-pp.z)<16)continue;const d=Math.min(150,...wild.filter(w=>w.region==='cham').map(w=>Math.hypot(w.g.position.x-q.x,w.g.position.z-q.z)));if(d>b){b=d;x=q.x;z=q.z;}}if(b<0)return null;home={x,z,r:14};lvl=8+Math.floor(rnd(0,26));}
-  else if(region==='canopy'){const F=howlFree(),L=F.filter(t=>Math.hypot(t.x-pp.x,t.z-pp.z)>22),us=wild.filter(w=>w.region==='canopy');let b=-1;for(let i=0;i<7;i++){const t=pick(L.length?L:F),d=Math.min(60,...us.map(w=>Math.hypot(w.tr.x-t.x,w.tr.z-t.z)));if(d>b){b=d;ktree=t;}}x=ktree.x;z=ktree.z;home={x,z,r:70};lvl=10+Math.floor(rnd(0,26));}
+  else if(region==='canopy'){const F=howlFree(),L=F.filter(t=>Math.hypot(t.x-pp.x,t.z-pp.z)>22),us=wild.filter(w=>w.region==='canopy');let b=-1;for(let i=0;i<7;i++){const t=pick(L.length?L:F),d=Math.min(60,...us.map(w=>Math.hypot(w.tr.x-t.x,w.tr.z-t.z)))-22*us.filter(w=>w.tr.lay===t.lay).length;if(d>b||!ktree){b=d;ktree=t;}}x=ktree.x;z=ktree.z;home={x,z,r:70};lvl=10+Math.floor(rnd(0,26));}
   else if(region==='tree'){x=ktree.x;z=ktree.z;home={x,z,r:13};lvl=8+Math.floor(rnd(0,24));}
   else if(region==='hang'){const ts=TREES.filter(t=>t.r>1&&Math.hypot(t.x,t.z)<58&&areaAt(t.x,t.z)===0),t=pick(ts),a=rnd(0,TAU),rr=rnd(1.8,3.4);x=t.x+Math.cos(a)*rr;z=t.z+Math.sin(a)*rr;home={x:t.x,z:t.z,r:5,ay:t.y+t.top/.42-1.8};lvl=14+Math.floor(rnd(0,18));}
   else if(region==='tundra'){const q=tunSpot(key);x=q.x;z=q.z;home=q.home;lvl=20+Math.floor(rnd(0,21));force=0;}
@@ -5031,7 +5059,7 @@ function makeCrater(){if(CRATER)return CRATER;const c=craterSpot(),g=new THREE.G
   // clear trees, shrubs and plants around the impact
   scene.traverse(o=>{if(!o.isInstancedMesh)return;const m4=new THREE.Matrix4(),p=V(),z=new THREE.Matrix4().makeScale(0,0,0);let ch=false;for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);p.setFromMatrixPosition(m4);if(Math.hypot(p.x-c.x,p.z-c.z)<11.5){o.setMatrixAt(i,z);ch=true;}}if(ch)o.instanceMatrix.needsUpdate=true;});
   for(let i=TREES.length-1;i>=0;i--)if(Math.hypot(TREES[i].x-c.x,TREES[i].z-c.z)<11.5)TREES.splice(i,1);
-  for(const l of[CLX,exTrees])for(let i=l.length-1;i>=0;i--)if(Math.hypot(l[i].x-c.x,l[i].z-c.z)<11.5)l.splice(i,1);for(const l of[ROCKS,POSTS])for(let i=l.length-1;i>=0;i--)if(Math.hypot(l[i].x-c.x,l[i].z-c.z)<11.5)l.splice(i,1);RKG=TRUNKS=CROWNS=WALKB=null;EX.nx=1e9;
+  for(const l of[CLX,exTrees])for(let i=l.length-1;i>=0;i--)if(Math.hypot(l[i].x-c.x,l[i].z-c.z)<11.5)l.splice(i,1);for(const l of[ROCKS,POSTS])for(let i=l.length-1;i>=0;i--)if(Math.hypot(l[i].x-c.x,l[i].z-c.z)<11.5)l.splice(i,1);RKG=TRUNKS=CROWNS=WALKB=null;EX.nx=1e9;for(let i=RAMPS.length-1;i>=0;i--)if(Math.hypot(RAMPS[i].c.x-c.x,RAMPS[i].c.z-c.z)<11.5){RAMPS[i].m.forEach(m=>scene.remove(m));RAMPS.splice(i,1);}
   // scorched ground that hugs the terrain
   const rg=new THREE.RingGeometry(0,13,48,10);rg.rotateX(-Math.PI/2);const pa=rg.attributes.position,col=new Float32Array(pa.count*4);
   for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i),d=Math.hypot(x,z);pa.setY(i,heightAt(c.x+x,c.z+z)-c.y+.07-(d<6?(6-d)*.12:0));
@@ -6438,7 +6466,7 @@ const trR=(t,y)=>t.ban?t.r:t.r*(1-.5*clampN((y-t.y)/(exTop(t)-t.y),0,1));
 // how high the leaves carry you here (only from above), or -99
 function exLeaf(x,z,y){let b=-99;for(const t of EX.near){if(Math.hypot(t.x-x,t.z-z)>t.R)continue;if(t.leaf)for(const l of t.leaf){const a=(x-l[0])/l[3],c=(z-l[2])/l[5],q=a*a+c*c;if(q>=.92)continue;const h=l[1]+l[4]*Math.sqrt(1-q)*.93;if(h<=y+.75&&h>b)b=h;}
     else if(!t.ban&&Math.hypot(t.x-x,t.z-z)<.7){const h=exTop(t);if(h<=y+.6&&h>b)b=h;}}return b;}
-function exFloor(x,z,y,leafy){let f=exTerr(x,z,y);EX.leaf=null;if(EX.cave)return f;for(const s of exSol(x,z))if(s[1]<=y+.05+exStep(s,EX.H||0)&&s[1]>f)f=s[1];const b=banY(x,z,y);if(b!==null&&b<=y+.75&&b>f)f=b;if(leafy){const l=exLeaf(x,z,y);if(l>f){f=l;EX.leaf=true;}}return f;}
+function exFloor(x,z,y,leafy){let f=exTerr(x,z,y);EX.leaf=null;if(EX.cave)return f;for(const s of exSol(x,z))if(s[1]<=y+.05+exStep(s,EX.H||0)&&s[1]>f)f=s[1];const b=banY(x,z,y);if(b!==null&&b<=y+.75&&b>f)f=b;if(leafy){const l=Math.max(exLeaf(x,z,y),RAMPS.length?rampAt(x,z,y):-99);if(l>f){f=l;EX.leaf=true;}}return f;}
 function exCeil(x,z,y,H){if(EX.cave)return caveY(x,z)+Math.max(3.5,H+.15);let c=95+H;for(const s of exSol(x,z))if(!s[2]&&s[0]>=y+H*.4&&s[0]<c)c=s[0];if(EX.dive&&tunIce(x,z)&&y<TWL-.25)c=Math.min(c,TWL-.35);return c;}
 // may a critter with its feet at y be here? It can step .7 up; steeper ground than about 60 degrees stops it
 function exFree(x,z,y,H,d){if(outD(x,z)>-.8)return false;if(EX.cave)return caveOK(x,z,.35)||x>-78&&x<-70&&Math.abs(z)<2.4;const up=exTerr(x,z,y)-y;if(up>.7&&up>d*1.8&&!(EX.wet&&up<H*.6+.6))return false;for(const s of exSol(x,z))if(s[1]>y+exStep(s,H)&&s[0]<y+H*.85)return false;return true;}
@@ -6533,10 +6561,10 @@ function exHop(P,dt){const h=EX.hop,p=P.g.position,m=P.mo;h.t+=dt/h.T;const k=Ma
    Long vines hang from ropes of vine between the crowns of the giant trees. V = {x, y, z: where it hangs; L: length; a: how far it swings, toward (dx, dz)} */
 const VINES=(()=>{const list=[],ropes=[],G2=exTrees.filter(t=>t.r>1&&t.leaf&&t.leaf.length),H=t=>exTop(t),pr=[];let sd=7;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
   for(let i=0;i<G2.length;i++)for(let j=i+1;j<G2.length;j++){const d=Math.hypot(G2[i].x-G2[j].x,G2[i].z-G2[j].z);if(d>6&&d<31)pr.push([d,G2[i],G2[j]]);}pr.sort((a,b)=>a[0]-b[0]);const cnt=new Map();
-  for(const[d,A,B]of pr){if(ropes.length>=42)break;if((cnt.get(A)||0)>3||(cnt.get(B)||0)>3)continue;let bad=false;for(let k=0;k<=1.001;k+=.05){const x=A.x+(B.x-A.x)*k,z=A.z+(B.z-A.z)*k;if(hospD(x,z)<11||gymOn(x,z,2)||Math.hypot(x-BX,z-BZ)<BCR+1)bad=true;}
+  for(const[d,A,B]of pr){if(ropes.length>=36)break;if((cnt.get(A)||0)>3||(cnt.get(B)||0)>3)continue;let bad=false;for(let k=0;k<=1.001;k+=.05){const x=A.x+(B.x-A.x)*k,z=A.z+(B.z-A.z)*k;if(hospD(x,z)<11||gymOn(x,z,2)||Math.hypot(x-BX,z-BZ)<BCR+1)bad=true;}
     if(bad||G2.some(t=>t!==A&&t!==B&&segD(t.x,t.z,A.x,A.z,B.x,B.z)<2.6)||ropes.some(r=>{const o=(p,q,s)=>(q.x-p.x)*(s.z-p.z)-(q.z-p.z)*(s.x-p.x);return r.A!==A&&r.A!==B&&r.B!==A&&r.B!==B&&o(A,B,r.A)*o(A,B,r.B)<0&&o(r.A,r.B,A)*o(r.A,r.B,B)<0;}))continue;
-    cnt.set(A,(cnt.get(A)||0)+1);cnt.set(B,(cnt.get(B)||0)+1);const y=Math.min(H(A),H(B))-5.2,sag=.5+d*.035,P=[],at=k=>[A.x+(B.x-A.x)*k,y-sag*4*k*(1-k),A.z+(B.z-A.z)*k],n=Math.max(5,Math.round(d/2.4));for(let i=0;i<=n;i++)P.push(at(i/n));ropes.push({A,B,P});
-    const m=Math.max(1,Math.round((d-5)/4.6)),long=ropes.length%2?Math.floor(m/2):-1;for(let i=0;i<=m;i++){const k=m?(2.6+(d-5.2)*i/m)/d:.5,q=at(k),g=heightAt(q[0],q[2]);list.push({x:q[0],y:q[1],z:q[2],L:i===long?q[1]-g-2.1:4.6+R()*1.6,a:0,o:0,dx:(B.x-A.x)/d,dz:(B.z-A.z)/d,ph:R()*6,rot:R()*6});}}
+    cnt.set(A,(cnt.get(A)||0)+1);cnt.set(B,(cnt.get(B)||0)+1);const y=Math.min(H(A),H(B))-3.4,sag=.5+d*.035,P=[],at=k=>[A.x+(B.x-A.x)*k,y-sag*4*k*(1-k),A.z+(B.z-A.z)*k],n=Math.max(5,Math.round(d/2.4));for(let i=0;i<=n;i++)P.push(at(i/n));ropes.push({A,B,P});
+    const m=Math.max(1,Math.round((d-5)/4.6)),long=ropes.length%2?Math.floor(m/2):-1;for(let i=0;i<=m;i++){const k=m?(2.6+(d-5.2)*i/m)/d:.5,q=at(k),fl=Math.max(-99,...G2.filter(t=>exTop(t)<q[1]&&Math.hypot(t.x-q[0],t.z-q[2])<t.R).map(t=>exLeafAt(t,q[0],q[2]))),g=Math.max(heightAt(q[0],q[2]),fl),L=Math.min(q[1]-g-(fl>0?.9:2.1),i===long?99:4.6+R()*1.6);if(L<3.9)continue;list.push({x:q[0],y:q[1],z:q[2],L,a:0,o:0,dx:(B.x-A.x)/d,dz:(B.z-A.z)/d,ph:R()*6,rot:R()*6});}}
   // the ropes: one thin four-sided tube each, all in one mesh
   const pos=[],nor=[],ix=[],sd4=4,vv=V();for(const r of ropes){const b=pos.length/3,P=r.P,ux=P[P.length-1][0]-P[0][0],uz=P[P.length-1][2]-P[0][2],l=Math.hypot(ux,uz),sx=-uz/l,sz=ux/l;P.forEach((q,i)=>{for(let k=0;k<sd4;k++){const a=k/sd4*TAU,c=Math.cos(a),s=Math.sin(a),w=.11;pos.push(q[0]+sx*c*w,q[1]+s*w,q[2]+sz*c*w);nor.push(sx*c,s,sz*c);if(i){const u=b+(i-1)*sd4,v=b+i*sd4,k2=(k+1)%sd4;ix.push(u+k,v+k,u+k2,u+k2,v+k,v+k2);}}});}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setIndex(ix);const rm=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x4a7a34,roughness:.9,side:THREE.DoubleSide}));scene.add(rm);
@@ -6612,7 +6640,7 @@ function exSky(dt){const hi=EX.act?clampN((rig.position.y-exTerr(rig.position.x,
 const exIce=(()=>{const g=new THREE.Group(),mt=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,side:THREE.BackSide,depthWrite:false}),a=new THREE.Mesh(new THREE.CircleGeometry(1,48).rotateX(-Math.PI/2),mt(0xbfe6f5,.8));a.material.map=streamTex;a.scale.set(TLA*1.06,1,TLB*1.06);a.position.set(TLX,TWL-.12,TLZ);g.add(a);for(const[x,z,r]of HOLES){const m=new THREE.Mesh(new THREE.CircleGeometry(r,24).rotateX(-Math.PI/2),mt(0xffffff,.75));m.position.set(x,TWL-.2,z);m.renderOrder=1;g.add(m);}g.visible=false;scene.add(g);return g;})();
 const exIceSee=c=>{exIce.visible=EX.act&&tunD(c.x,c.z)<TR&&c.y<TWL-.15&&tlD(c.x,c.z)<1.1;};
 /* ---------- the picture on a screen ---------- */
-function exCamOK(x,y,z){if(EX.cave)return caveOK(x,z,.85)||x>-80&&Math.abs(z)<2.4;if(y<exTerr(x,z,EX.camW?y:99)+.3)return false;for(const s of exSol(x,z))if(y>s[0]-.25&&y<s[1]+.25)return false;for(const t of EX.near)if(t.r&&y<exTop(t)&&Math.hypot(x-t.x,z-t.z)<trR(t,y)+.28)return false;return true;}
+function exCamOK(x,y,z){if(EX.cave)return caveOK(x,z,.85)||x>-80&&Math.abs(z)<2.4;if(y<exTerr(x,z,EX.camW?y:99)+.3)return false;for(const s of exSol(x,z))if(y>s[0]-.25&&y<s[1]+.25)return false;if(y>12&&RAMPS.length){const h=rampAt(x,z,y+1);if(h>y-.4)return false;}for(const t of EX.near)if(t.r&&y<exTop(t)&&Math.hypot(x-t.x,z-t.z)<trR(t,y)+.28)return false;return true;}
 // how far a look from v along o gets before leaves are in the way (1 = all clear)
 function exLeafWay(v,o,D){let lf=1;for(const t of EX.near){if(!t.leaf||Math.hypot(t.x-v.x,t.z-v.z)>t.R+D)continue;for(const l of t.leaf){const ax=(v.x-l[0])/l[3],ay=(v.y-l[1])/l[4],az=(v.z-l[2])/l[5],bx=o.x/l[3],by=o.y/l[4],bz=o.z/l[5],c=ax*ax+ay*ay+az*az-1.04;if(c<0){lf=Math.min(lf,.99);continue;}const A=bx*bx+by*by+bz*bz,B=ax*bx+ay*by+az*bz,q=B*B-A*c;if(q<=0||B>=0)continue;const k=(-B-Math.sqrt(q))/A;if(k<lf)lf=k;}}return lf;}
 function exView(dt){V3.k=1;tpCam.fov=camera.fov;tpCam.aspect=camera.aspect;tpCam.updateProjectionMatrix();const P=partner;if(!P)return;const S=partnerSize(dt),tv=Math.tan(camera.fov*DEG/2),th=tv*camera.aspect,p=P.g.position,big=bBig(S),up=clampN(BT.alt/12,0,1);
@@ -6624,7 +6652,7 @@ function exView(dt){V3.k=1;tpCam.fov=camera.fov;tpCam.aspect=camera.aspect;tpCam
   pitch=clampN(pitch,-1.25,.95);BT.ly=yaw;BT.lp=pitch;
   const D=clampN(Math.max(3.2,Math.max(S.w,S.l*.7)*(1.75+.35*big)/Math.min(th,1)+S.l*.4,S.h*.95/tv+S.l*.5)*(1+.18*up),3.2,EX.cave?9:16+5*big);BT.D+=(D-BT.D)*ease(2.5,dt);const cp=Math.cos(pitch),dir=V(-Math.sin(yaw)*cp,Math.sin(pitch),-Math.cos(yaw)*cp),o=dir.clone().multiplyScalar(-BT.D);o.y+=BT.D*tv*.22;EX.sd=(EX.sd||0)+((P.faceT>0&&P.face&&P.face.state==='roam'?1:0)-(EX.sd||0))*ease(2.5,dt);const sh=BT.D*Math.min(th,.9)*.3*EX.sd,sx=Math.cos(yaw)*sh,sz=-Math.sin(yaw)*sh;o.x+=sx;o.z+=sz; // a little to the side in a battle, so you see who you are up against
   const W=exWater(p.x,p.z);EX.camW=W!==null&&EX.wet&&p.y+S.h<W-.2;
-  let f=1;const n=Math.ceil(BT.D/.3);for(let i=1;i<=n;i++){const k=i/n;if(!exCamOK(v.x+o.x*k,v.y+o.y*k,v.z+o.z*k)){f=Math.max(.1,(i-1.3)/n);break;}}
+  if(!EX.cave&&p.y>9){const l=exLeaf(v.x+o.x,v.z+o.z,p.y+1.2);if(l>p.y-3)o.y=Math.max(o.y,l+.7-v.y);}let f=1;const n=Math.ceil(BT.D/.3);for(let i=1;i<=n;i++){const k=i/n;if(!exCamOK(v.x+o.x*k,v.y+o.y*k,v.z+o.z*k)){f=Math.max(.1,(i-1.3)/n);break;}}
   // leaves in the way are left out: the picture starts behind them (tpCam.near). Only a clump right next to the critter pulls it closer
   const lf=exLeafWay(v,o,BT.D);EX.cut=(EX.cut||0)+((lf<1?1:0)-(EX.cut||0))*ease(lf<1?20:5,dt);if(lf<.3)f=Math.min(f,Math.max(.4,lf/.3));
   BT.f+=(f-BT.f)*ease(f<BT.f?f<.33?14:7:2.2,dt);const c=tpCam.position.copy(v).addScaledVector(o,BT.f);c.y+=(1-BT.f)*BT.D*.12;
@@ -6636,7 +6664,7 @@ const _xo=V();
 function exVR(dt,cut){const P=partner;if(!P)return;const S=partnerSize(dt),h=camera.getWorldPosition(V()),a=rig.rotation.y+V3.home,s=Math.sin(a),c=Math.cos(a),p=P.g.position;let D=clampN(Math.max(3.4,S.w*1.9+S.l*.6,S.h*1.3+S.l*.5),3.4,10+4*bBig(S));const wd=exWater(p.x,p.z);EX.camW=wd!==null&&EX.wet&&p.y+S.h<wd-.6;
   if(EX.cave)D=Math.min(D,7);const y0=p.y+Math.min(S.h,5)*.7+.4+D*.12;let k=1;for(let i=1;i<=10;i++){const q=i/10;if(!exCamOK(p.x+s*D*q,y0,p.z+c*D*q)){k=Math.max(.25,(i-1)/10);break;}}
   {const f=exLeafWay(_bv.set(p.x,y0,p.z),_xo.set(s*D,0,c*D),D);if(f<1)k=Math.min(k,Math.max(3/D,Math.min(.9,f-.08)));}
-  const x=p.x+s*D*k,z=p.z+c*D*k;let y=Math.max(y0,exTerr(x,z,EX.camW?y0:Math.max(y0,p.y))+.9);if(wd!==null)y=EX.camW?Math.min(y,wd-.5):Math.max(y,wd+.5);if(EX.cave)y=Math.min(y,caveY(x,z)+2.9);const o=V(x-h.x,y-h.y,z-h.z),gap=o.distanceTo(V3.off);
+  const x=p.x+s*D*k,z=p.z+c*D*k;let y=Math.max(y0,exTerr(x,z,EX.camW?y0:Math.max(y0,p.y))+.9);if(!EX.cave&&p.y>9){const l=exLeaf(x,z,p.y+1.2);if(l>p.y-3)y=Math.max(y,l+1.1);}if(wd!==null)y=EX.camW?Math.min(y,wd-.5):Math.max(y,wd+.5);if(EX.cave)y=Math.min(y,caveY(x,z)+2.9);const o=V(x-h.x,y-h.y,z-h.z),gap=o.distanceTo(V3.off);
   if(P!==BT.vp){BT.vp=P;if(BT.vD&&Math.abs(D-BT.vD)>1.2)cut=true;BT.vD=D;}
   if(cut||BT.cut){V3.off.copy(o);V3.jump=BT.cut=false;EX.gap=0;bBlink();return;}
   EX.gap=gap>D+7||gap>6&&BT.gl<=0?EX.gap+dt:0;if(EX.gap>(gap>D+7?.12:.8)){EX.gap=0;V3.off.copy(o);bBlink();return;}
@@ -6648,7 +6676,9 @@ function exVR(dt,cut){const P=partner;if(!P)return;const S=partnerSize(dt),h=cam
    exMonkey, wvTo, wvTick: see the vines */
 const HOWLT=exTrees.filter(t=>t.r>1&&!t.ban&&t.leaf&&t.leaf.length&&VINES.ropes.some(r=>r.A===t||r.B===t)),HOWLC=HOWLT.reduce((a,t)=>{a.x+=t.x/HOWLT.length;a.z+=t.z/HOWLT.length;return a;},{x:0,z:0});
 // a place to sit on top of tree t, near its middle or on the side facing (x, z); null when there are no leaves
-function howlSpot(t,far=.62){let b=null;for(let i=0;i<14;i++){const a=rnd(0,TAU),r=rnd(.12,far)*t.R,x=t.x+Math.sin(a)*r,z=t.z+Math.cos(a)*r,y=exLeafAt(t,x,z);if(y<-90)continue;const s=y+rnd(0,4);if(!b||s>b.s)b={x,y,z,s};}return b&&V(b.x,b.y-.1,b.z);}
+const lower=(t,x,z)=>exTrees.some(o=>o.lay!==undefined&&o.lay<(t.lay??0)&&Math.hypot(o.x-x,o.z-z)<o.R&&exLeafAt(o,x,z)>0);
+function howlSpot(t,far=.8){let b=null;for(let i=0;i<14;i++){const a=rnd(0,TAU),r=rnd(.12,far)*t.R,x=t.x+Math.sin(a)*r,z=t.z+Math.cos(a)*r,y=exLeafAt(t,x,z);if(y<-90)continue;const s=y+rnd(0,4);if(!b||s>b.s)b={x,y,z,s};}
+  if(b)for(const o of exTrees)if(o!==t&&o.lay===t.lay&&o.lay!==undefined&&Math.hypot(o.x-b.x,o.z-b.z)<o.R)b.y=Math.max(b.y,exLeafAt(o,b.x,b.z));return b&&V(b.x,b.y-.1,b.z);}
 const howlTree=(x,z)=>HOWLT.reduce((b,t)=>{const d=Math.hypot(t.x-x,t.z-z);return!b||d<b[1]?[t,d]:b;},null)[0];
 // how low the leaves of tree t reach at (x, z)
 function howlUnder(t,x,z){let b=1e9;for(const l of t.leaf){const q=((x-l[0])/l[3])**2+((z-l[2])/l[5])**2;if(q<.8)b=Math.min(b,l[1]-l[4]*Math.sqrt(1-q)*.9);}return b;}
@@ -6660,29 +6690,30 @@ const howlTurn=(w,y,dt,k=3)=>{w.g.rotation.y=wrapA(w.g.rotation.y+wrapA(y-w.g.ro
 function howlLeave(w){if(w.vg)w.vg.held=false;w.vg=w.vh=null;w.cs=0;w.b.rotation.x=0;}
 // a vine another monkey is already leaping to is left alone
 const wvBusy=v=>wild.some(o=>o.vh&&o.vh.v===v);
-function howlHop(w,b,T){w.hst='hop';w.hp={a:w.g.position.clone(),b,t:0,T:T||clampN(w.g.position.distanceTo(b)/7.5,.45,1.7)};}
+function howlHop(w,b,T){w.hst='hop';w.jmp={a:w.g.position.clone(),b,t:0,T:T||clampN(w.g.position.distanceTo(b)/7.5,.45,1.7)};}
 const howlRustle=(p,n)=>{if(Math.hypot(p.x-camW.x,p.y-camW.y,p.z-camW.z)<45)exLeaves(p,n,pick([0xff8a2a,0x6ac04a,0xffc02a]));};
 // lets itself down on its own vine, on the side of the tree where you are
 function howlRope(w){howlLeave(w);const p=w.g.position,t=w.tr=howlTree(p.x,p.z),f=partner&&partner.faint<=0?partner.g.position:camW,D=Math.hypot(f.x-t.x,f.z-t.z),a0=Math.atan2(f.x-t.x,f.z-t.z);let b=null;
-  for(let i=0;i<13;i++){const a=a0+(i%2?1:-1)*Math.ceil(i/2)*.28,r=clampN(D-3.2,t.r+2,t.R*.72),x=t.x+Math.sin(a)*r,z=t.z+Math.cos(a)*r,u=howlUnder(t,x,z);if(u>1e8||u-surfaceAt(x,z)<6)continue;if(exTrees.some(o=>Math.hypot(o.x-x,o.z-z)<trR(o,o.y)+1.1))continue;b=V(x,u+.6,z);break;}
+  for(let j=0;j<26&&!b;j++){const i=j%13,a=a0+(i%2?1:-1)*Math.ceil(i/2)*.28,r=clampN(D-3.2,t.r+2,t.R*.72),x=t.x+Math.sin(a)*r,z=t.z+Math.cos(a)*r,u=howlUnder(t,x,z);if(u>1e8||u-surfaceAt(x,z)<6||j<13&&lower(t,x,z))continue;if(exTrees.some(o=>Math.hypot(o.x-x,o.z-z)<trR(o,o.y)+1.1))continue;b=V(x,u+.6,z);break;}
   if(!b)b=V(p.x,Math.min(p.y+2,howlUnder(t,p.x,p.z)+.6),p.z);w.an=b;w.hst='rope';w.ry=Math.min(p.y,b.y-1.5*w.g.scale.y);w.rk=0;w.ra=p.clone();w.rT=clampN(p.distanceTo(V(b.x,w.ry,b.z))/9,.3,1.1);w.ph=w.ph||0;howlRustle(p,8);}
 // after an orb broke open: back on the vine it was caught from
 function howlBack(w){const p=w.g.position;if(w.hst!=='rope'||!w.an)howlRope(w);w.rk=1;w.ry=clampN(surfaceAt(w.an.x,w.an.z)+1.7,0,w.an.y-1.5*w.g.scale.y);p.set(w.an.x,w.ry,w.an.z);}
 const howlFoe=w=>{const P=partner;if(!P||P.faint>0||P.evo)return null;const p=P.g.position,q=w.g.position;return Math.hypot(p.x-q.x,p.z-q.z)<26?P:null;};
 function howlStrike(w,P,dt){howlTurn(w,Math.atan2(P.g.position.x-w.g.position.x,P.g.position.z-w.g.position.z),dt,5);if(w.tired)return;w.atkCd-=dt;if(w.atkCd<=0){w.atkCd=rnd(2.4,3.4);const e=eff('leaf',SPECIES[P.key].type);shoot(w,P,'leaf',Math.round(WD(w)*(1+.2*(w.stage-1))*e*rnd(.8,1.2)),e,w.stage);}}
 function howlNow(w){w.hl=2.6;cry(w,'growl',.25);}
-function howlTick(w,dt){howlDo(w,dt);if(!w.hx)howlMix(w,dt,w.hst==='rope'&&w.rv>.35?24:w.hst==='hop'?9:11);}
+function howlTick(w,dt){howlDo(w,dt);{const k=EX.act&&rig.position.y>9?clampN(w.g.position.distanceTo(camW)/6.5,1,3.4):1;if(Math.abs(k-(w.lk||1))>.04||k===1&&w.lk>1){w.lk=k;w.label.s.scale.set(1.05/w.base*k,.29/w.base*k,1);w.label.s.position.y=w.h+(.2+.1*k)/w.base+.1+.1*(k-1)/w.base;}}if(!w.hx)howlMix(w,dt,w.hst==='rope'&&w.rv>.35?24:w.hst==='hop'?9:11);}
 function howlDo(w,dt){const p=w.g.position,S=w.g.scale.y,b=w.b,u=b.userData,P=howlFoe(w),run=w.flee>0;w.sh.visible=false;if(w.flash>0)w.flash-=dt;if(w.angry>0)w.angry-=dt;w.nap=false;
   const near=Math.hypot(camW.x-p.x,camW.z-p.z),upHere=P&&P.g.position.y>w.tr.y+w.tr.up-2,mad=w.angry>0&&P;
-  if(w.hst!=='rope'&&(w.tired&&!run||mad&&!upHere))howlRope(w);const st=w.hst;b.position.set(0,0,0);if(st!=='swing')b.rotation.set(0,0,0);w.segs[0].visible=false;
+  // up in the canopy with you: a tired one rests on the leaves in front of you instead of going down to the ground
+  const stay=upHere&&P===partner&&EX.act;if(w.hst!=='rope'&&(w.tired&&!run&&!stay||mad&&!upHere))howlRope(w);else if(w.tired&&!run&&stay&&(w.hst==='swing'||w.hst==='up')){howlLeave(w);w.hv=null;w.tr=howlTree(p.x,p.z);const s=howlSpot(w.tr);if(s)howlHop(w,s);else howlRope(w);}const st=w.hst;b.position.set(0,0,0);if(st!=='swing')b.rotation.set(0,0,0);w.segs[0].visible=false;
   // a howl now and then; the others answer
   if(!w.tired&&!mad&&st==='sit'){w.hw-=dt;if(w.hw<=0){w.hw=rnd(38,80);if(near<80){howlNow(w);for(const o of wild)if(o!==w&&o.region==='canopy'&&o.hst==='sit'&&o.hw>4&&Math.random()<.6)o.hw=rnd(1.2,3.6);}}}
-  if(st==='sit'){howlPose(u,'sit',w.t,b);
-    if(mad)howlStrike(w,P,dt);else{const d=p.distanceTo(camW);howlTurn(w,d<26&&w.t%23<12?Math.atan2(camW.x-p.x,camW.z-p.z):w.yw,dt,1.6);w.st-=dt;
+  if(st==='sit'){howlPose(u,'sit',w.t,b);if(w.tired&&!run)b.rotation.z=Math.sin(w.t*1.5)*.1;if(run)w.st=Math.min(w.st,.2);
+    if(mad)howlStrike(w,P,dt);else if(w.tired&&!run)howlTurn(w,Math.atan2(camW.x-p.x,camW.z-p.z),dt,2);else{const d=p.distanceTo(camW);howlTurn(w,d<26&&w.t%23<12?Math.atan2(camW.x-p.x,camW.z-p.z):w.yw,dt,1.6);w.st-=dt;
       if(w.st<=0&&!(w.hl>0)){w.st=rnd(5,15);howlLook(w);const q=Math.random();if(q<.3){const s=howlSpot(w.tr);if(s){w.hst='walk';w.ws=s;}}else{
           const L=VINES.list.filter(v=>!v.held&&!wvBusy(v)&&Math.hypot(v.x-w.tr.x,v.z-w.tr.z)<w.tr.R+3&&v.y<p.y+2);if(L.length){w.hst='swing';w.cs=5;w.vl=new Set();w.vm=5+Math.floor(Math.random()*8);w.vg=null;const far=v=>Math.hypot(v.x-p.x,v.z-p.z,(v.y-V_S-p.y)*1.3);L.sort((a,b)=>far(a)-far(b));const v=pick(L.slice(0,4));wvTo(w,v);w.vh.T=clampN(far(v)/9,.6,1.7);howlRustle(p,7);}}}}}
-  else if(st==='walk'){const dx=w.ws.x-p.x,dz=w.ws.z-p.z,d=Math.hypot(dx,dz),v=Math.min(d,1.15*dt);if(d>.05){p.x+=dx/d*v;p.z+=dz/d*v;}const y=exLeafAt(w.tr,p.x,p.z);if(y>-90)p.y+=(y-.1-p.y)*ease(7,dt);howlTurn(w,Math.atan2(dx,dz),dt,5);b.rotation.z=Math.sin(u.ph||0)*Math.min(.15,(u.gaitA||0)*.36);howlWalk(w,w.t);bob(w,true,dt);w.wt=(w.wt||0)+dt;if(d<.12||w.wt>14||mad){w.wt=0;w.hst='sit';if(y<-90){const s=howlSpot(w.tr);if(s)howlHop(w,s);}}}
-  else if(st==='hop'){const h=w.hp;h.t+=dt/h.T;const k=Math.min(1,h.t);p.lerpVectors(h.a,h.b,k*k*(3-2*k)*.4+k*.6);p.y+=Math.sin(k*Math.PI)*(.4+.05*h.a.distanceTo(h.b));howlTurn(w,Math.atan2(h.b.x-h.a.x,h.b.z-h.a.z),dt,8);howlPose(u,'leap',w.t,b);if(k>=1){w.hst='sit';w.st=rnd(5,15);howlLook(w);howlRustle(p,8);}}
+  else if(st==='walk'){const dx=w.ws.x-p.x,dz=w.ws.z-p.z,d=Math.hypot(dx,dz),v=Math.min(d,1.15*dt);if(d>.05){p.x+=dx/d*v;p.z+=dz/d*v;}const y=exLeafAt(w.tr,p.x,p.z);if(y>-90)p.y+=(y-.1-p.y)*ease(7,dt);howlTurn(w,Math.atan2(dx,dz),dt,5);b.rotation.z=Math.sin(u.ph||0)*Math.min(.15,(u.gaitA||0)*.36);howlWalk(w,w.t);bob(w,true,dt);w.wt=(w.wt||0)+dt;if(d<.12||w.wt>14||mad||w.tired){w.wt=0;w.hst='sit';if(y<-90){const s=howlSpot(w.tr);if(s)howlHop(w,s);}}}
+  else if(st==='hop'){const h=w.jmp;h.t+=dt/h.T;const k=Math.min(1,h.t);p.lerpVectors(h.a,h.b,k*k*(3-2*k)*.4+k*.6);p.y+=Math.sin(k*Math.PI)*(.4+.05*h.a.distanceTo(h.b));howlTurn(w,Math.atan2(h.b.x-h.a.x,h.b.z-h.a.z),dt,8);howlPose(u,'leap',w.t,b);if(k>=1){w.hst='sit';w.st=rnd(5,15);howlLook(w);howlRustle(p,8);}}
   else if(st==='swing'){const p0=_hw.copy(p),g0=w.vg;wvTick(w,dt);const v=w.vg,f=w.vh;
     if(w.cs===5){if(v&&v!==g0)w.hh=1-(w.hh||0); // the hand that reached out now holds
       if(v){const d=Math.atan2(v.dx,v.dz);howlTurn(w,d,dt,7);b.rotation.set(-v.a*Math.cos(d-w.g.rotation.y),0,0);}else b.rotation.set(f&&f.tree?-.1:.12,0,0);
@@ -6693,7 +6724,7 @@ function howlDo(w,dt){const p=w.g.position,S=w.g.scale.y,b=w.b,u=b.userData,P=ho
     else if(w.cs===4){w.cs=0;w.hv=null;w.tr=w.tree;w.hst='up';w.kf=Math.atan2(p.x-w.tr.x,p.z-w.tr.z);w.cy=p.y;}else{w.hv=null;howlLeave(w);w.tr=howlTree(p.x,p.z);const s=howlSpot(w.tr);if(s)howlHop(w,s);}}
   else if(st==='up'){const t=w.tr;w.cy+=(u.mk?u.mk.c.w:2.1)*dt;const R=u.mk?mkSpot(w,t,w.cy):trR(t,w.cy+.6*S)+.17*S;p.set(t.x+Math.sin(w.kf)*R,w.cy,t.z+Math.cos(w.kf)*R);howlTurn(w,w.kf+Math.PI,dt,9);if(u.mk)mkClimb(w,t,dt);else howlPose(u,'climb',w.t,b);if(w.cy>t.y+t.up+.8){const s=howlSpot(t);howlRustle(p,8);if(s)howlHop(w,s);else w.cy=t.y+t.up;}}
   else{const A=w.an,top=A.y-1.5*S,lo=Math.min(top,surfaceAt(A.x,A.z)+1.75);w.ph+=dt;let ty=top,v=2.6;
-    if(run){v=.62*FLEE.pace[MODE];}else if(w.tired){ty=lo-.35;v=6;}else if(mad){ty=clampN(P.g.position.y+(P.g.position.y>lo?.4:0),lo,top);v=7;}
+    if(run){v=.62*FLEE.pace[MODE];}else if(w.tired){ty=EX.act&&P&&P.g.position.y>lo+4?clampN(P.g.position.y+.3,lo,top):lo-.35;v=6;}else if(mad){ty=clampN(P.g.position.y+(P.g.position.y>lo?.4:0),lo,top);v=7;}
     if(w.rk<1){w.rk=Math.min(1,w.rk+dt/w.rT);const k=w.rk,e=k*k*(3-2*k);p.set(w.ra.x+(A.x-w.ra.x)*e,w.ra.y+(w.ry-w.ra.y)*k*k,w.ra.z+(A.z-w.ra.z)*e);if(k>=1)howlRustle(A,10);}
     else{const d=ty-w.ry;w.rv=(w.rv||0)+(clampN(d*2.6,-v,v)-(w.rv||0))*ease(6,dt);w.ry+=w.rv*dt;const L=A.y-w.ry,s=Math.min(.5,.12+L*.018)*(mad||w.tired?1:.6);p.set(A.x+Math.sin(w.ph*1.15)*s,w.ry,A.z+Math.cos(w.ph*.83)*s*.8);}
     const mv=w.rk>=1&&Math.abs(w.rv||0)>.35;if(mv&&w.rv>0)howlRopeUp(u,b,w.ry/S);else howlPose(u,'hang',w.t,b,mv?0:mad?1:0);if(w.tired)b.rotation.z=Math.sin(w.t*1.5)*.1;
@@ -6742,7 +6773,7 @@ function howlPose(u,how,t,b,x=0){const A=u.arms,F=u.fore,H=u.paws,K=u.knees,arm=
 function howlAnim(o,dt,u,m){if(o===partner&&!o.evo&&!(o.faint>0)&&!isIntro()){o.hw=(o.hw??rnd(8,16))-dt;if(o.hw<=0){o.hw=rnd(24,48);if(m.spd<.3&&!(o.faceT>0))o.hl=2.2;}}
   if(o.hl>0)o.hl-=dt;const k=o.hl>0?Math.min(1,o.hl*2.5)*Math.min(1,.4+.6*Math.abs(Math.sin(o.hl*3.6))):0;u.hk=(u.hk||0)+(k-(u.hk||0))*ease(9,dt);const h=u.hk,q=1+.05*Math.sin(m.br)+h*.55;u.pouch.scale.set(q,1+h*.4,q);u.pouch.position.z=(u.pz??(u.pz=u.pouch.position.z))+h*.03;m.mv.uH.value.y-=.62*h*m.ld/.42;}
 // the same when you play as one: the body hangs from the hand that holds (P.ho = how far it is moved for that; it melts away afterwards)
-function howlRide(P,dt){{const u=P.b.userData;if(u.hq&&u.mk.on>0)u.hj.forEach((g,i)=>u.hq[i].copy(g.quaternion));}const p=P.g.position,b=P.b,o=P.ho||(P.ho=V()),q=P.hp0;if(q&&dt>0){P.hv=(P.hv||V()).copy(p).sub(q).divideScalar(dt);if(P.hv.length()>14)P.hv.setLength(14);q.copy(p);}else P.hp0=p.clone();
+function howlRide(P,dt){{const u=P.b.userData;if(u.hq&&u.mk.on>0)u.hj.forEach((g,i)=>u.hq[i].copy(g.quaternion));}const p=P.g.position,b=P.b,o=P.ho||(P.ho=V()),q=P.hpv;if(q&&dt>0){P.hv=(P.hv||V()).copy(p).sub(q).divideScalar(dt);if(P.hv.length()>14)P.hv.setLength(14);q.copy(p);}else P.hpv=p.clone();
   if(EX.st==='swing'||EX.st==='hop')return;P.hvn=null;if(o.lengthSq()>1e-5){o.multiplyScalar(1-ease(9,dt));if(EX.st==='climb')o.set(0,0,0);b.position.x=o.x;b.position.y+=o.y;b.position.z+=o.z;P.hox=1;}else if(P.hox){P.hox=0;if(EX.st!=='climb')b.position.x=0;}}
 function howlPlay(P,dt){const b=P.b,u=b.userData,g=P.g,v=EX.st==='swing'?EX.vn:null,h=v?null:EX.hop,o=P.ho;if(v&&v!==P.hvn){P.hvn=v;P.hh=1-(P.hh||0);}const H=P.hh||0;let a=0;
   if(v){a=v.a*(Math.cos(g.rotation.y)*v.dz+Math.sin(g.rotation.y)*v.dx);b.rotation.set(-a,0,0);}else b.rotation.set(.1,0,0);
