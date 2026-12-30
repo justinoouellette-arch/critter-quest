@@ -60,7 +60,7 @@ h2{font-size:22px;margin:0 0 10px}
     <h2>Pick your first partner</h2>
     <div id="starters"></div>
     <h2>Pick a mode</h2>
-    <div id="modes"><button class="md on" data-m="easy"><b>Easy</b><small>Relaxed play. Wild critters hit gently.</small></button><button class="md" data-m="medium"><b>Medium</b><small>Wild critters hit harder as they level up, so visit Nurse Sandy often.</small></button><button class="md" data-m="hard"><b>Hard</b><small>Medium rules, plus only 30 Catch Orbs. Find more hidden around the map, and get 20 more every 5 days.</small></button></div>
+    <div id="modes"><button class="md on" data-m="easy"><b>Easy</b><small>Relaxed play. Wild critters hit gently.</small></button><button class="md" data-m="medium"><b>Medium</b><small>Wild critters hit harder as they level up, so visit Nurse Sandy often.</small></button><button class="md" data-m="hard"><b>Hard</b><small>Medium rules, plus evolved and mythic critters are much tougher and you have only 30 Catch Orbs. Find more hidden around the map, and get 20 more every 5 days.</small></button></div>
     <style>#modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}.md{background:#f0f7fa;border:3px solid transparent;border-radius:20px;padding:12px 10px;display:grid;gap:4px;text-align:left;color:var(--ink)}.md b{font-size:20px}.md small{font-size:13px;line-height:1.35}.md.on{border-color:var(--sun);background:#fff7d6}.md[data-m=medium] b{color:#d9730d}.md[data-m=hard] b{color:#c0392b}@media(max-width:640px){#modes{grid-template-columns:1fr}}#orbInfo{font-size:14px;font-weight:800;color:#7a3fd0}#hospInfo{font-size:14px;font-weight:800;color:#d6336c}#hospInfo:empty{display:none}</style>
     <div class="btns"><button class="big" id="playBtn">Start a new adventure</button><button class="big alt" id="contBtn" hidden></button><button class="big alt" id="netStart">Play together online</button><button class="big alt" id="meetBtn">Meet the Professor</button><span id="vrSlot"></span></div>
     <details class="code"><summary>Have a save code from another device?</summary><textarea id="startCode" aria-label="Save code" placeholder="Paste your save code here"></textarea><button class="big alt" id="startLoad">Load and play</button> <span id="startNote" role="status"></span></details>
@@ -3099,7 +3099,7 @@ try{if(saved){if(Array.isArray(saved.team)){saved.team=saved.team.filter(m=>m&&S
 let GM=null,GYMW={},RVW={}; // the match that is being played, and how often each top trainer was beaten
 const away=m=>m.hosp>0||!!(GM&&GM.out.has(m)),firstFree=()=>team.findIndex(m=>!away(m));
 function fixHosp(T){for(const m of T){if(m.hosp!==1&&m.hosp!==2)delete m.hosp;if(!m.hosp&&m.timeout>0)m.hosp=2;m.timeout=m.hosp===2?Math.min(HEAL_T,Math.max(0,+m.timeout||0)):0;}}
-let MODE='easy',pickMode='easy',ORBS=100,orbClock=0,bossState=null;const HARD_ORBS=30,CYCLE=300,ORB_BONUS_T=5*CYCLE,MODE_NAME={easy:'Easy',medium:'Medium',hard:'Hard'};
+let MODE='easy',pickMode='easy',ORBS=100,orbClock=0,bossState=null;const HARD_HP={evolved:4,mythic:8,boss:4},HARD_ORBS=30,CYCLE=300,ORB_BONUS_T=5*CYCLE,MODE_NAME={easy:'Easy',medium:'Medium',hard:'Hard'};
 const WD=(w,k=.17)=>MODE==='easy'?3+w.lvl*k:5+w.lvl*k*2.4;
 // secret badges in a save: areas visited, and when and where each badge was earned
 const packB=()=>({seen:[...SEEN],badges:BADGES,gym:GYMW,rv:RVW});
@@ -3330,7 +3330,7 @@ function spawnWild(noct,region='main',force){let A,ai=Math.floor(Math.random()*5
   const w=Object.assign(c,{lvl,maxHp:SPECIES[key].hp+Math.round(lvl*1.15)+(stage-1)*15,state:'roam',dest:c.tun?tunNear(Object.assign(c,{home})):wanderFrom(c.g.position,home),pause:rnd(0,2),angry:0,atkCd:rnd(1,2),tired:false,label:makeLabel()});
   if(key==='peaplume')w.fo=rnd(0,19);if(ktree){w.ktree=ktree;w.cs=3;w.kf=rnd(0,TAU);w.kh=w.cy=perchY(ktree);w.pt=rnd(30,95);}
   if(sch){w.sch=sch;w.R=sch.R;const i=sch.fish.length,new2=started;w.lag=[0,1.5,1.8,3.2,3.6][[0,1,2,3,4].find(j=>!sch.fish.some(f=>f.slot===j))??i%5];w.slot=[0,1.5,1.8,3.2,3.6].indexOf(w.lag);w.lane=[0,-.62,.6,-.2,.75][w.slot];w.rs=sch.s-w.lag-(new2?26:0);sch.fish.push(w);}
-  w.hp=w.maxHp;w.label.s.position.y=w.h+.3/c.base+.1;w.label.s.scale.set(1.05/c.base,.29/c.base,1);c.g.add(w.label.s);if(w.cave)w.dest=caveRandom(w.secret);if(force&&dex[force])w.rematch=true;drawLabel(w);makeKids(w);if(w.kids&&w.stage>=3){w.flock=true;w.maxHp=Math.round(w.maxHp*2.6);w.hp=w.maxHp;drawLabel(w);}if(SPECIES[key].worm){w.worm=true;makeSegs(w);}if(region==='hang'){w.hang=true;w.anchor=V(x,home.ay,z);w.len=rnd(4,9);w.lenT=w.len;w.ht=rnd(4,9);w.ph=rnd(0,TAU);const vm=new THREE.Mesh(CYL,M(0x2f8a3a,0,{roughness:.8}));scene.add(vm);w.segs=[vm];}wild.push(w);return w;}
+  w.hp=w.maxHp;w.label.s.position.y=w.h+.3/c.base+.1;w.label.s.scale.set(1.05/c.base,.29/c.base,1);c.g.add(w.label.s);if(w.cave)w.dest=caveRandom(w.secret);if(force&&dex[force])w.rematch=true;drawLabel(w);makeKids(w);if(w.kids&&w.stage>=3){w.flock=true;w.maxHp=Math.round(w.maxHp*2.6);w.hp=w.maxHp;drawLabel(w);}if(SPECIES[key].worm){w.worm=true;makeSegs(w);}if(region==='hang'){w.hang=true;w.anchor=V(x,home.ay,z);w.len=rnd(4,9);w.lenT=w.len;w.ht=rnd(4,9);w.ph=rnd(0,TAU);const vm=new THREE.Mesh(CYL,M(0x2f8a3a,0,{roughness:.8}));scene.add(vm);w.segs=[vm];}w.hp0=w.maxHp;modeHp(w);wild.push(w);return w;}
 /* ---------- tundra critters: narwhals swim from hole to hole under the ice, seals slip in and out of the water, penguins belly-slide ---------- */
 const PENG=[-97,-109];
 function tunLand(){for(let i=0;i<80;i++){const a=rnd(0,TAU),r=Math.sqrt(Math.random())*(TR-7),x=TX+Math.cos(a)*r,z=TZ+Math.sin(a)*r;if(tlD(x,z)>1.1&&tunOK(x,z))return V(x,0,z);}return V(PENG[0],0,PENG[1]);}
@@ -3384,7 +3384,10 @@ function makeCache(){if(!cacheMat)cacheMat={nest:M(0x7a5a36,0,{roughness:1}),mos
   const beam=new THREE.Mesh(CYL,cacheMat.beam);beam.scale.set(.35,9,.35);beam.position.y=4.5;g.add(beam);
   const ring=new THREE.Mesh(new THREE.RingGeometry(.7,.86,32),cacheMat.ring);ring.rotation.x=-Math.PI/2;ring.position.y=.05;g.add(ring);
   scene.add(g);caches.push({g,orbsG,t:rnd(0,TAU)});}
-function setupCaches(){for(const c of caches)scene.remove(c.g);caches.length=0;if(MODE==='hard')for(let i=0;i<26;i++)makeCache();orbHud();}
+// in Hard, evolved wild critters have 4 times the health and mythics 8 times, more than any other critter in the game; Ivorath has the most. hp0 = health in Easy and Medium
+// the map fills up before a mode is picked, so setupCaches runs this again for everyone when a game starts or a team is loaded
+function modeHp(w){if(w.gym||!w.hp0)return;const k=MODE!=='hard'?1:SPECIES[w.key].boss?HARD_HP.boss:isMythic(w.key)?HARD_HP.mythic:w.stage>1?HARD_HP.evolved:1,m=Math.round(w.hp0*k);if(m===w.maxHp)return;w.hp=Math.max(1,Math.round(m*w.hp/w.maxHp));w.maxHp=m;drawLabel(w);}
+function setupCaches(){for(const w of wild)modeHp(w);for(const c of caches)scene.remove(c.g);caches.length=0;if(MODE==='hard')for(let i=0;i<26;i++)makeCache();orbHud();}
 function updateCaches(dt){if(MODE!=='hard')return;orbClock+=dt;if(orbClock>=ORB_BONUS_T){orbClock-=ORB_BONUS_T;ORBS+=20;sfx('win');msg('5 days have passed! You got 20 new Catch Orbs.');save();orbHud();}
   const pp=camera.getWorldPosition(V());
   for(let i=caches.length-1;i>=0;i--){const c=caches[i];c.t+=dt;c.orbsG.rotation.y+=dt*1.2;c.orbsG.position.y=.3+Math.sin(c.t*2)*.06;
@@ -4753,7 +4756,7 @@ function makeCrater(){if(CRATER)return CRATER;const c=craterSpot(),g=new THREE.G
 function tickCrater(dt){if(!CRATER)return;CRATER.t+=dt;for(const m of CRATER.smoke){const u=m.userData,k=(u.ph+CRATER.t*.06)%1;m.position.set(u.x*(1+k*1.5),1+k*16,u.z*(1+k*1.5));m.scale.setScalar(.8+k*4.5);m.material.opacity=.38*(1-k);}
   CRATER.glow.intensity=2.4+Math.sin(CRATER.t*3)*.6;}
 function spawnBoss(atCrater){if(!CRATER)makeCrater();const w=spawnWild(false,'main','ivorath');if(!w)return null;const c=CRATER.c;
-  w.g.position.set(c.x,heightAt(c.x,c.z),c.z);w.home={x:c.x,z:c.z,r:16};w.dest=wanderFrom(w.g.position,w.home);w.lvl=85;w.maxHp=w.hp=SPECIES.ivorath.hp+Math.round(85*1.15);w.boss=true;w.mythic=true;w.rematch=false;drawLabel(w);return w;}
+  w.g.position.set(c.x,heightAt(c.x,c.z),c.z);w.home={x:c.x,z:c.z,r:16};w.dest=wanderFrom(w.g.position,w.home);w.lvl=85;w.hp0=w.maxHp=w.hp=SPECIES.ivorath.hp+Math.round(85*1.15);modeHp(w);w.boss=true;w.mythic=true;w.rematch=false;drawLabel(w);return w;}
 function restoreBoss(){if(bossState){makeCrater();if(bossState==='arrived'&&!dex.ivorath&&!wild.some(w=>w.key==='ivorath'))spawnBoss();}
   else if(allCaught())setTimeout(()=>{if(!bossState&&started)startMeteor();},8000);}
 function bossMusic(t0){if(!ac)return;const out=ac.createGain();out.gain.value=1;out.connect(ac.destination);const mus=MUS.on&&MUS.gain?MUS.gain:null;
