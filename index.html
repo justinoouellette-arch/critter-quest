@@ -2909,12 +2909,23 @@ const CRYC=[0x3df5ff,0xff4fd8,0xb07fff,0x7fff6a,0xffd23f,0x4f9dff,0xff7a5a];
  for(let i=0;i<34;i++){const a=rnd(0,TAU),r=rnd(0,5.5);inst(LOWS,CRY,[sx+Math.cos(a)*r,.03,sz+Math.sin(a)*r],[.15,.04,.15],null,pick(CRYC));}
  IY=caveY(-139,26);for(let q=0;q<7;q++){const L=rnd(1.2,2.6);inst(HEXC,CRY,[-139+rnd(-.9,.9),L*.45,26+rnd(-.6,.6)],[rnd(.25,.4),L,rnd(.25,.4)],qUp(rnd(-.4,.4),1,rnd(-.4,.4)),pick([0x3df5ff,0xb07fff]));}
  IY=caveY(-131,-35);for(let i=0;i<7;i++){const a=i/7*TAU,L=rnd(1.5,3);inst(HEXC,CRY,[-131+Math.cos(a)*4.5,L*.45,-35+Math.sin(a)*4.5],[rnd(.25,.4),L,rnd(.25,.4)],qUp(0,1,0),pick(CRYC));}
- {const N=32,M2=100,pos=[],col=[],k=new THREE.Color(),k2=new THREE.Color(),hg=(d,a)=>-15+40*Math.sqrt(Math.max(0,1-(d/CR)**4))+(d<CR*.85?1.8*Math.sin(a*5)*Math.sin(d*.4):0);
+ {const N=32,M2=100,pos=[],col=[],hole=[],k=new THREE.Color(),k2=new THREE.Color(),hg=(d,a)=>-15+40*Math.sqrt(Math.max(0,1-(d/CR)**4))+(d<CR*.85?1.8*Math.sin(a*5)*Math.sin(d*.4):0);
    const P=(i,j)=>{const d=i/N*CR,a=j/M2*TAU;return[CC0+Math.cos(a)*d,hg(d,a),CC1+Math.sin(a)*d];};
    for(let i=0;i<N;i++)for(let j=0;j<M2;j++){const a=P(i,j),b=P(i+1,j),q=P(i+1,j+1),d=P(i,j+1);
      for(const t of[[a,b,q],[a,q,d]]){const cx=(t[0][0]+t[1][0]+t[2][0])/3,cy=(t[0][1]+t[1][1]+t[2][1])/3,cz=(t[0][2]+t[1][2]+t[2][2])/3;
-       if(Math.hypot(cx+77,(cy-2.5)*.8,cz)<7.5)continue;pos.push(...t[0],...t[2],...t[1]);const n=Math.sin(cx*.4)*Math.cos(cz*.5)*.5+.5;
+       if(Math.hypot(cx+77,(cy-2.5)*.8,cz)<7.5){for(let m=0;m<3;m++)hole.push([t[m],t[(m+1)%3]]);continue;}pos.push(...t[0],...t[2],...t[1]);const n=Math.sin(cx*.4)*Math.cos(cz*.5)*.5+.5;
        k.set(cy>12?0x6a6478:0x5a5468).lerp(k2.set(cy<5?0x3f7a3a:0x7a7488),n*.6);for(let m=0;m<3;m++)col.push(k.r,k.g,k.b);}}
+   // rock face around the doorway: closes the space between the edge of the hole in the mountain and the mouth of the tunnel, so nobody sees into the hollow mountain
+   {const id=p=>p.map(v=>Math.round(v*1e3)).join(),cnt={},key=e=>[id(e[0]),id(e[1])].sort().join('|');for(const e of hole)cnt[key(e)]=(cnt[key(e)]||0)+1;
+    const rim=hole.filter(e=>cnt[key(e)]===1),X=-76,ci=X-1-X0,js=[];for(let j=0;j<NZ;j++)if(O(ci,j)&&Math.abs(Z0+j)<8)js.push(Z0+j);
+    const z0=Math.min(...js),z1=Math.max(...js)+1,T=[[X,caveY(X,z0)-.4,z0]];for(let z=z0;z<=z1;z++)T.push([X,caveY(X,z)+ceil(X,z),z]);T.push([X,caveY(X,z1)-.4,z1]);
+    const mouth=T.map((p,i)=>[p,T[(i+1)%T.length]]),oy=2.2,oz=(z0+z1)/2,ang=p=>Math.atan2(p[1]-oy,p[2]-oz);
+    const hit=(E,a)=>{const s=Math.sin(a),c=Math.cos(a);let best=null,bd=1e9;for(const[p,q]of E){const u=(p[1]-oy)*c-(p[2]-oz)*s,v=(q[1]-oy)*c-(q[2]-oz)*s;if(u*v>1e-9||Math.abs(u-v)<1e-9)continue;const t=u/(u-v),w=p.map((n,i)=>n+(q[i]-n)*t),d=(w[1]-oy)*s+(w[2]-oz)*c;if(d>0&&d<bd){bd=d;best=w;}}return best;};
+    // every edge of the hole gets its own strip down to the mouth, split where the mouth has a corner, so no cracks are left
+    const TA=T.map(ang),wrap=a=>a-TAU*Math.round(a/TAU),rib=p=>{const q=hit(mouth,ang(p)+1e-6),m=p.map((n,j)=>(n+q[j])/2);m[0]-=.17+.17*Math.sin(p[2]*2.4+p[1]*1.7);return[p,m,q];};
+    for(const[p,q]of rim){const a0=ang(p),da=wrap(ang(q)-a0),cut=[0,1];for(const a of TA){const t=wrap(a-a0)/da;if(t>.001&&t<.999){let lo=0,hi=1;for(let i=0;i<24;i++){const m=(lo+hi)/2;if(wrap(ang(p.map((n,j)=>n+(q[j]-n)*m))-a0)/da<t)lo=m;else hi=m;}cut.push(lo);}}
+     cut.sort((a,b)=>a-b);const R=cut.map(t=>rib(p.map((n,j)=>n+(q[j]-n)*t)));for(let i=1;i<R.length;i++){const a=R[i-1],b=R[i];for(let h=0;h<2;h++)for(const t of[[a[h],b[h],b[h+1]],[a[h],b[h+1],a[h+1]]]){const cy=(t[0][1]+t[1][1]+t[2][1])/3,cz=(t[0][2]+t[1][2]+t[2][2])/3;if(cy<-1.5)continue;
+      pos.push(...t[0],...t[1],...t[2]);k.set(0x5a5468).lerp(k2.set(cy<5?0x3f7a3a:0x7a7488),(Math.sin(-76*.4)*Math.cos(cz*.5)*.5+.5)*.6);for(let m=0;m<3;m++)col.push(k.r,k.g,k.b);}}}}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();
    scene.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:1,side:THREE.DoubleSide})));}
  IY=0;for(let i=0;i<30;i++){const a=rnd(-1.5,1.5),r=rnd(5,8);inst(ICO,LITF,[-76.5+rnd(-1.2,1.2),Math.max(.3,Math.cos(a)*r*.85+.5),Math.sin(a)*r],rnd(.8,1.9),[rnd(0,3),rnd(0,3),0],pick([0x6a6478,0x5a5468,0x7a7488]));}
@@ -2994,18 +3005,64 @@ function wet(m,foam){return paint(m,'water'+(foam?1:0),foam?'vDep=aDep;':'',`vec
    diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.0,.20,.42),vec3(.03,.50,.60),w1.r),.75);diffuseColor.rgb+=vec3(.22,.42,.42)*rp;diffuseColor.a=min(1.,diffuseColor.a+rp*.3);`+(foam?'float fm=smoothstep(.62,.0,vDep+(w2.g-.5)*.5+sin(uT*.8+vDep*7.)*.07);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.92,1.,1.),fm*.7);diffuseColor.a=mix(diffuseColor.a,.85,fm*.7);':''),
    `{float fr=pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),4.);vec3 sk=mix(vec3(.20,.58,.80),vec3(.10,.10,.30),uN);diffuseColor.rgb*=1.-fr*.7;totalEmissiveRadiance=mix(totalEmissiveRadiance*(.4+.6*w1.r),sk,fr*.75)+uN*rp*vec3(.05,.55,.65)*.6;diffuseColor.a=mix(diffuseColor.a,1.,fr*.7);}`);}
 function waterMat(tex,op=.88){const m=new THREE.MeshStandardMaterial({map:tex,emissive:0x0a5a8a,emissiveIntensity:.2,roughness:.08,metalness:.2,transparent:true,opacity:op,side:THREE.DoubleSide});m.userData.gl=[.2,1.4];glowMats.push(m);return wet(m);}
-const WMAT=waterMat(streamTex);
-function ribbon(pts,startU){const pos=[],uv=[],idx=[];let acc=startU;
-  for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[Math.min(i+1,pts.length-1)],o=pts[Math.max(i-1,0)],dir=q.clone().sub(o).setY(0).normalize(),sd=V(-dir.z,0,dir.x),w=p.w/2;
-    if(i>0)acc+=p.distanceTo(pts[i-1]);for(const k of[-1,1]){const x=p.x+sd.x*w*k,z=p.z+sd.z*w*k;pos.push(x,Math.max(p.y,heightAt(x,z)+.1),z);uv.push(acc/5,k<0?0:1);}
-    if(i>0){const a=(i-1)*2;idx.push(a,a+2,a+1,a+1,a+2,a+3);}}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
-  scene.add(new THREE.Mesh(g,WMAT));return acc;}
+const WMAT=waterMat(streamTex); // no longer drawn, but its dice still count
+/* ---------- the rivers: one shader draws the pebbly bed, the current, foam, wet banks and the glow at night, so it costs only a few more points than a flat ribbon ----------
+   aR: metres along the flow, metres across, metres from the middle, half the width; aD: direction across, fade at the ends, how much bank; aF: 0 calm to 1 wild water; aC: color of the ground beside it */
+const RBANK=.8;
+const RIVM=(()=>{const R0=Math.random;Math.random=RND0;const m=paint(new THREE.MeshStandardMaterial({color:0xffffff,roughness:.1,transparent:true,depthWrite:false,side:THREE.DoubleSide}),'river','vR=aR;vD=aD;vF=aF;vC=aC;',
+ `float s=abs(vR.z);vec3 g0=texture2D(uNoise,vWp.xz*.13).rgb;float e=vR.w-s+(g0.r-.5)*.6+(g0.g-.5)*.14,wa=smoothstep(-.02,.05,e),dep=min(.16+vR.w*.34,.95)*smoothstep(0.,vR.w*.8,e);
+  vec3 n1=texture2D(uNoise,vec2(vR.x*.085-uT*.075,vR.y*.17)).rgb,n2=texture2D(uNoise,vec2(vR.x*.19-uT*.23,vR.y*.31+.37)).rgb,vv=cameraPosition-vWp;
+  vec4 bd=texture2D(uNoise,(vWp.xz-vv.xz/max(abs(vv.y),length(vv)*.3)*dep*.7+(n1.rg-.5)*.22*wa)*.21);
+  vec3 stn=mix(vC,vec3(.27,.26,.23),.35+.5*bd.r)*(.3+1.15*bd.a),tr=exp(-dep*vec3(3.1,1.15,.85));float ca=n1.b*n2.b*1.7+n1.b*.2;
+  vec3 col=mix(mix(vec3(.0,.13,.30),vec3(.02,.40,.52),n1.r),stn*vec3(.72,1.05,1.05),tr)*mix(.5,1.,smoothstep(.0,.4,e))+vec3(.24,.42,.42)*ca*(.45+.55*tr.g);
+  float fo=clamp(smoothstep(.15,.0,e+(n2.r-.5)*.3)*(.25+.75*smoothstep(.35,.62,n2.g))*.8+smoothstep(.62,.98,n2.g*.4+n1.g*.4+ca*.12+vF*.36)*(.45+.55*vF),0.,1.);col=mix(col,vec3(.86,.97,1.),fo*.85);
+  float bt=(s-vR.w)/${RBANK};vec3 bk=mix(vC*(.42+.35*g0.g),stn*.75,smoothstep(.45,.62,bd.r*.5+bd.a*.5))*mix(.62,1.05,smoothstep(-.05,-.5,e));
+  diffuseColor=vec4(mix(bk,col,wa),mix((1.-smoothstep(.2,.95,bt+(g0.g-.5)*.7))*smoothstep(1.,.86,bt)*vD.w,.95,wa)*vD.z);`,
+ `{vec2 tl=mix(-vD.xy*sign(vR.y)*.5,(n1.rg-.5)*.45+(n2.rg-.5)*(.55+.5*vF),wa);normal=normalize((viewMatrix*vec4(tl.x,1.,tl.y,0.)).xyz);roughnessFactor=mix(.6,mix(.09,.7,fo),wa);
+  float fr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),4.)*wa*(1.-fo);vec3 sk=mix(vec3(.30,.62,.86),vec3(.09,.10,.30),uN);diffuseColor.rgb*=1.-fr*.65;
+  totalEmissiveRadiance+=sk*fr*.62+uN*(wa*(ca*vec3(.04,.55,.68)*.75+fo*vec3(.05,.42,.50)*.7+vec3(.0,.035,.075))+smoothstep(.16,.0,abs(e-.05))*vec3(.02,.42,.5)*.55*max(wa,vD.w)+(1.-wa)*diffuseColor.rgb*.14);}`),f0=m.onBeforeCompile,V0='varying vec4 vR;varying vec4 vD;varying float vF;varying vec3 vC;\n';
+ m.onBeforeCompile=q=>{f0(q);q.vertexShader='attribute vec4 aR;attribute vec4 aD;attribute float aF;attribute vec3 aC;\n'+V0+q.vertexShader;q.fragmentShader=V0+q.fragmentShader;};Math.random=R0;return m;})();
+// height of the drawn ground (its points are 2 m apart), so the banks lie on it exactly
+const gridY=(x,z)=>{const i=Math.floor(x/2),j=Math.floor(z/2),u=x/2-i,v=z/2-j,h=(a,b)=>bedAt((i+a)*2,(j+b)*2);return u+v<1?h(0,0)*(1-u-v)+h(1,0)*u+h(0,1)*v:h(1,1)*(u+v-1)+h(1,0)*(1-v)+h(0,1)*(1-u);};
+const RIVERS=[],BURN=()=>{for(let i=0;i<8;i++)Math.random();}; // BURN: throws the old dice, so everything else stays where it was
+function ribbon(pts){RIVERS.push(pts);BURN();}
+function riverMesh(A){const g=new THREE.BufferGeometry();for(const[k,n]of[['position',3],['aR',4],['aD',4],['aF',1],['aC',3]])g.setAttribute(k,new THREE.Float32BufferAttribute(A[k],n));g.setIndex(A.idx);g.computeVertexNormals();const w=new THREE.Mesh(g,RIVM);w.renderOrder=-.5;scene.add(w);return w;}
+const rvArr=()=>({position:[],aR:[],aD:[],aF:[],aC:[],idx:[]}),RVC=new THREE.Color();
+function buildRivers(){const R0=Math.random;Math.random=RND0;
+ // how far outside every other river or pool a spot is, so that no bank crosses open water
+ const other=(P,x,z)=>{let d=Math.hypot(x-WX,z-FALLZ-7)-3.4;for(const Q of RIVERS)if(Q!==P)for(const q of Q)d=Math.min(d,Math.hypot(x-q.x,z-q.z)-q.w/2);return Math.min(d,Math.hypot(x-LAG[0],z-LAG[1])-11);};
+ for(const P0 of RIVERS){const L=P0.length-1,P=P0.filter((p,i)=>i%2===0||i===L),A=rvArr(),N=P.length;let al=0;const tot=P.reduce((a,p,i)=>i?a+p.distanceTo(P[i-1]):0,0);
+  P.forEach((p,i)=>{const q=P[Math.min(i+1,N-1)],o=P[Math.max(i-1,0)],d=q.clone().sub(o),fl=Math.min(1,Math.max(0,-d.y)/Math.max(.1,Math.hypot(d.x,d.z))*2.2);d.y=0;d.normalize();if(i)al+=p.distanceTo(P[i-1]);
+   const hw=p.w/2,open=lkd(p.x,p.z)<31||Math.hypot(p.x-LAG[0],p.z-LAG[1])<12.5||RIVERS.some(Q=>Q!==P0&&Q.some(k=>Math.hypot(p.x-k.x,p.z-k.z)<k.w/2+.4))||Math.hypot(p.x-WX,p.z-FALLZ-7)<4.2;
+   const end=open?smooth(Math.min(al,tot-al)/1.6):1;
+   for(const k of[-hw-RBANK,-hw,hw,hw+RBANK]){const x=p.x-d.z*k,z=p.z+d.x*k,out=Math.abs(k)>hw,gy=gridY(x,z);A.position.push(x,out?gy+.045:Math.max(p.y,heightAt(x,z)+.1,gy+.07),z);A.aR.push(al,k,k,hw);A.aD.push(-d.z,d.x,end,smooth(other(P0,x,z)/.7));A.aF.push(fl);groundCol(x,z,heightAt(x,z),RVC);A.aC.push(RVC.r,RVC.g,RVC.b);}
+   if(i)for(let c=0;c<3;c++){const a=(i-1)*4+c;A.idx.push(a,a+4,a+1,a+1,a+4,a+5);}});
+  riverMesh(A);}
+ // the pool under the waterfall: water streams away from the fall
+ {const A=rvArr(),cx=WX,cz=FALLZ+7,py=heightAt(cx,cz)+.15,S=26;A.position.push(cx,py,cz);A.aR.push(0,0,0,3.4);A.aD.push(1,0,1,1);A.aF.push(.8);groundCol(cx,cz,py,RVC);const c=[RVC.r,RVC.g,RVC.b];A.aC.push(...c);
+  for(let i=0;i<S;i++)for(const r of[3.4,3.4+RBANK]){const a=i/S*TAU,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;A.position.push(x,r>3.5?Math.min(gridY(x,z)+.045,py+.3):py,z);A.aR.push(z-cz,x-cx,r,3.4);A.aD.push(Math.cos(a)*Math.sign(x-cx),Math.sin(a)*Math.sign(x-cx),1,smooth(Math.min(...RIVERS.map(Q=>Math.min(...Q.map(q=>Math.hypot(x-q.x,z-q.z)-q.w/2))))/.7));A.aF.push(z<cz-1?1:.25);A.aC.push(...c);}
+  for(let i=0;i<S;i++){const a=1+i*2,b=1+(i+1)%S*2;A.idx.push(0,b,a,a,b,a+1,b,b+1,a+1);}riverMesh(A);}
+ // stones in the current, each with a foamy wake
+ ownDice(777,()=>{const pos=[],w=[],idx=[],K0=KEEP;KEEP=true;for(const P of RIVERS)for(let i=4;i<P.length-5;i+=5+Math.floor(rnd(0,7))){const p=P[i],q=P[i+1],hw=p.w/2,dx=q.x-p.x,dz=q.z-p.z,l=Math.hypot(dx,dz),fx=dx/l,fz=dz/l,sd=Math.random()<.5?-1:1,n=Math.random()<.35?2:1;
+   if(other(P,p.x,p.z)<2.5||lkd(p.x,p.z)<33)continue;
+   for(let j=0;j<n;j++){const o=sd*hw*rnd(.5,.92)+j*.3*sd,x=p.x-fz*o+fx*j*.45,z=p.z+fx*o+fz*j*.45,r=rnd(.16,.3)*(hw>2?1.5:1)*(j?.7:1);IY=p.y;inst(ICO,LITF,[x,r*.1,z],[r*rnd(1,1.4),r*rnd(.6,.85),r],[0,rnd(0,TAU),0],pick([0x7a7a78,0x8a867c,0x66686c,0x5c6458]));
+    if(Math.abs(o)>hw*.86)continue;const v=pos.length/3,at=(f,s)=>{const k=P[Math.min(P.length-1,i+Math.max(0,Math.round(f/.7)))];pos.push(x+fx*f-fz*s,p.y+(f>0?(k.y-p.y):0)+.03,z+fz*f+fx*s);};
+    at(-r*2,-r*2.2);at(-r*2,r*2.2);at(r*7,-r*2.2);at(r*7,r*2.2);w.push(0,-1,0,1,1,-1,1,1);idx.push(v,v+2,v+1,v+1,v+2,v+3);}}
+  IY=0;KEEP=K0;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('aW',new THREE.Float32BufferAttribute(w,2));g.setIndex(idx);
+  const m=paint(new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,depthWrite:false,side:THREE.DoubleSide}),'wake','vW=aW;',
+   `float wx=vW.x*9.-2.,wy=vW.y*2.2,wn=texture2D(uNoise,vec2(vWp.x+vWp.z,vWp.x-vWp.z)*.2+vec2(-uT*.2,uT*.06)).g;float rg=smoothstep(.5,.0,abs(length(vec2(wx,wy))-1.25-(wn-.5)*.5))*smoothstep(1.2,-.4,wx);
+    float arm=smoothstep(.42,.0,abs(abs(wy)-.95-wx*.13-(wn-.5)*.7))*step(0.,wx);diffuseColor=vec4(mix(vec3(.88,.98,1.),vec3(.16,.62,.72),uN),max(rg,arm*(1.-wx/7.))*smoothstep(.32,.62,wn)*.8*smoothstep(1.,.85,abs(vW.y)));`),f0=m.onBeforeCompile;
+  m.onBeforeCompile=q=>{f0(q);q.vertexShader='attribute vec2 aW;varying vec2 vW;\n'+q.vertexShader;q.fragmentShader='varying vec2 vW;\n'+q.fragmentShader;};const k=new THREE.Mesh(g,m);k.renderOrder=-.4;scene.add(k);});
+ Math.random=R0;}
+const fallPaint=m=>paint(m,'fall','vLp=vec3(uv,0.);',
+ `vec2 fu=vec2(vLp.y*.75,vLp.x*.55);vec3 f1=texture2D(uNoise,fu*vec2(1.,.55)-vec2(0.,uT*.34)).rgb,f2=texture2D(uNoise,fu*vec2(2.3,.8)+vec2(.4,-uT*.62)).rgb;float ex=abs(vLp.y-.5)*2.,fo=clamp(smoothstep(.42,.74,f1.g*.5+f2.g*.5+(f1.r-.5)*.5+smoothstep(.75,1.,ex)*.22+smoothstep(.9,1.4,vLp.x)*.35),0.,1.);
+  diffuseColor=vec4(mix(mix(vec3(.01,.22,.42),vec3(.05,.52,.66),f1.r),vec3(.88,.98,1.),fo),mix(.82,.97,fo)*smoothstep(1.,.86,ex+(f2.r-.5)*.25));`,
+ 'totalEmissiveRadiance=uN*(fo*vec3(.05,.40,.50)*.6+vec3(.0,.04,.08));roughnessFactor=mix(.15,.8,fo);');
 const STREAMS=[];
 function streamPath(ctrl,width,skipLagoon){const curve=new THREE.CatmullRomCurve3(ctrl.map(([x,z])=>V(x,0,z)));const n=Math.ceil(curve.getLength()/.7),raw=curve.getSpacedPoints(n);
   const segs=[[]];for(const p of raw){const inLag=(skipLagoon&&Math.hypot(p.x-LAG[0],p.z-LAG[1])<10.6)||lkd(p.x,p.z)<27.6;if(inLag){if(segs[segs.length-1].length)segs.push([]);continue;}
     p.y=heightAt(p.x,p.z)+.13;p.w=Math.hypot(p.x,p.z-VZ)<44?1.6:width;segs[segs.length-1].push(p);}
-  let u=0;for(const sg of segs)if(sg.length>1)u=ribbon(sg,u);
+  for(const sg of segs)if(sg.length>1)ribbon(sg);
   raw.forEach((p,i)=>{if(i%3||(skipLagoon&&Math.hypot(p.x-LAG[0],p.z-LAG[1])<12)||lkd(p.x,p.z)<29)return;const nx=raw[Math.min(i+1,raw.length-1)],d=nx.clone().sub(p).setY(0).normalize(),sd=V(-d.z,0,d.x);
     for(const k of[-1,1]){const off=(p.w||width)/2+rnd(.2,.9),x=p.x+sd.x*off*k,z=p.z+sd.z*off*k;IY=heightAt(x,z);
       if(Math.random()<.5){const L=rnd(.5,1.2);inst(CYL,LIT,[x,L/2,z],[.03,L,.03],qUp(rnd(-.2,.2),1,rnd(-.2,.2)),0x5a9a3a);}
@@ -3017,7 +3074,7 @@ streamPath([[96,-5],[86,-6],[70,-7],[56,-10],[44,-14],[28,-30],[6,-34],[-20,-40]
 streamPath([[-16,-92],[-8,-66],[-12,-50],[-20,-40]],1.8,false);
 streamPath([[WX,FALLZ+6.5],[-12,FALLZ+12],[-17,FALLZ+19],[-20,VCZ(-20)-3.5]],2.2,false);
 const SG=new Map();function sgAdd(x,z,hw,dep){const k=Math.floor(x/4)+','+Math.floor(z/4);let a=SG.get(k);if(!a)SG.set(k,a=[]);a.push([x,z,hw,dep]);}
-{const pts=[];for(let x=-56;x<=56;x+=.8){const p=V(x,-12+.36,VCZ(x));p.w=Math.max(1.5,7.6*Math.min(1,VEND(x)*1.6));pts.push(p);sgAdd(p.x,p.z,p.w/2,.5);}ribbon(pts,0);}
+{const pts=[];for(let x=-56;x<=56;x+=.8){const p=V(x,-12+.36,VCZ(x));p.w=Math.max(1.5,7.6*Math.min(1,VEND(x)*1.6));pts.push(p);sgAdd(p.x,p.z,p.w/2,.5);}ribbon(pts);}
 for(const raw of STREAMS)for(const p of raw)if(lkd(p.x,p.z)>28.5)sgAdd(p.x,p.z,(p.w||2.4)/2,.38);
 const SPATH=STREAMS[0].filter(q=>lkd(q.x,q.z)>28.5&&q.z<FALLZ-1);
 // the valley river as a path with even steps, for the crabs that live in it
@@ -3030,9 +3087,9 @@ function streamDip(x,z){const cx=Math.floor(x/4),cz=Math.floor(z/4);let dip=0;fo
    for(let c=0;c<=cols;c++){const a=c/cols-.5;pos.push(WX+a*W*(1+t*.35),y,z);uv.push(t*1.4,c/cols);}}
  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const a=r*(cols+1)+c;idx.push(a,a+cols+1,a+1,a+1,a+cols+1,a+cols+2);}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
- const m=waterMat(fallTex,.82);m.color=new THREE.Color(0xd8f4ff);scene.add(new THREE.Mesh(g,m));
- const py=heightAt(WX,FALLZ+7)+.15;const pool=new THREE.Mesh(new THREE.CircleGeometry(3.4,32),waterMat(streamTex,.9));pool.rotation.x=-Math.PI/2;pool.position.set(WX,py,FALLZ+7);scene.add(pool);
- const foam=new THREE.Mesh(new THREE.TorusGeometry(1.6,.25,8,24),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.7}));foam.rotation.x=-Math.PI/2;foam.position.set(WX,py+.05,FALLZ+5.8);scene.add(foam);
+ const m=waterMat(fallTex,.82);fallPaint(m);scene.add(new THREE.Mesh(g,m));
+ const py=heightAt(WX,FALLZ+7)+.15;const pool=new THREE.Mesh(new THREE.CircleGeometry(3.4,32),waterMat(streamTex,.9));pool.rotation.x=-Math.PI/2;buildRivers();
+ const foam=new THREE.Mesh(new THREE.TorusGeometry(1.6,.25,8,24),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.7}));foam.rotation.x=-Math.PI/2;
  for(let i=0;i<70;i++){const side=Math.random()<.5?-1:1,x=WX+side*rnd(2.2,9),z=FALLZ+rnd(-1,6);IY=heightAt(x,z);const s=rnd(.6,2);inst(ICO,LITF,[x,s*.2,z],[s,s*1.1,s],[rnd(0,3),rnd(0,3),0],pick([0x6a6460,0x5a5450,0x7a7464]));}
  for(let i=0;i<14;i++){const x=WX+(i%2?1:-1)*rnd(1.7,2.8),z=FALLZ+rnd(-1.5,.2);IY=heightAt(x,z);inst(ICO,LITF,[x,.15,z],[rnd(.3,.6),rnd(.2,.4),rnd(.3,.6)],null,0x7a7464);}
  for(let i=0;i<12;i++){const side=i%2?-1:1;IY=heightAt(WX+side*3,FALLZ+2);inst(CYL,LIT,[WX+side*rnd(2.6,4),-rnd(1,6),FALLZ+rnd(.5,3)],[.04,rnd(2,4),.04],null,0x2f6f3f);}
@@ -3157,7 +3214,7 @@ function banBlock(x,z,oy){if(Math.hypot(x-BX,z-BZ)>BCR+2)return false;for(const 
   if(banY(x,z,oy)!==null)return false;
   for(const s of BAN.SPIR){const d=Math.hypot(x-s.cx,z-s.cz);if(d<s.ri-.05||d>s.ro+.05)continue;let rel=Math.atan2(z-s.cz,x-s.cx)-s.a0;rel=((rel%TAU)+TAU)%TAU;for(let t=rel;t<=s.th+s.land;t+=TAU){const h=BAN.G0+Math.min(s.top,s.top*t/s.th)-oy;if(h>.9&&h<2.1)return true;}}
   return false;}
-const mist=[];for(let i=0;i<9;i++){const m=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.35,depthWrite:false}));m.userData.k=i/9;scene.add(m);mist.push(m);}
+const mist=[];for(let i=0;i<9;i++){const m=new THREE.Mesh(S_MID,new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.35,depthWrite:false}));m.userData.k=i/9;scene.add(m);mist.push(m);}
 // ===== Critter Hospital: a giant mushroom clinic beside the Sunny Glade, open at the front (this part never moves) =====
 {KEEP=true;const L=(x,z)=>{const c=Math.cos(HA),s=Math.sin(HA);return[HX+x*c+z*s,HZ-x*s+z*c];},P=(geo,mat,x,y,z,s,ry,c,q)=>{const[a,b]=L(x,z);inst(geo,mat,[a,y,b],s,q||[0,HA+(ry||0),0],c);};
  P(DISC,LIT,0,.03,0,[6.5,.07,6.5],0,0xf3e6cf);P(TOR,GLOW,0,.08,0,[6.35,6.35,1.3],0,0x5dffd0,[Math.PI/2,0,0]);
