@@ -62,12 +62,12 @@ h2{font-size:22px;margin:0 0 10px}
     <h2>Pick a mode</h2>
     <div id="modes"><button class="md on" data-m="easy"><b>Easy</b><small>Relaxed play. Wild critters hit gently.</small></button><button class="md" data-m="medium"><b>Medium</b><small>Wild critters hit harder as they level up, so visit Nurse Sandy often.</small></button><button class="md" data-m="hard"><b>Hard</b><small>Medium rules, plus evolved and mythic critters are much tougher and you have only 30 Catch Orbs. Find more hidden around the map.</small></button></div>
     <style>#modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}.md{background:#f0f7fa;border:3px solid transparent;border-radius:20px;padding:12px 10px;display:grid;gap:4px;text-align:left;color:var(--ink)}.md b{font-size:20px}.md small{font-size:13px;line-height:1.35}.md.on{border-color:var(--sun);background:#fff7d6}.md[data-m=medium] b{color:#d9730d}.md[data-m=hard] b{color:#c0392b}@media(max-width:640px){#modes{grid-template-columns:1fr}}#orbInfo{font-size:14px;font-weight:800;color:#7a3fd0}#hospInfo{font-size:14px;font-weight:800;color:#d6336c}#hospInfo:empty{display:none}</style>
-    <div class="btns"><button class="big" id="playBtn">Start a new adventure</button><button class="big alt" id="contBtn" hidden></button><button class="big alt" id="netStart">Play together online</button><button class="big alt" id="meetBtn">Meet the Professor</button><span id="vrSlot"></span></div>
+    <div class="btns"><button class="big" id="playBtn">Start a new adventure</button><button class="big alt" id="contBtn" hidden></button><button class="big alt" id="netStart">Play together online</button><button class="big alt" id="meetBtn">Meet the Professor</button><button class="big alt" id="padStart" hidden>Controller</button><span id="vrSlot"></span></div>
     <details class="code"><summary>Have a save code from another device?</summary><textarea id="startCode" aria-label="Save code" placeholder="Paste your save code here"></textarea><button class="big alt" id="startLoad">Load and play</button> <span id="startNote" role="status"></span></details>
     <style>.code{margin:-6px 0 16px;font-size:15px}.code summary{cursor:pointer;font-weight:700;min-height:32px}.code textarea{width:100%;min-height:60px;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid #b9d6d0;padding:8px;margin:6px 0}#startNote{font-weight:700;color:#c0392b}</style>
     <div class="how">
       <div><b>In VR (Meta Quest)</b><ul><li>Left stick: walk, and swim in the lake. Right stick: turn</li><li>Hold the trigger, swing, let go: throw a Catch Orb</li><li>Grip button: your partner attacks where you point</li><li>Right stick up or down: pick another attack</li><li>X or A: switch partner. B: day or night</li><li>Y: switch between 1st and 3rd person</li><li>In a gym or rival battle you are your critter. Left stick: move. A: jump, fly or swim up. Y: fly or swim down. B: dodge. Trigger or grip: attack. Hold the left stick pressed: stop the battle</li><li>Hold the left stick pressed while exploring: explore as your critter, and back</li><li>Left trigger: map, Critterdex, Combine or Badges on your tablet</li></ul></div>
-      <div><b>On a computer</b><ul><li>WASD or arrows: walk, and swim in the lake. Drag the mouse: look</li><li>Click or Space: throw. Right-click or F: attack</li><li>1, 2, 3 or the mouse wheel: pick another attack</li><li>V: switch between 1st and 3rd person</li><li>N: day or night. C: your team, badges, Critterdex and combining</li><li>H: wave at your friends when you play together</li><li>In a gym or rival battle you are your critter. WASD: move. Space: jump, fly or swim up. Q: fly or swim down. E: dodge. Click or F: attack</li><li>Team &amp; Save, then <b>Explore as your critter</b>: walk, run (Shift), swim, fly and climb trees as your partner. Same keys as in a gym battle</li></ul><b>On a phone or tablet</b><ul><li>Left stick: walk, and swim in the lake. Right stick: look around</li><li>Tap the screen or Throw: throw. Attack: your partner attacks. Once it knows more attacks, tap 1, 2 or 3</li><li>Team &amp; Save: play with friends, turn the music on or off, and switch between 1st and 3rd person</li><li>Tap the box at the top left to fold it away, and tap the small tab to open it again</li><li>In a gym or rival battle you are your critter: move with the stick, and tap Jump, Dodge or an attack. Critters with wings have Up and Down buttons to fly. Water critters use them to swim: the battle circle fills with water</li><li>Team &amp; Save, then <b>Explore as your critter</b>: walk, run, swim, fly and climb trees as your partner. Push the walk stick all the way to run, and look around with the look stick or by dragging the screen</li></ul></div>
+      <div><b>On a computer</b><ul><li>WASD or arrows: walk, and swim in the lake. Drag the mouse: look</li><li>Click or Space: throw. Right-click or F: attack</li><li>1, 2, 3 or the mouse wheel: pick another attack</li><li>V: switch between 1st and 3rd person</li><li>N: day or night. C: your team, badges, Critterdex and combining</li><li>H: wave at your friends when you play together</li><li>In a gym or rival battle you are your critter. WASD: move. Space: jump, fly or swim up. Q: fly or swim down. E: dodge. Click or F: attack</li><li>Team &amp; Save, then <b>Explore as your critter</b>: walk, run (Shift), swim, fly and climb trees as your partner. Same keys as in a gym battle</li><li><b>PlayStation-style controller:</b> plug it in and press any button. Sticks: walk and look. R2: throw. L2: attack. Start: menu, where <b>Controller</b> shows every button</li></ul><b>On a phone or tablet</b><ul><li>Left stick: walk, and swim in the lake. Right stick: look around</li><li>Tap the screen or Throw: throw. Attack: your partner attacks. Once it knows more attacks, tap 1, 2 or 3</li><li>Team &amp; Save: play with friends, turn the music on or off, and switch between 1st and 3rd person</li><li>Tap the box at the top left to fold it away, and tap the small tab to open it again</li><li>In a gym or rival battle you are your critter: move with the stick, and tap Jump, Dodge or an attack. Critters with wings have Up and Down buttons to fly. Water critters use them to swim: the battle circle fills with water</li><li>Team &amp; Save, then <b>Explore as your critter</b>: walk, run, swim, fly and climb trees as your partner. Push the walk stick all the way to run, and look around with the look stick or by dragging the screen</li></ul></div>
     </div>
     <p class="tip">Every battle gives your partner XP. It evolves at <b>level 25</b>, <b>level 55</b> and <b>level 75</b> (its golden Elder form). It learns a <b>second attack</b> at its second form and a <b>third</b> at its third form: strong attacks hit harder but take longer to recharge. From 50 up to <b>level 100</b> its attacks keep getting stronger. You can also <b>combine</b> matching critters: 2 extras make the one you keep evolve, and each extra gives an Elder 2 more levels. Every type is great against some types and weak against others: water is great against fire! The Type guide in Team &amp; Save shows them all. Battle a critter until it says <b>Tired</b> to catch it easily, but be quick: after a moment it runs away, and if you don't catch it in time it gets its strength back. Stop attacking once it is tired: hitting a tired critter too many times hurts your partner too. Bring hurt critters to Nurse Sandy at the <b>Critter Hospital</b> (the pink heart on your map), and pick them up after 2 days and nights. Catch every regular critter to unlock the three mythic critters. Catch the mythics to unlock a legendary critter, which only mythic partners can hurt. <b>Ten rivals</b> are waiting around the map, one after another. Follow the light beam, stand on the paw print and battle them right there, in the forest, in the lake or on the volcano. Every rival you beat gives you a badge, and once you have beaten all ten, the top trainers in the <b>Critter Gym</b> will battle you for theirs. And keep your eyes open: the forest is full of <b>secret badges</b>!</p>
   </div>
@@ -154,7 +154,7 @@ h2{font-size:22px;margin:0 0 10px}
   <div class="tr"><button id="waveBtn" hidden>Wave</button><button id="stopBtn">Stop battle</button><button id="nightBtn">Make it night</button><button id="dexBtn">Team &amp; Save <span id="dexCount"></span></button></div>
   <div id="toast"></div>
   <div id="cross"></div>
-  <div id="hint"><span>Drag to look · Click or Space: throw · Right-click or F: attack · 1 2 3: pick attack · V: view · N: night · M: music · C: menu</span><span id="hintB"></span></div>
+  <div id="hint"><span>Drag to look · Click or Space: throw · Right-click or F: attack · 1 2 3: pick attack · V: view · N: night · M: music · C: menu</span><span id="hintB"></span><span id="hintP"></span></div>
   <div id="sigs" aria-label="Attacks"></div>
   <div id="touch" hidden><div class="joy" id="joyL" aria-label="Walk stick"><i></i><span>WALK</span></div><div class="tbtns"><button id="tAtk">Attack</button><button id="tThrow">Throw</button></div><div class="joy" id="joyR" aria-label="Look stick"><i></i><span>LOOK</span></div><div id="bt"><button id="bDown" hidden><span>Down</span></button><button id="bUp"><span>Jump</span></button><button id="bDodge"><span>Dodge</span><u></u></button></div></div>
 </div>
@@ -191,7 +191,7 @@ h2{font-size:22px;margin:0 0 10px}
 </style>
 <div id="dex" hidden><div class="panel"><div class="dtop"><button class="big alt" id="dexHome" hidden>Menu</button><button class="big" id="dexClose">Back to the forest</button><button class="big alt" id="saveNow">Save now</button><div id="saveNote" role="status"></div></div>
   <div class="dp" data-page="menu"><div id="dexMenu"><button data-p="team"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#fff"><ellipse cx="24" cy="32" rx="11" ry="9"/><ellipse cx="10" cy="22" rx="4.5" ry="6"/><ellipse cx="19" cy="13" rx="4.5" ry="6.5"/><ellipse cx="29" cy="13" rx="4.5" ry="6.5"/><ellipse cx="38" cy="22" rx="4.5" ry="6"/></g></svg><b>Your team</b><span id="mnTeam"></span></button><button data-p="badges"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 4h8l4 14h-8zM34 4h-8l-4 14h8z" fill="#fff"/><circle cx="24" cy="30" r="14" fill="#ffd23f" stroke="#fff" stroke-width="3"/><path d="M24 21l2.8 5.8 6.4.8-4.7 4.4 1.2 6.3-5.7-3.1-5.7 3.1 1.2-6.3-4.7-4.4 6.4-.8z" fill="#fff"/></svg><b>Badges &amp; Gym</b><span id="mnBdg"></span></button><button data-p="types"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#fff" stroke-width="3"><circle cx="24" cy="14" r="10" fill="#ff7a3d"/><circle cx="14" cy="32" r="10" fill="#3aa0ff"/><circle cx="34" cy="32" r="10" fill="#3fc45a"/></g></svg><b>Type guide</b><span id="mnTyp"></span></button><button data-p="dex"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12C18 7 10 7 4 9v29c6-2 14-2 20 3 6-5 14-5 20-3V9c-6-2-14-2-20 3z" fill="#fff"/><path d="M24 12v29" stroke="#d6336c" stroke-width="3"/><path d="M9 17c4-1 7 0 10 2M9 24c4-1 7 0 10 2M39 17c-4-1-7 0-10 2M39 24c-4-1-7 0-10 2" stroke="#d6336c" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><b>Critterdex</b><span id="mnDex"></span></button></div>
-  <div class="opts"><button id="exBtn" aria-pressed="false">Explore as your critter: off</button><button id="friendsBtn">Friends</button><button id="musicBtn">Music on</button><button id="viewBtn"></button></div>
+  <div class="opts"><button id="exBtn" aria-pressed="false">Explore as your critter: off</button><button id="friendsBtn">Friends</button><button id="musicBtn">Music on</button><button id="viewBtn"></button><button id="padOpenBtn">Controller</button></div>
   <details class="save"><summary>Move your team to another device</summary><p>The game saves by itself after every catch, level-up and evolution. To play on another device, copy the save code here, then paste it there.</p>
     <div class="row"><button id="copyCode">Copy save code</button><button id="loadCode">Load from code</button></div>
     <textarea id="codeBox" aria-label="Save code" placeholder="Paste a save code here, then press Load from code"></textarea></details></div>
@@ -210,6 +210,35 @@ h2{font-size:22px;margin:0 0 10px}
 </style>
 <div id="bdgCard" role="status" hidden><img class="pan" id="bdgPan" alt=""><img class="md2" id="bdgMed" alt=""><div id="bdgName"></div></div>
 <div id="mergeBox" role="dialog" aria-modal="true" aria-labelledby="mergeTitle" hidden><div class="panel"><h2 id="mergeTitle"></h2><div id="mergeBody"></div><div class="mgb"><button class="big" id="mergeNo">Not now</button><button class="big" id="mergeYes">Yes, combine!</button></div></div></div>
+
+<style>
+#padBox{position:fixed;inset:0;overflow:auto;display:grid;place-items:center;padding:16px;background:#05121cdd;z-index:35}#padBox .panel{max-width:760px}#padBox h2{margin:0 0 4px;font-size:28px;color:#0f6b6b}#padBox p{margin:4px 0 10px;font-size:16px}
+#padPic{display:block;width:min(100%,430px);margin:4px auto 10px}#padPic .bd{fill:#22456b;stroke:#3df5ff;stroke-width:3}#padPic [data-b]{fill:#0d2138;stroke:#8fb6d6;stroke-width:2.5}#padPic .g{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}#padPic text{font:800 12px 'Baloo 2',system-ui,sans-serif;fill:#fff;text-anchor:middle;pointer-events:none}
+#padPic .lit{fill:#3fc45a;stroke:#fff}#padPic .ask{fill:#ff8a1f;stroke:#fff;animation:padask .8s ease-in-out infinite alternate}@keyframes padask{from{fill:#ffc27a}}
+#padHow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:15px;margin-bottom:14px}#padHow>div{background:#eaf6f3;border-radius:16px;padding:10px 14px}#padHow dl{margin:4px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px}#padHow dt{font-weight:800;color:#7a3fd0}#padHow dd{margin:0}@media(max-width:600px){#padHow{grid-template-columns:1fr}}
+#padSet{text-align:center;margin-bottom:12px}#padStep{font-weight:800;color:#5b7285}#padAsk{font-weight:800;font-size:clamp(26px,5vw,38px);line-height:1.15;color:#a8420c}#padAsk2{min-height:24px;font-size:18px}#padNote{font-weight:800;color:#a8420c;min-height:24px;text-align:center}.padr{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#padPill{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;background:#0f6b6b;color:#fff;border-radius:99px;padding:8px 22px;font-weight:800;font-size:17px;max-width:92vw;text-align:center;pointer-events:none;box-shadow:0 6px 20px #0006}
+body.pad .padf{outline:5px solid #ff8a1f!important;outline-offset:3px;border-radius:20px}#hintP{display:none}body.pad #hint>span{display:none!important}body.pad #hint>#hintP{display:inline!important}
+</style>
+<div id="padPill" role="status" hidden></div>
+<div id="padBox" role="dialog" aria-modal="true" aria-labelledby="padTitle" hidden><div class="panel"><h2 id="padTitle">Controller</h2>
+  <p id="padOff">Plug a PlayStation-style controller into the computer, then <b>press any button</b> on it. If nothing happens, click this page once and press again.</p><p id="padState">Connected! Press the buttons to see them light up. If the wrong one lights up, choose <b>Set up my buttons</b>.</p>
+  <svg id="padPic" viewBox="0 0 430 250" role="img" aria-label="Picture of a controller">
+    <rect data-b="l2" x="66" y="6" width="74" height="22" rx="9"/><rect data-b="l1" x="62" y="33" width="82" height="18" rx="8"/><rect data-b="r2" x="290" y="6" width="74" height="22" rx="9"/><rect data-b="r1" x="286" y="33" width="82" height="18" rx="8"/><text x="103" y="21">L2</text><text x="103" y="46">L1</text><text x="327" y="21">R2</text><text x="327" y="46">R1</text>
+    <path class="bd" d="M92 56h246c34 0 52 22 60 62l17 84c6 32-32 48-52 20l-30-42H97l-30 42c-20 28-58 12-52-20l17-84c8-40 26-62 60-62z"/>
+    <rect data-b="u" x="91" y="74" width="22" height="25" rx="5"/><rect data-b="d" x="91" y="125" width="22" height="25" rx="5"/><rect data-b="l" x="64" y="101" width="25" height="22" rx="5"/><rect data-b="r" x="115" y="101" width="25" height="22" rx="5"/>
+    <circle data-b="t" cx="327" cy="84" r="17"/><circle data-b="x" cx="327" cy="140" r="17"/><circle data-b="s" cx="299" cy="112" r="17"/><circle data-b="o" cx="355" cy="112" r="17"/>
+    <path class="g" stroke="#5dff9a" d="M327 76l8 14h-16z"/><path class="g" stroke="#8fc7ff" d="M320 133l14 14M334 133l-14 14"/><rect class="g" stroke="#ff9ad5" x="292" y="105" width="14" height="14"/><circle class="g" stroke="#ff8a7a" cx="355" cy="112" r="8"/>
+    <rect data-b="sel" x="160" y="78" width="34" height="14" rx="7"/><rect data-b="st" x="236" y="78" width="34" height="14" rx="7"/><text x="177" y="108">Select</text><text x="253" y="108">Start</text>
+    <circle data-b="l3" cx="160" cy="152" r="25"/><circle data-b="r3" cx="270" cy="152" r="25"/><text x="160" y="156">Move</text><text x="270" y="156">Look</text></svg>
+  <div id="padSet" hidden><p>Let's teach the game your controller. If it has an <b>ANALOG</b> button, press that first so its light is on.</p><div id="padStep"></div><div id="padAsk" role="status"></div><div id="padAsk2"></div><div class="padr" style="margin-top:12px"><button class="big alt" id="padSkip">I don't have this one</button><button class="big quiet" id="padCancel">Do this later</button></div></div>
+  <p id="padNote" role="status"></p>
+  <div id="padHow"><div><b>As the explorer</b><dl><dt>Left stick</dt><dd>walk (press it in: run)</dd><dt>Right stick</dt><dd>look (press it in: change view)</dd><dt>R2 or ✕</dt><dd>throw a Catch Orb</dd><dt>L2 or ▢</dt><dd>your partner attacks</dd></dl></div>
+    <div><b>As your critter, and in battles</b><dl><dt>Left stick</dt><dd>move (all the way: run)</dd><dt>✕</dt><dd>jump, hold to fly or swim up</dd><dt>L2</dt><dd>fly or swim down</dd><dt>○</dt><dd>dodge</dd><dt>R2 or ▢</dt><dd>attack</dd></dl></div>
+    <div><b>Always</b><dl><dt>△</dt><dd>switch critter</dd><dt>L1, R1</dt><dd>pick another attack</dd><dt>D-pad</dt><dd>left, up, right: attack 1, 2, 3. Down: wave at friends</dd></dl></div>
+    <div><b>Menus</b><dl><dt>Start</dt><dd>open and close Team &amp; Save (can also say Options)</dd><dt>Select</dt><dd>day or night. In a battle, press twice to stop (can also say Share)</dd><dt>✕, ○</dt><dd>choose, go back</dd></dl></div></div>
+  <div class="padr" id="padBtns"><button class="big" id="padClose">Done</button><button class="big alt" id="padSetup">Set up my buttons</button></div>
+</div></div>
 
 <style>
 #netBox{position:fixed;inset:0;overflow:auto;display:grid;place-items:center;padding:16px;background:#05121cdd;z-index:30}#netBox[hidden]{display:none}#netBox .panel{max-width:520px}#netBox h2{margin:0 0 6px;font-size:28px;color:#0f6b6b}#netBox p{margin:4px 0 12px;font-size:16px}
@@ -4509,7 +4538,7 @@ function pickSig(i,use){if(!partner||partner.evo||isIntro())return false;const m
   if(i>=n){msg(cname(m.key,m.stage)+' learns its '+(i===1?'second':'third')+' attack at level '+EVO_LV[i-1]+'!');return false;}
   if(sigOf(m)!==i){m.atk=i;sfx('click');updateHud();save();}atkShow(2.6);if(use)partnerAttack(aimO(),aimD());return true;}
 function nextSig(d){if(!partner)return false;const m=partner.mem,n=knows(m.key,m.stage);if(n<2){msg(cname(m.key,m.stage)+' learns its second attack at level '+EVO_LV[0]+'!');return false;}return pickSig((sigOf(m)+d+n)%n,false);}
-const HOW_SIG=()=>renderer.xr.isPresenting?'Right stick up or down picks an attack.':isTouchDev?'Tap 1, 2 or 3 to attack.':'Press 1, 2 or 3 to pick an attack.';
+const HOW_SIG=()=>renderer.xr.isPresenting?'Right stick up or down picks an attack.':PAD.on?'L1 or R1 picks an attack.':isTouchDev?'Tap 1, 2 or 3 to attack.':'Press 1, 2 or 3 to pick an attack.';
 // the buttons on a screen: name, damage, and a bar that empties while it recharges
 let sigKey='',sigBar=null;
 function drawSigs(){const el=$('sigs');const tb=$('tAtk').parentNode;if(!partner){if(sigKey){sigKey='';el.innerHTML='';sigBar=null;tb.className='tbtns';if($('sigNm'))$('sigNm').textContent='';}return;}const m=partner.mem,n=knows(m.key,m.stage),on=sigOf(m),d=pStats(m).dmg,key=[m.key,n,on,Math.round(d*10)].join();if(key===sigKey)return;sigKey=key;
@@ -4833,7 +4862,7 @@ renderer.xr.addEventListener('sessionstart',()=>{const s=renderer.xr.getSession(
   if(wantPortal){wantPortal=false;PT.hintPlaced=false;portalBegin();}});
 renderer.xr.addEventListener('sessionend',()=>{portalOff();rig.rotation.set(0,yaw,0);});
 const canvas=renderer.domElement,keys={};let drag=null,lockTried=false,touchWalk=false;
-const playing=()=>started&&$('dex').hidden&&$('netBox').hidden&&!renderer.xr.isPresenting;
+const playing=()=>started&&$('dex').hidden&&$('netBox').hidden&&$('padBox').hidden&&!renderer.xr.isPresenting;
 function tryLock(){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('mousedown',e=>{if(!playing())return;if(e.button===2){partnerAttack(aimO(),aimD());return;}
@@ -4870,7 +4899,7 @@ addEventListener('blur',letGo);addEventListener('pagehide',letGo);addEventListen
 {const press=(id,f)=>{const el=$(id);let last=-1e4;el.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;last=performance.now();f(e);});el.addEventListener('click',e=>{if(performance.now()-last>900)f(e);});};
   press('tAtk',()=>partnerAttack(aimO(),aimD()));press('tThrow',throwDesktop);press('sigs',e=>{const b=e.target.closest('button[data-i]');if(b)pickSig(+b.dataset.i,true);});}
 canvas.addEventListener('wheel',e=>{if(!playing()||performance.now()-(nextSig.w||0)<160||Math.abs(e.deltaY)<4)return;nextSig.w=performance.now();nextSig(e.deltaY>0?1:-1);},{passive:true});
-addEventListener('keydown',e=>{if(!$('netBox').hidden)return;keys[e.code]=true;if(isIntro()){if(e.code==='Escape')endIntro();return;}if(isBdg()){if(['Escape','Space','Enter'].includes(e.code)){e.preventDefault();badgeSkip();}return;}if(!started)return;
+addEventListener('keydown',e=>{if(!$('netBox').hidden||!$('padBox').hidden)return;keys[e.code]=true;if(isIntro()){if(e.code==='Escape')endIntro();return;}if(isBdg()){if(['Escape','Space','Enter'].includes(e.code)){e.preventDefault();badgeSkip();}return;}if(!started)return;
   if(e.code==='Escape'&&!$('mergeBox').hidden){closeMerge();return;}if(e.code==='KeyC'){toggleDex($('dex').hidden);return;}if(!playing())return;
   if(bOn()||EX.act){if(e.code==='Space'){e.preventDefault();if(!e.repeat)BT.jq=.18;}if(e.code==='KeyE'&&!e.repeat)bDodge();}else if(e.code==='Space'){e.preventDefault();throwDesktop();}if(e.code==='KeyF')partnerAttack(aimO(),aimD());
   if(/^(Digit|Numpad)[123]$/.test(e.code)&&!e.repeat)pickSig(+e.code.slice(-1)-1,true);if(e.code==='KeyR')nextSig(1);
@@ -4980,7 +5009,8 @@ function desktopMove(dt){const f=V(-Math.sin(yaw),0,-Math.cos(yaw)),r=V(Math.cos
   if(keys.KeyW||keys.ArrowUp||touchWalk)mf++;if(keys.KeyS||keys.ArrowDown)mf--;if(keys.KeyD)mr++;if(keys.KeyA)mr--;
   if(keys.ArrowLeft||keys.KeyQ)yaw+=dt*1.8;if(keys.ArrowRight||keys.KeyE)yaw-=dt*1.8;
   const J=window.__JOY;if(J){const dz=v=>Math.abs(v)<.15?0:(v-Math.sign(v)*.15)/.85;mf-=dz(J.L.y);mr+=dz(J.L.x);yaw-=dz(J.R.x)*dt*2.4;pitch=Math.max(-1.3,Math.min(1.3,pitch-dz(J.R.y)*dt*1.7));}
-  if(!$('dex').hidden||!$('netBox').hidden){mf=mr=0;}const ml=Math.hypot(mf,mr);if(ml>1){mf/=ml;mr/=ml;}const sp=(keys.ShiftLeft?7:4.5)*SW.v,M=V3.mv,wx=(f.x*mf+r.x*mr)*sp,wz=(f.z*mf+r.z*mr)*sp,mk=V3.flat?ease(wx||wz?9:12,dt):1;M.x+=(wx-M.x)*mk;M.z+=(wz-M.z)*mk;if(!wx&&!wz&&M.x*M.x+M.z*M.z<.004)M.x=M.z=0;rig.position.x+=M.x*dt;rig.position.z+=M.z*dt;rig.rotation.y=yaw;camera.rotation.x=pitch;}
+  mf-=PAD.L.y;mr+=PAD.L.x;yaw-=PAD.R.x*dt*2.6;pitch=Math.max(-1.3,Math.min(1.3,pitch-PAD.R.y*dt*1.8));
+  if(!$('dex').hidden||!$('netBox').hidden){mf=mr=0;}const ml=Math.hypot(mf,mr);if(ml>1){mf/=ml;mr/=ml;}const sp=(keys.ShiftLeft||PAD.run?7:4.5)*SW.v,M=V3.mv,wx=(f.x*mf+r.x*mr)*sp,wz=(f.z*mf+r.z*mr)*sp,mk=V3.flat?ease(wx||wz?9:12,dt):1;M.x+=(wx-M.x)*mk;M.z+=(wz-M.z)*mk;if(!wx&&!wz&&M.x*M.x+M.z*M.z<.004)M.x=M.z=0;rig.position.x+=M.x*dt;rig.position.z+=M.z*dt;rig.rotation.y=yaw;camera.rotation.x=pitch;}
 
 /* ================= per-frame ================= */
 function bob(o,moving,dt){if(o.dgl)dgOff(o);const m=o.mo,u=o.b.userData;
@@ -6532,11 +6562,12 @@ function bNew(P,enter=0){bWaterWant();BT.P=P;BT.leap=false;BT.wi=false;BT.vy=0;B
 function bRest(P){P.swim=!!SPECIES[P.key].swim;P.tl=0;P.g.position.y=Math.min(P.g.position.y,GH+2.5);P.b.position.x=0;if(P.pg)P.pg=null;P.air=false;P.alt=0;if(P.b.userData.fold!==undefined)P.b.userData.fold=true;const sp=SPECIES[P.key];P.sh.position.y=.025;P.sh.visible=!P.fly&&!sp.swim&&!sp.stream;}
 /* ---------- controls ---------- */
 const bName=()=>partner?cname(partner.key,partner.stage):'your critter';
-function bHow(){const sw=BW.on&&bSwim(partner);if(sw)return'You are '+bName()+'! '+(renderer.xr.isPresenting?'Left stick: swim. A: up, and leap out of the water. Y: dive. B: dodge. Trigger: attack.':isTouchDev?'Swim up and down, and hold Up to leap out!':'Space: swim up and leap out. Q: dive. E: dodge. Click: attack.');const f=partner&&bFlies(partner);return'You are '+bName()+'! '+(renderer.xr.isPresenting?'Left stick: move. '+(f?'Hold A: fly up. Y: fly down. Fly over the whole gym! ':'A: jump. ')+'B: dodge. Trigger: attack.':isTouchDev?(f?'Hold Up to fly over the whole gym. ':'')+(f?'Dodge':'Jump or Dodge')+' out of the orange ring!':(f?'Hold Space: fly up, over the whole gym. Q: down. ':'Space: jump. ')+'E: dodge. Click: attack.');}
+function bHow(){const sw=BW.on&&bSwim(partner);if(sw)return'You are '+bName()+'! '+(renderer.xr.isPresenting?'Left stick: swim. A: up, and leap out of the water. Y: dive. B: dodge. Trigger: attack.':PAD.on?'✕: swim up and leap out. L2: dive. ○: dodge. R2: attack.':isTouchDev?'Swim up and down, and hold Up to leap out!':'Space: swim up and leap out. Q: dive. E: dodge. Click: attack.');const f=partner&&bFlies(partner);return'You are '+bName()+'! '+(renderer.xr.isPresenting?'Left stick: move. '+(f?'Hold A: fly up. Y: fly down. Fly over the whole gym! ':'A: jump. ')+'B: dodge. Trigger: attack.':PAD.on?padCan(f):isTouchDev?(f?'Hold Up to fly over the whole gym. ':'')+(f?'Dodge':'Jump or Dodge')+' out of the orange ring!':(f?'Hold Space: fly up, over the whole gym. Q: down. ':'Space: jump. ')+'E: dodge. Click: attack.');}
 function bButtons(){if(!partner)return;const f=bUD(partner);$('bUp').querySelector('span').textContent=f?'Up':'Jump';$('bDown').hidden=!f;$('hintB').textContent='WASD: move · '+(f?'Space: up · Q: down':'Space: jump')+' · E: dodge · Click or F: attack · 1 2 3: pick attack · X: switch critter';}
-function battleInput(dt){let mf=0,mr=0;const xr=renderer.xr.isPresenting,free=$('dex').hidden&&$('netBox').hidden;if(xr)return;BT.up=BT.dn=false;
+function battleInput(dt){let mf=0,mr=0;const xr=renderer.xr.isPresenting,free=$('dex').hidden&&$('netBox').hidden&&$('padBox').hidden;if(xr)return;BT.up=BT.dn=false;
   if(free){if(keys.KeyW||keys.ArrowUp)mf++;if(keys.KeyS||keys.ArrowDown)mf--;if(keys.KeyD)mr++;if(keys.KeyA)mr--;if(keys.ArrowLeft)yaw+=dt*2;if(keys.ArrowRight)yaw-=dt*2;const J=window.__JOY,dz=v=>Math.abs(v)<.15?0:(v-Math.sign(v)*.15)/.85;if(J){mf-=dz(J.L.y);mr+=dz(J.L.x);if(EX.act){yaw-=dz(J.R.x)*dt*2.4;pitch=clampN(pitch-dz(J.R.y)*dt*1.7,-1.25,.95);}}
-    BT.up=!!keys.Space||BT.tu||BT.mu==='bUp';BT.dn=!!keys.KeyQ||BT.td||BT.mu==='bDown';}
+    mf-=PAD.L.y;mr+=PAD.L.x;if(PAD.R.x||PAD.R.y){yaw-=PAD.R.x*dt*2.6;pitch=clampN(pitch-PAD.R.y*dt*1.8,-1.25,.95);}
+    BT.up=!!keys.Space||PAD.up||BT.tu||BT.mu==='bUp';BT.dn=!!keys.KeyQ||PAD.dn||BT.td||BT.mu==='bDown';}
   const l=Math.hypot(mf,mr);if(l>1){mf/=l;mr/=l;}BT.mf=mf;BT.mr=mr;const s=Math.sin(yaw),c=Math.cos(yaw);BT.mx=-s*mf+c*mr;BT.mz=-c*mf-s*mr;}
 // a quick roll the way you are moving; standing still, it is a step to the side
 function bDodge(){if(!(bOn()||EX.act&&EX.st==='go')||!partner||partner.evo||BT.rcd>0||BT.roll>0||GM&&GM.end)return false;const P=partner,F=EX.act?P.faceT>0&&P.face:bFoe();let x=BT.mx,z=BT.mz,l=Math.hypot(x,z);if(l<.2){const q=F?F.g.position:EX.act?{x:P.g.position.x+Math.sin(P.g.rotation.y),z:P.g.position.z+Math.cos(P.g.rotation.y)}:BT.c,dx=q.x-P.g.position.x,dz=q.z-P.g.position.z;BT.rd=-BT.rd;x=-dz*BT.rd;z=dx*BT.rd;l=Math.hypot(x,z)||1;
@@ -6725,13 +6756,13 @@ function exLeave(land){if(!EX.act)return;EX.act=false;const P=partner,h=playerPo
   rig.position.x+=x-h.x;rig.position.z+=z-h.z;rig.position.y=y;EX.dive=EX.wet=false;V3.L=0;
   if(P&&P===EX.P){P.cs=0;bRest(P);P.tl=0;if(P.b)P.b.rotation.set(0,0,0);P.b.position.x=0;if(P.b.userData.arms)for(const a of P.b.userData.arms){a.rotation.x*=.2;a.rotation.y*=.2;a.rotation.z*=.2;}const f=fwdFlat(),k=.9+P.g.scale.x*.6;let X=x-f.z*k+f.x*.6,Z=z+f.x*k+f.z*.6;if(!walkOK(X,Z)||EX.cave&&!inCaveFloor(X,Z)){X=x;Z=z;}P.g.position.set(X,lw?Math.max(standY(X,Z),WL-.3):by!==null&&EX.gr?by:standY(X,Z),Z);if(P.kids)for(const q of P.kids)q.g.position.copy(P.g.position);if(P.segs){dropSegs(P);makeSegs(P);}P.mo.px=null;P.mo.vx=P.mo.vz=0;P.mo.go=false;}
   EX.cave=false;EX.P=null;EX.cut=0;tpCam.near=.05;V3.mv.set(0,0,0);V3.last.set(1e9,0,0);if(renderer.xr.isPresenting){V3.jump=true;V3.on3=!V3.vr;bBlink();}for(const r of BT.rings)r.visible=false;BT.roll=0;BT.leap=false;BT.alt=0;$('hud').classList.remove('battle','crit','rv');RV.cls=false;$('stopBtn').textContent='Stop battle';for(const S of sticks)S.free();}
-function exHow(){const P=partner,xr=renderer.xr.isPresenting,t=isTouchDev,f=bFlies(P),w=canSwimKey(P.key),m=exMonkey(P),c=exClimbs(P);return'You are '+bName()+'! '+(xr?'Left stick: move. ':t?'':'WASD: move. Shift: run. ')+(f?(xr?'Hold A: fly up. Y: down.':t?'Hold Up to soar into the sky!':'Hold Space: soar into the sky! Q: down.'):m?'Walk into a tree to climb it, then jump to swing on the vines!':c?(P.key==='tintoe'?'You change color wherever you go! ':'')+'Walk into a tree to climb it!'+(w?' Go into the lake to swim!':''):w?'Go into the lake to swim!':'');}
+function exHow(){const P=partner,xr=renderer.xr.isPresenting,t=isTouchDev,f=bFlies(P),w=canSwimKey(P.key),m=exMonkey(P),c=exClimbs(P);return'You are '+bName()+'! '+(xr?'Left stick: move. ':PAD.on?'Left stick: move. ':t?'':'WASD: move. Shift: run. ')+(f?(xr?'Hold A: fly up. Y: down.':PAD.on?'Hold ✕: soar into the sky! L2: down.':t?'Hold Up to soar into the sky!':'Hold Space: soar into the sky! Q: down.'):m?'Walk into a tree to climb it, then jump to swing on the vines!':c?(P.key==='tintoe'?'You change color wherever you go! ':'')+'Walk into a tree to climb it!'+(w?' Go into the lake to swim!':''):w?'Go into the lake to swim!':'');}
 function exButtons(){if(!partner)return;const P=partner,ud=exUD(P),hang=EX.st==='climb'||EX.st==='swing',k=ud+','+hang;if(k===EX.bk)return;EX.bk=k;$('bUp').querySelector('span').textContent=ud?'Up':hang?EX.st==='swing'?'Let go':'Leap':'Jump';$('bDown').hidden=!ud;$('hud').classList.toggle('ud',!!ud);
   $('hintB').textContent='WASD: move · Shift: run · '+(ud?'Space: up · Q: down':hang?'Space: leap off':'Space: jump')+' · E: dodge · Click: attack · X: switch · C: team';}
 /* ---------- every frame, before anything moves ---------- */
 function exTick(dt){const want=exCan();if(want!==EX.act){if(want)exEnter();else exLeave();}
   if(EX.on&&!GM&&started&&!partner&&!EV&&!CIN&&firstFree()<0){EX.on=false;try{localStorage.setItem('critterQuestAsCritter','0');}catch(e){}exLabel();msg('Everyone needs a rest, so you are the explorer again.');}
-  if(!EX.act)return;battleInput(dt);if(!renderer.xr.isPresenting){BT.fast=!!(keys.ShiftLeft||keys.ShiftRight)||isTouchDev&&Math.hypot(BT.mf,BT.mr)>.94;}else BT.fast=Math.hypot(BT.mx,BT.mz)>.94;
+  if(!EX.act)return;battleInput(dt);if(!renderer.xr.isPresenting){BT.fast=!!(keys.ShiftLeft||keys.ShiftRight)||PAD.run||Math.hypot(PAD.L.x,PAD.L.y)>.94||isTouchDev&&Math.hypot(BT.mf,BT.mr)>.94;}else BT.fast=Math.hypot(BT.mx,BT.mz)>.94;
   if(EX.tip>0&&(EX.tip-=dt)<=0&&!rvOn())msg(exHow());const b=$('bDodge').lastElementChild,k=BT.rcd>0?BT.rcd/1.15:0;if(BT.bk!==k){BT.bk=k;b.style.transform='scaleY('+k.toFixed(2)+')';}exButtons();}
 /* ---------- your critter ---------- */
 function exCritter(P,dt){if(P.faint>0){rvDown(P,dt);return;}const p=P.g.position,m=P.mo,sc=P.g.scale.x,H=exSize(P),S=V3.size,xr=renderer.xr.isPresenting,fl=bFlies(P),sw=canSwimKey(P.key),ho=SPECIES[P.key].swim?.45:P.fly?.3:0,R=clampN(Math.min(S.w,S.l)*.45,.2,.9),x0=p.x,y0=p.y,z0=p.z;
@@ -6818,7 +6849,7 @@ const vGrip=(v,s,a,o=V())=>o.set(v.x+v.dx*Math.sin(a)*s,v.y-Math.cos(a)*s,v.z+v.
 function exVine(x,z,y,r,dx,dz,not){let b=null,bs=1e9;for(const v of VINES.list){if(v===not||v.held)continue;const X=v.x-x,Z=v.z-z,d=Math.hypot(X,Z);if(d>r||y<v.y-v.L-5||y>v.y+5)continue;let s=d;if(dx||dz){const c=d>.01?(X*dx+Z*dz)/d:0;if(c<.45)continue;s=d*(1.8-c);}if(s<bs){bs=s;b=v;}}return b;}
 function exVineFree(){if(EX.vn){EX.vn.held=false;EX.vn=null;}}
 function exSetDir(v,dx,dz){const l=Math.hypot(dx,dz);if(l<.01)return;if(Math.abs(v.a)>.06&&v.dx*dx+v.dz*dz<0){v.dx=-v.dx;v.dz=-v.dz;v.a=-v.a;v.o=-v.o;return;}v.dx=dx/l;v.dz=dz/l;}
-function exHold(P,v,s,a,o){exVineFree();EX.st='swing';EX.dead=0;EX.vn=v;v.held=true;EX.vs=s;v.a=a;v.o=o;VINES.move(v);EX.gr=false;BT.vy=0;BT.alt=0;BT.jq=0;EX.leap=BT.leap=false;exLeaves({x:P.g.position.x,y:P.g.position.y+exSize(P),z:P.g.position.z},4);EX.vtold=true;if(!EX.told3){EX.told3=true;msg(renderer.xr.isPresenting?'Push the stick to swing from vine to vine! A: let go.':isTouchDev?'Push the stick to swing from vine to vine!':'Hold a direction to swing from vine to vine! Space: let go.');}}
+function exHold(P,v,s,a,o){exVineFree();EX.st='swing';EX.dead=0;EX.vn=v;v.held=true;EX.vs=s;v.a=a;v.o=o;VINES.move(v);EX.gr=false;BT.vy=0;BT.alt=0;BT.jq=0;EX.leap=BT.leap=false;exLeaves({x:P.g.position.x,y:P.g.position.y+exSize(P),z:P.g.position.z},4);EX.vtold=true;if(!EX.told3){EX.told3=true;msg(renderer.xr.isPresenting?'Push the stick to swing from vine to vine! A: let go.':PAD.on?'Push the stick to swing from vine to vine! ✕: let go.':isTouchDev?'Push the stick to swing from vine to vine!':'Hold a direction to swing from vine to vine! Space: let go.');}}
 function exToVine(P,v,H){const p=P.g.position,a=p.clone(),X=v.x-p.x,Z=v.z-p.z,d=Math.hypot(X,Z);v.a=0;if(d>.2){v.dx=X/d;v.dz=Z/d;}const s=Math.min(V_S,v.L-.2),st=-Math.min(.55,d*.12),b=vGrip(v,s,st);b.y-=H;exVineFree();const T=clampN(d/9.5,.26,.75);let side=null;
   for(const t of EX.near)if(t.r>.9){const q=segD(t.x,t.z,a.x,a.z,b.x,b.z),w=trR(t,p.y)+.7;if(q<w){const k=clampN(((t.x-a.x)*X+(t.z-a.z)*Z)/(d*d||1),0,1),sx=a.x+X*k-t.x,sz=a.z+Z*k-t.z,l=Math.hypot(sx,sz);side=l>.05?V(sx/l,0,sz/l).multiplyScalar(w-q+.4):V(-Z/d,0,X/d).multiplyScalar(w+.4);}}
   EX.hop={a,b,T,t:0,arc:.25+d*.07,side,then:()=>exHold(P,v,s,st,1.5+d*.05)};if(P.b.userData.pouch){const h=EX.hop;h.vine=v;h.v0=(P.hv||V(0,2,0)).clone();h.v1=V(v.dx*Math.cos(st),Math.sin(st),v.dz*Math.cos(st)).multiplyScalar((1.5+d*.05)*(s+H));}EX.st='hop';whoosh(500,1500,.25,.04,0,.6);}
@@ -7405,7 +7436,7 @@ function rvTick(dt){const live=started&&!EV&&!CIN&&!PT.on&&!isIntro()&&!introWan
   if(!partner||partner.evo){if(!RV.pt){RV.pt=.01;if(!partner)msg(firstFree()<0?'Your critters need Nurse Sandy first.':'Pick a partner from your team first.');}return;}
   if(!$('dex').hidden||!$('netBox').hidden)return;const c0=Math.ceil(3-RV.pt);RV.pt+=dt;const c1=Math.ceil(3-RV.pt),k=Math.min(1,RV.pt/3);RV.fill.visible=true;RV.fill.position.y=.1+k*.25;RV.fill.scale.y=.02+k*.5;if(c1!==c0&&c1>0){sfx('click');floatText(String(c1),V(S.P[0],RV.pad.position.y+1.9,S.P[1]),'#7a3fd0',1.6);}
   if(RV.pt>=3)rvStart(i);}
-function rvHow(){const f=bFlies(partner),s=canSwimKey(partner.key)&&GM.rv===5;return'You are '+bName()+'! '+(renderer.xr.isPresenting?'Left stick: move. '+(f||s?'Hold A: up. Y: down. ':'A: jump. ')+'B: dodge. Trigger: attack.':isTouchDev?(f||s?'Dodge':'Jump or Dodge')+' out of the orange ring!'+(s?' You can swim in the lake!':''):(f||s?'Space: up. Q: down. ':'Space: jump. ')+'E: dodge. Click: attack.');}
+function rvHow(){const f=bFlies(partner),s=canSwimKey(partner.key)&&GM.rv===5;return'You are '+bName()+'! '+(renderer.xr.isPresenting?'Left stick: move. '+(f||s?'Hold A: up. Y: down. ':'A: jump. ')+'B: dodge. Trigger: attack.':PAD.on?padCan(f,s):isTouchDev?(f||s?'Dodge':'Jump or Dodge')+' out of the orange ring!'+(s?' You can swim in the lake!':''):(f||s?'Space: up. Q: down. ':'Space: jump. ')+'E: dodge. Click: attack.');}
 
 /* ---------- no short freezes: a phone needs a moment to prepare each kind of surface the first time it is drawn. That now happens on the title screen, a few at a time, by drawing one of each kind into a single dot ---------- */
 const WARM={n:0,q:null,cam:new THREE.PerspectiveCamera(60,1,.1,900),t:0};WARM.cam.layers.set(9);
@@ -7425,7 +7456,104 @@ function paceTick(now){const P=PACE,d=now-P.l;P.l=now;if(P.off||!started||EV||CI
   if(m<=21.5){P.bad=0;return;}if(++P.bad<2)return;P.bad=0;P.t=-1500;if(P.lv===2){if(P.from){P.off=true;setPix(0);}return;}P.from=P.from||m;setPix(P.lv+1);}
 
 const clock=new THREE.Clock();let hudT=0;
-renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;updateArms();warmTick();paceTick(performance.now());if(renderer.xr.isPresenting){updateHands(dt);if(!mapTab3d.parent){const lc=ctrls.find(c=>c.userData.hand==='left');if(lc){lc.add(wrist);lc.add(mapTab3d);drawWrist();}}}
+/* ================= game controllers on a laptop (PlayStation style, USB or Bluetooth) =================
+   The browser shows a controller only after one of its buttons is pressed. Most are reported with the "standard" layout; no-name ones often are not, so those go through a short
+   "press this button" setup once, kept per controller. PAD.L / PAD.R are added to the keys and touch sticks in desktopMove and battleInput. Menus: the D-pad or left stick moves an orange frame.
+   A button is a number (button index) or [axis, resting value, direction]. */
+const PAD={on:false,L:{x:0,y:0},R:{x:0,y:0},up:false,dn:false,run:false,i:-1,id:'',was:{},now:{},maps:{},hat:{},later:{},seen:{},cur:null,key:'',rect:null,top:null,rep:0,dir:'',wz:null,hk:''};
+try{PAD.maps=JSON.parse(localStorage.getItem('critterQuestPad')||'{}')||{};}catch(e){}
+const PAD_N=['x','o','s','t','l1','r1','l2','r2','sel','st','l3','r3','u','d','l','r'];
+const padMk=(L,rx,ry)=>{const m={rx:[rx,1],ry:[ry,1]};PAD_N.forEach((n,i)=>{if(L[i]>=0)m[n]=L[i];});return m;};
+const PAD_STD=padMk([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],2,3);
+// a best guess when somebody closes the setup: twin-shock style adapters start counting at the top button, Sony's own at the square
+const padGuess=gp=>padMk(/0079|0810|0e8f/i.test(gp.id)?[2,1,3,0,4,5,6,7,8,9,10,11,12,13,14,15]:[1,2,0,3,4,5,6,7,8,9,10,11,12,13,14,15],2,gp.axes.length>5?5:3);
+const padKnown=gp=>PAD.maps[gp.id]||(gp.mapping==='standard'?PAD_STD:null),padMap=gp=>padKnown(gp)||padGuess(gp);
+const padBtn=b=>!!b&&(b.pressed||b.value>.45),padOn=(gp,s)=>s===undefined?false:typeof s==='number'?padBtn(gp.buttons[s]):((gp.axes[s[0]]||0)-s[1])*s[2]>.5;
+function padStick(o,x,y){const l=Math.hypot(x,y),k=l<.17?0:Math.min(1,(l-.17)/.78)/l;o.x=x*k;o.y=y*k;}
+function padList(){try{return[...(navigator.getGamepads?navigator.getGamepads():[])].filter(g=>g&&g.connected!==false&&g.mapping!=='xr-standard');}catch(e){return[];}}
+function padUse(on){if(PAD.on===on)return;PAD.on=on;document.body.classList.toggle('pad',on);$('introSkip').textContent=on?'○  Skip ▸':'Skip ▸';PAD.hk='';if(!on)padMark(null);}
+function padFree(){PAD.L.x=PAD.L.y=PAD.R.x=PAD.R.y=0;PAD.up=PAD.dn=PAD.run=false;}
+function padPill(t,s=5){const e=$('padPill');e.textContent=t;e.hidden=!t;clearTimeout(padPill.h);padPill.h=setTimeout(()=>{e.hidden=true;},s*1000);}
+const padTop=()=>['padBox','mergeBox','netBox','dex','start'].map(i=>$(i)).find(e=>!e.hidden)||null;
+function padTick(dt){if(renderer.xr.isPresenting){if(PAD.on)padUse(false);padFree();return;}
+  const all=padList();let gp=all.find(g=>g.index===PAD.i);
+  // whichever controller last had a button pressed is the one that plays
+  for(const g of all){const k=g.index+g.id,h=g.buttons.some(padBtn);if(h&&!PAD.seen[k]){PAD.i=g.index;if(gp!==g)PAD.was={};gp=g;if(PAD.id!==k){PAD.id=k;padHello(g);}padUse(true);}PAD.seen[k]=h;}
+  if(PAD.i>=0&&!gp){PAD.i=-1;PAD.id='';PAD.was={};PAD.now={};PAD.wz=null;padFree();padUse(false);padPill('Controller unplugged. Plug it back in and press any button.');padUI();return;}
+  if(!gp){padFree();return;}
+  gp.axes.forEach((v,a)=>{if(a>3&&Math.abs(v)>1.05)PAD.hat[gp.id]=a;});
+  if(PAD.wz){padFree();padWizTick(dt,gp);return;}
+  const M=padMap(gp),N={};for(const n of PAD_N)N[n]=padOn(gp,M[n]);
+  const ha=PAD.hat[gp.id];if(ha!==undefined&&Math.abs(gp.axes[ha])<=1.05){const q=Math.round((gp.axes[ha]+1)*3.5);N.u=N.u||q===7||q<2;N.r=N.r||q>0&&q<4;N.d=N.d||q>2&&q<6;N.l=N.l||q>4;}
+  const W=PAD.was,hit=n=>N[n]&&!W[n],any=PAD_N.some(hit);PAD.was=PAD.now=N;
+  const ax=s=>s?(gp.axes[s[0]]||0)*s[1]:0;padStick(PAD.L,gp.axes[0]||0,gp.axes[1]||0);padStick(PAD.R,ax(M.rx),ax(M.ry));
+  if(Math.hypot(PAD.L.x,PAD.L.y)>.5||Math.hypot(PAD.R.x,PAD.R.y)>.5)padUse(true);
+  // browsers may keep the sound off until the page is clicked once
+  if(any&&ac&&ac.state==='suspended'){ac.resume().catch(()=>{});if(!PAD.snd)PAD.snd=setTimeout(()=>{if(ac.state==='suspended')padPill('Click the game once with the mouse to turn on the sound.',7);},1200);}
+  const top=padTop();if(top){padMenu(top,N,hit,dt);padFree();if(top.id==='padBox')padLights();return;}padMark(null);PAD.top=null;
+  if(isBdg()){if(any)badgeSkip();padFree();return;}if(isIntro()){if(hit('o')||hit('st'))endIntro();padFree();return;}
+  if(!started||CIN||EV){padFree();return;}
+  const me=bOn()||EX.act;{const R=PAD.R;R.x*=.4+.6*Math.abs(R.x);R.y*=.4+.6*Math.abs(R.y);}
+  if(hit('l3'))PAD.run=!PAD.run;if(!PAD.L.x&&!PAD.L.y)PAD.run=false;
+  if(hit('x')){if(me){BT.jq=.18;PAD.up=true;}else throwDesktop();}if(hit('l2')){if(me)PAD.dn=true;else partnerAttack(aimO(),aimD());}
+  if(!me||!N.x)PAD.up=false;if(!me||!N.l2)PAD.dn=false;
+  if(hit('r2'))throwDesktop();if(hit('s'))partnerAttack(aimO(),aimD());if(hit('o')&&me)bDodge();if(hit('t'))cyclePartner();
+  if(hit('l1'))nextSig(-1);if(hit('r1'))nextSig(1);if(hit('l'))pickSig(0,true);if(hit('u'))pickSig(1,true);if(hit('r'))pickSig(2,true);if(hit('d')&&NET.role)netWave();
+  if(hit('r3'))toggleView();if(hit('sel')){if(GM){bStop();if(BT.stop>0)msg('Press Select again to stop the battle.');}else setNight(!nightTarget);}
+  padHint(me);if(hit('st')){padFree();toggleDex(true);}}
+function padHint(me){const f=me&&partner&&bUD(partner),k=(me?1:0)+(f?2:0)+(EX.act&&!GM?4:0);if(PAD.hk===k)return;PAD.hk=k;
+  $('hintP').textContent=me?'Left stick: move · '+(f?'✕: up · L2: down':'✕: jump')+' · ○: dodge · R2 or ▢: attack · L1 R1: pick attack · △: switch critter':'R2 or ✕: throw · L2 or ▢: attack · L1 R1: pick attack · △: switch critter · R3: view · Start: menu';}
+const padCan=(f,s)=>(f||s?'Hold ✕: up. L2: down. ':'✕: jump. ')+'○: dodge. R2: attack.';
+function padHello(g){if(padKnown(g)||PAD.later[g.id]){padPill(started?'Controller ready!':'Controller ready! Move with the left stick or D-pad, ✕ to choose.');padUI();return;}
+  if(started&&(GM||CIN||EV||!$('dex').hidden||!$('netBox').hidden)){padPill('New controller! Set it up in Team & Save, then Controller.',7);padUI();return;}
+  padOpen(true);padWiz();}
+/* ---------- menus ---------- */
+const padKey=e=>e.tagName+e.id+JSON.stringify(e.dataset);
+function padMark(e){if(PAD.cur!==e){if(PAD.cur)PAD.cur.classList.remove('padf');PAD.cur=e;}if(e){e.classList.add('padf');PAD.key=padKey(e);PAD.rect=e.getBoundingClientRect();}}
+function padItems(top){return[...top.querySelectorAll('button,summary,input,textarea')].filter(e=>!e.disabled&&e.getClientRects().length&&!(e.tagName!=='SUMMARY'&&e.closest('details:not([open])'))&&!(e.parentNode.id==='vrSlot'&&!/ VR/.test(e.textContent.replace(/NOT|SUPPORTED/g,'NO'))));}
+function padGo(e,stay){padMark(e);e.focus({preventScroll:true});if(!stay)e.scrollIntoView({block:'center'});PAD.rect=e.getBoundingClientRect();}
+function padMove(top,L,dir){const box=e=>{const r=e.getBoundingClientRect(),s=e.closest('.dtop')?top.scrollTop:0;return{l:r.left,r:r.right,t:r.top-s,b:r.bottom-s};},a=box(PAD.cur),v=dir==='u'||dir==='d',g=dir==='u'||dir==='l'?-1:1;let best=null,bs=1e9;
+  for(const e of L){if(e===PAD.cur)continue;const c=box(e),f=v?(g>0?c.t-a.b:a.t-c.b):(g>0?c.l-a.r:a.l-c.r);if(f<-6)continue;const o=v?Math.max(0,c.l-a.r,a.l-c.r):Math.max(0,c.t-a.b,a.t-c.b);if(!v&&o>0)continue;
+    const s=Math.max(0,f)+o*2+Math.abs(v?c.l+c.r-a.l-a.r:c.t+c.b-a.t-a.b)*.06;if(s<bs){bs=s;best=e;}}
+  if(best){padGo(best);sfx('click');}else if(v)top.scrollBy(0,g*170);}
+function padMenu(top,N,hit,dt){if(!PAD.on)return;const L=padItems(top);if(!L.length)return;
+  if(PAD.top!==top||!PAD.cur){PAD.top=top;const d={start:['contBtn','playBtn'],mergeBox:['mergeNo'],padBox:['padClose'],netBox:['netHostBtn','netShare','netClose']}[top.id]||[];padGo(d.map(i=>$(i)).find(e=>L.includes(e))||(L.includes(document.activeElement)?document.activeElement:top.id==='dex'?L.find(e=>e.dataset.p):0)||L[0],top.id==='padBox');}
+  // a list that was drawn again: stay on the same button, or the closest one
+  else if(!L.includes(PAD.cur)){const r=PAD.rect;padGo(L.find(e=>padKey(e)===PAD.key)||L.slice().sort((a,b)=>{const d=e=>{const q=e.getBoundingClientRect();return Math.hypot(q.left+q.width/2-r.left-r.width/2,q.top+q.height/2-r.top-r.height/2);};return d(a)-d(b);})[0]);}
+  else if(L.includes(document.activeElement)&&document.activeElement!==PAD.cur)padMark(document.activeElement);
+  const S=PAD.L,dir=N.u||S.y<-.5?'u':N.d||S.y>.5?'d':N.l||S.x<-.5?'l':N.r||S.x>.5?'r':'';
+  if(dir!==PAD.dir){PAD.dir=dir;PAD.rep=.4;if(dir)padMove(top,L,dir);}else if(dir&&(PAD.rep-=dt)<=0){PAD.rep=.14;padMove(top,L,dir);}
+  if(PAD.R.y)top.scrollBy(0,PAD.R.y*dt*1100);
+  if(hit('x')){const e=PAD.cur;if(/INPUT|TEXTAREA/.test(e.tagName)){e.focus();padPill('Use the keyboard to type here.');}else e.click();return;}
+  if(hit('o')||hit('st')&&top.id!=='start'){if(top.id==='padBox')padOpen(false);else if(top.id==='mergeBox')closeMerge();else if(top.id==='netBox')netOpenBox(false);else if(top.id==='dex'){if(dexPg!=='menu'&&!hit('st'))dexGo('menu');else toggleDex(false);}}}
+/* ---------- the Controller page and the setup ---------- */
+const PAD_STEPS=[['x','Press ✕','the bottom button'],['o','Press ○','the button on the right'],['s','Press ▢','the button on the left'],['t','Press △','the top button'],['l1','Press L1','top left, the upper one'],['r1','Press R1','top right, the upper one'],['l2','Press L2','top left, the lower one'],['r2','Press R2','top right, the lower one'],['sel','Press Select','it can also say Share'],['st','Press Start','it can also say Options'],['rx','Push the right stick to the right',''],['ry','Push the right stick down','toward you']];
+function padOpen(o){if(o&&document.pointerLockElement)document.exitPointerLock();if(o)for(const k in keys)keys[k]=false;if(!o&&PAD.wz){const g=padList().find(q=>q.index===PAD.i);if(g)PAD.later[g.id]=1;PAD.wz=null;}$('padBox').hidden=!o;if(o){$('padBox').scrollTop=0;$('padNote').textContent='';}padUI();}
+function padUI(){const g=padList().find(q=>q.index===PAD.i),w=PAD.wz;$('padOff').hidden=!!g;$('padSet').hidden=!w;$('padHow').hidden=!!w;$('padBtns').hidden=!!w;$('padSetup').hidden=!g;$('padState').hidden=!g||!!w;$('padStart').hidden=!g;
+  if(w){const s=PAD_STEPS[w.i];$('padStep').textContent=w.i+1+' of '+PAD_STEPS.length;$('padAsk').textContent=s[1];$('padAsk2').textContent=s[2];}
+  for(const e of document.querySelectorAll('#padPic [data-b]'))e.classList.toggle('ask',!!w&&(e.dataset.b===PAD_STEPS[w.i][0]||e.dataset.b==='r3'&&w.i>9));}
+function padLights(){for(const e of document.querySelectorAll('#padPic [data-b]'))e.classList.toggle('lit',!!PAD.now[e.dataset.b]);}
+function padWiz(){const g=padList().find(q=>q.index===PAD.i);if(!g)return;PAD.wz={i:0,m:{},ph:'rest',t:0,base:[],last:g.axes.slice(),hit:null,at:0,a:-1};PAD.now={};padLights();padMark(null);$('padNote').textContent='';padUI();}
+function padWizNext(g){const w=PAD.wz;w.i++;w.ph='rest';w.t=0;if(w.i<PAD_STEPS.length){padUI();return;}
+  const m=w.m,used=Object.values(m).filter(v=>typeof v==='number');[['l3',10],['r3',11],['u',12],['d',13],['l',14],['r',15]].forEach(([n,i])=>{if(i<g.buttons.length&&!used.includes(i))m[n]=i;});
+  PAD.maps[g.id]=m;try{localStorage.setItem('critterQuestPad',JSON.stringify(PAD.maps));}catch(e){}PAD.wz=null;PAD.was=Object.fromEntries(PAD_N.map(n=>[n,true]));PAD.top=null;$('padNote').textContent='All set! Try the buttons, they light up here.';sfx('win');padUI();}
+function padWizTick(dt,g){const w=PAD.wz,A=g.axes,hat=PAD.hat[g.id],pr=g.buttons.map((b,i)=>padBtn(b)?i:-1).filter(i=>i>=0),still=!pr.length&&A.every((v,a)=>Math.abs(v-(w.last[a]??v))<.06);w.last=A.slice();
+  // wait until everything is let go, then remember how the sticks and triggers rest
+  if(w.ph==='rest'){if(w.hit&&Math.abs(A[w.hit[0]]-w.hit[1])<.35)w.t=0;else w.t=still?w.t+dt:0;if(w.t>.2){w.ph='ask';w.base=A.slice();w.hit=null;w.a=-1;}return;}
+  const[n]=PAD_STEPS[w.i],stick=n==='rx'||n==='ry',take=s=>{w.m[n]=s;$('padNote').textContent='';sfx('click');padWizNext(g);};
+  if(pr.length){const b=pr.find(i=>!Object.values(w.m).includes(i));if(stick)$('padNote').textContent='That stick acts like buttons right now. Press the ANALOG button on the controller so its light is on, then try again.';
+    else if(b===undefined)$('padNote').textContent='You already used that button. Try another one.';else take(b);return;}
+  if(w.i<4)return;let a=-1;A.forEach((v,i)=>{if(i>1&&i!==hat&&Math.abs(v)<=1.05&&Math.abs(v-w.base[i])>.6&&(a<0||Math.abs(v-w.base[i])>Math.abs(A[a]-w.base[a])))a=i;});
+  if(a<0||a!==w.a){w.a=a;w.at=0;return;}if((w.at+=dt)<.15)return;const sg=Math.sign(A[a]-w.base[a]);
+  if(stick){if(n==='ry'&&w.m.rx&&w.m.rx[0]===a){$('padNote').textContent='That was sideways. Push it down.';return;}w.hit=[a,A[a]];take([a,sg]);}
+  else if(!Object.values(w.m).some(s=>Array.isArray(s)&&s[0]===a&&s[2]===sg)){w.hit=[a,A[a]];take([a,w.base[a],sg]);}}
+$('padSetup').addEventListener('click',padWiz);$('padSkip').addEventListener('click',()=>{const g=padList().find(q=>q.index===PAD.i);if(g&&PAD.wz)padWizNext(g);});
+$('padCancel').addEventListener('click',()=>padOpen(false));$('padClose').addEventListener('click',()=>padOpen(false));$('padStart').addEventListener('click',()=>padOpen(true));$('padOpenBtn').addEventListener('click',()=>padOpen(true));
+addEventListener('keydown',e=>{if(e.code==='Escape'&&!$('padBox').hidden)padOpen(false);if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName||''))padUse(false);if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});});
+addEventListener('pointerdown',()=>{padUse(false);if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});},true);
+padUI();
+
+renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;updateArms();padTick(dt);warmTick();paceTick(performance.now());if(renderer.xr.isPresenting){updateHands(dt);if(!mapTab3d.parent){const lc=ctrls.find(c=>c.userData.hand==='left');if(lc){lc.add(wrist);lc.add(mapTab3d);drawWrist();}}}
   FXU.uT.value=t%3600;if((cullT-=dt)<=0){cullT=.25;cullWorld(isIntro()?cineCam.position:rig.position);}
   const ox=rig.position.x,oz=rig.position.z,h0=started&&!EX.act?playerPos():null;
   if(!started){if(!CIN){yaw+=dt*.05;rig.rotation.y=yaw;}}else if(EV||CIN||PT.on){}else if(renderer.xr.isPresenting)vrInput(dt);else if(!BT.on&&!EX.act)desktopMove(dt);exTick(dt);if(started&&!EV&&!CIN&&!PT.on)battleTick(dt);
